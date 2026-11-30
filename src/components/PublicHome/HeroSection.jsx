@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import "./HeroSection.css";
 
 function HeroSection() {
@@ -33,7 +32,7 @@ function HeroSection() {
 
           <div className="elite-heading">
             <span className="elite-eyebrow">WELCOME TO MOTORSCUBE</span>
-            <h1>Elite Car Search</h1>
+            <h1>Drive the leagacy of luxury</h1>
             <p>
               Find your perfect car in just a few clicks.
             </p>
@@ -50,10 +49,13 @@ function HeroSection() {
             <div className="elite-search-fields">
               <label>
                 Car Make
-                <select value={make} onChange={(e) => {
-                  setMake(e.target.value);
-                  setModel("");
-                }}>
+                <select
+                  value={make}
+                  onChange={(e) => {
+                    setMake(e.target.value);
+                    setModel("");
+                  }}
+                >
                   <option value="">Select Make</option>
                   <option value="Toyota">Toyota</option>
                   <option value="Honda">Honda</option>
@@ -66,7 +68,10 @@ function HeroSection() {
 
               <label>
                 Car Model
-                <select value={model} onChange={(e) => setModel(e.target.value)}>
+                <select
+                  value={model}
+                  onChange={(e) => setModel(e.target.value)}
+                >
                   <option value="">Select Model</option>
                   <option value="Corolla">Corolla</option>
                   <option value="Civic">Civic</option>
@@ -78,7 +83,10 @@ function HeroSection() {
 
               <label>
                 City
-                <select value={city} onChange={(e) => setCity(e.target.value)}>
+                <select
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                >
                   <option value="">Select City</option>
                   <option value="Islamabad">Islamabad</option>
                   <option value="Rawalpindi">Rawalpindi</option>
@@ -94,6 +102,7 @@ function HeroSection() {
             </div>
           </div>
 
+          {/*
           <div className="premium-search">
             <div className="premium-search-heading">
               <span>PREMIUM RIDES</span>
@@ -107,7 +116,10 @@ function HeroSection() {
             <div className="premium-search-fields">
               <label>
                 Car Type
-                <select value={carType} onChange={(e) => setCarType(e.target.value)}>
+                <select
+                  value={carType}
+                  onChange={(e) => setCarType(e.target.value)}
+                >
                   <option value="">Select Type</option>
                   <option value="Sedan">Sedan</option>
                   <option value="SUV">SUV</option>
@@ -118,7 +130,10 @@ function HeroSection() {
 
               <label>
                 Car Make
-                <select value={make} onChange={(e) => setMake(e.target.value)}>
+                <select
+                  value={make}
+                  onChange={(e) => setMake(e.target.value)}
+                >
                   <option value="">Select Make</option>
                   <option value="Toyota">Toyota</option>
                   <option value="Honda">Honda</option>
@@ -156,6 +171,7 @@ function HeroSection() {
               </Link>
             </div>
           </div>
+          */}
 
         </div>
       </div>

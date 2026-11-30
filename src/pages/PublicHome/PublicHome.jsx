@@ -1,9 +1,7 @@
-
 import "./PublicHome.css";
 
 import Navbar from "../../components/Navbar/Navbar";
 import HeroSection from "../../components/PublicHome/HeroSection";
-import VehicleCategories from "../../components/PublicHome/VehicleCategories";
 import FeaturedVehicles from "../../components/PublicHome/FeaturedVehicles";
 import BusinessServicesSection from "../../components/PublicHome/BusinessServicesSection";
 import AboutMotorsCube from "../../components/PublicHome/AboutMotorsCube";
@@ -16,7 +14,6 @@ function PublicHome() {
 
       <main>
         <HeroSection />
-        <VehicleCategories />
         <FeaturedVehicles />
         <BusinessServicesSection />
         <AboutMotorsCube />
