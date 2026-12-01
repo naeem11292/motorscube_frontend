@@ -1,0 +1,78 @@
+
+.bike-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #171717;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+.bike-page-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+.bike-page main section {
+  width: 100%;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.bike-page h1,
+.bike-page h2,
+.bike-page p {
+  margin-top: 0;
+}
+
+.bike-page h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.bike-hero-section {
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  background: #f4f8f5;
+}
+
+.bike-sale-section,
+.bike-hotspot-section {
+  background: #ffffff;
+}
+
+.bike-brands-section,
+.bike-guide-section {
+  background: #f7f8fa;
+}
+
+.bike-sell-section,
+.bike-promotions-section,
+.bike-accessories-section {
+  background: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .bike-page-container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .bike-page main section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+
+  .bike-page h2 {
+    font-size: 23px;
+  }
+
+  .bike-hero-section {
+    min-height: 380px;
+  }
+}

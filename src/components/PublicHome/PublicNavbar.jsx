@@ -17,6 +17,7 @@ function PublicNavbar() {
           <Link to="/">Home</Link>
           <Link to="/business-services">Business Services</Link>
           <Link to="/listing">Buy Vehicles</Link>
+          <Link to="/bikes">Bikes</Link>
           <a href="#vehicle-categories">Vehicle Categories</a>
           <a href="#about-motorscube">About Us</a>
         </nav>

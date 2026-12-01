@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 // Public Homepage
 import PublicHome from "./pages/PublicHome/PublicHome";
+import BikePage from "./pages/Bikes/BikePage";
+
 
 // Authentication
 import SignIn from "./pages/Auth/Login";
@@ -69,7 +71,9 @@ function App() {
 
         {/* PUBLIC HOMEPAGE */}
         <Route path="/" element={<PublicHome />} />
-
+         {/* PUBLIC BIKE MARKETPLACE */}
+         <Route path="/bikes" element={<BikePage />} />
+      
         {/* AUTHENTICATION */}
         <Route path="/login" element={<SignIn />} />
         <Route path="/signup" element={<SignUp />} />
@@ -98,8 +102,13 @@ function App() {
           path="/password-reset-success"
           element={<PasswordResetSuccess />}
         />
-            {/* Public Vehicle Category Exploration */}
-            <Route path="/explore/:category" element={<ExploreCategory />} />
+
+        {/* PUBLIC VEHICLE CATEGORY EXPLORATION */}
+        <Route
+          path="/explore/:category"
+          element={<ExploreCategory />}
+        />
+
         {/* PROTECTED DASHBOARD */}
         <Route
           path="/dashboard"
