@@ -1,0 +1,278 @@
+/* =========================================
+   SELL ON CLICKS SECTION
+========================================= */
+
+.sell-clicks-section {
+  width: 100%;
+  min-height: 848px;
+  padding: 25px 83px 60px;
+  background: #FFFFFF;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.sell-clicks-container {
+  width: 100%;
+  max-width: 1838px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.sell-clicks-header {
+  width: 100%;
+  margin-bottom: 45px;
+}
+
+.sell-clicks-label {
+  display: block;
+  color: #0872FE;
+  font-size: 22.33px;
+  font-weight: 500;
+  line-height: 86px;
+  letter-spacing: 1px;
+}
+
+.sell-clicks-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 46.33px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: #010101;
+  margin: -10px 0 5px;
+}
+
+.sell-clicks-subtitle {
+  max-width: 1150px;
+  font-family: "Poppins", sans-serif;
+  font-size: 27.01px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #010101;
+  margin: 0;
+}
+
+/* =========================================
+   BENEFITS GRID
+========================================= */
+
+.sell-clicks-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  margin-top: 55px;
+}
+
+/* =========================================
+   INDIVIDUAL BENEFIT FRAME
+========================================= */
+
+.sell-clicks-card {
+  width: 100%;
+  min-height: 387px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ICON IMAGE
+========================================= */
+
+.sell-clicks-icon-container {
+  width: 125px;
+  height: 128px;
+  flex-shrink: 0;
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0px 0px 25.4px 0px #DD010142;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: rotate(-12.61deg);
+  margin-bottom: 26px;
+  margin-left: 5px;
+}
+
+.sell-clicks-image {
+  width: 105.5px;
+  height: 105.5px;
+  object-fit: contain;
+  display: block;
+  transform: rotate(12.61deg); /* Counter-rotates the image so it sits straight inside the tilted box */
+}
+
+/* =========================================
+   TOP BORDER LINE
+========================================= */
+
+.sell-clicks-top-line {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background: #000000;
+  opacity: 0.36;
+}
+
+/* =========================================
+   CARD HEADING
+========================================= */
+
+.sell-clicks-card-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #010101;
+
+  margin: 65px 22px 12px;
+}
+
+/* =========================================
+   CARD DESCRIPTION
+========================================= */
+
+.sell-clicks-card-description {
+  font-family: "Poppins", sans-serif;
+  font-size: 20.01px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #010101;
+
+  margin: 0 22px 20px;
+  flex: 1;
+}
+
+/* =========================================
+   BOTTOM BORDER LINE
+========================================= */
+
+.sell-clicks-bottom-line {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background: #000000;
+  opacity: 0.36;
+  margin-top: auto;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1200px) {
+  .sell-clicks-section {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .sell-clicks-grid {
+    gap: 25px;
+  }
+
+  .sell-clicks-card-title {
+    font-size: 22px;
+    margin-left: 15px;
+    margin-right: 15px;
+  }
+
+  .sell-clicks-card-description {
+    font-size: 17px;
+    margin-left: 15px;
+    margin-right: 15px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .sell-clicks-section {
+    min-height: auto;
+    padding: 30px 20px 45px;
+  }
+
+  .sell-clicks-header {
+    margin-bottom: 30px;
+  }
+
+  .sell-clicks-label {
+    font-size: 18px;
+    line-height: 45px;
+  }
+
+  .sell-clicks-title {
+    font-size: 30px;
+    line-height: 1.3;
+    margin: 0 0 10px;
+  }
+
+  .sell-clicks-subtitle {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .sell-clicks-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 35px;
+  }
+
+  .sell-clicks-card {
+    min-height: 350px;
+  }
+
+  .sell-clicks-card-title {
+    margin-top: 45px;
+    font-size: 22px;
+  }
+
+  .sell-clicks-card-description {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .sell-clicks-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .sell-clicks-title {
+    font-size: 26px;
+  }
+
+  .sell-clicks-subtitle {
+    font-size: 15px;
+  }
+
+  .sell-clicks-icon-container {
+    width: 110px;
+    height: 112px;
+  }
+
+  .sell-clicks-image {
+    width: 90px;
+    height: 90px;
+  }
+
+  .sell-clicks-card-title {
+    font-size: 20px;
+  }
+
+  .sell-clicks-card-description {
+    font-size: 16px;
+  }
+}

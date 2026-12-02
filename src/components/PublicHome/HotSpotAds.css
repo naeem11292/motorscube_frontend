@@ -1,0 +1,259 @@
+
+.hotspot-section {
+  width: 100%;
+  padding: 60px 20px;
+  background: #FFFFFF;
+  display: flex;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.hotspot-container {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hotspot-header {
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.hotspot-label {
+  display: block;
+  color: #0872FE;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.hotspot-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin: 0 0 15px;
+  line-height: 1.2;
+}
+
+.hotspot-subtitle {
+  font-size: 16px;
+  color: #666666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hotspot-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 563px));
+  justify-content: center;
+  gap: 35px;
+  margin-bottom: 40px;
+}
+
+.hotspot-card {
+  width: 100%;
+  max-width: 563px;
+  height: 595px;
+  background: #FFFFFF;
+  border-radius: 35px;
+  box-shadow: 0px 0px 24.1px 0px #0000002B;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hotspot-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 30px 0px #00000035;
+}
+
+.hotspot-card .card-image-wrapper {
+  width: 100%;
+  height: 462px;
+  min-height: 462px;
+  background: #FBFBFB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hotspot-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hotspot-card .card-content {
+  flex: 1;
+  min-height: 133px;
+  padding: 14px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: #FFFFFF;
+}
+
+.hotspot-card .car-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin: 0 0 5px;
+}
+
+.hotspot-card .car-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.hotspot-card .car-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.hotspot-card .card-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #EAEAEA;
+  margin: 0 0 10px;
+}
+
+.hotspot-card .car-specs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-right: 45px;
+  margin: 0;
+  color: #555555;
+  font-size: 14px;
+}
+
+.hotspot-card .spec-divider {
+  color: #CCCCCC;
+  font-size: 12px;
+}
+
+.hotspot-card .arrow-btn {
+  position: absolute;
+  bottom: 18px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #DD0101;
+  background: transparent;
+  color: #DD0101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hotspot-card .arrow-btn:hover {
+  background: #DD0101;
+  color: #FFFFFF;
+}
+
+.hotspot-message {
+  width: 100%;
+  text-align: center;
+  padding: 50px 15px;
+  color: #666666;
+  font-size: 16px;
+}
+
+.hotspot-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.hotspot-footer .see-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 28px;
+  border: 1px solid #0872FE;
+  background: transparent;
+  color: #0872FE;
+  border-radius: 30px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hotspot-footer .see-all-btn:hover {
+  background: #0872FE;
+  color: #FFFFFF;
+}
+
+@media (max-width: 1199px) {
+  .hotspot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hotspot-section {
+    padding: 40px 15px;
+  }
+
+  .hotspot-header {
+    margin-bottom: 30px;
+  }
+
+  .hotspot-title {
+    font-size: 28px;
+  }
+
+  .hotspot-grid {
+    grid-template-columns: minmax(0, 563px);
+    gap: 25px;
+  }
+
+  .hotspot-card {
+    height: auto;
+    min-height: 500px;
+    border-radius: 25px;
+  }
+
+  .hotspot-card .card-image-wrapper {
+    height: 350px;
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hotspot-card .card-image-wrapper {
+    height: 280px;
+    min-height: 280px;
+  }
+
+  .hotspot-card .car-title {
+    font-size: 18px;
+  }
+
+  .hotspot-card .card-content {
+    padding: 14px 16px 18px;
+  }
+
+  .hotspot-card .arrow-btn {
+    right: 16px;
+  }
+}

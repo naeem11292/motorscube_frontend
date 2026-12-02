@@ -98,6 +98,7 @@ function BikeHeroSection() {
         const response = await axios.get("/vehicle-models", {
           params: {
             vehicle_make_id: make,
+            vehicle_type:"bike",
           },
         });
 

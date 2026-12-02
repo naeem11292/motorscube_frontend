@@ -1,0 +1,168 @@
+
+.car-brands-section {
+  width: 100%;
+  padding: 65px 4.3% 75px;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.car-brands-container {
+  max-width: 1750px;
+  margin: 0 auto;
+}
+
+.car-brands-eyebrow {
+  color: #1673e8;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+
+.car-brands-heading {
+  margin: 0 0 30px;
+  color: #010101;
+  font-size: 46.33px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.car-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px 25px;
+}
+
+.car-brand-card {
+  position: relative;
+  min-width: 0;
+  height: 250px;
+  margin-top: 10px;
+  padding: 25px 18px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #e9e9e9;
+  border-radius: 17px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.car-brand-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.car-brand-label {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  min-width: 78px;
+  padding: 5px 12px;
+  color: #ffffff;
+  background: #0875ee;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.car-brand-logo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-brand-logo img {
+  display: block;
+  width: 105px;
+  height: 85px;
+  max-width: 80%;
+  object-fit: contain;
+}
+
+.car-brand-fallback {
+  display: none;
+  color: #171717;
+  font-size: 25px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.car-brands-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.browse-all-brands {
+  padding: 10px 23px;
+  color: #1673e8;
+  background: #ffffff;
+  border: 1px solid #1673e8;
+  border-radius: 25px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.browse-all-brands:hover {
+  color: #ffffff;
+  background: #1673e8;
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .car-brands-heading {
+    font-size: 36px;
+  }
+
+  .car-brands-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px 20px;
+  }
+
+  .car-brand-card {
+    height: 155px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .car-brands-section {
+    padding: 45px 5% 55px;
+  }
+
+  .car-brands-heading {
+    font-size: 27px;
+    line-height: 1.4;
+    margin-bottom: 25px;
+  }
+
+  .car-brands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px 15px;
+  }
+
+  .car-brand-card {
+    height: 135px;
+    padding: 20px 10px 10px;
+  }
+
+  .car-brand-logo img {
+    width: 85px;
+    height: 70px;
+  }
+
+  .car-brand-label {
+    min-width: 65px;
+    font-size: 10px;
+  }
+}
