@@ -1,3 +1,4 @@
+
 import axios from "./axios";
 
 export const createDealership = async (data) => {
@@ -7,6 +8,12 @@ export const createDealership = async (data) => {
 
 export const getDealerships = async () => {
   const response = await axios.get("/dealership");
+  return response.data;
+};
+
+// Public active dealerships for homepage
+export const getPublicDealerships = async () => {
+  const response = await axios.get("/dealership/public");
   return response.data;
 };
 
