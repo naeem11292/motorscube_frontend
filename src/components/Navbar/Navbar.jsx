@@ -1,6 +1,6 @@
 
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import "./Navbar.css";
 
@@ -149,8 +149,8 @@ const categoryMenus = {
     ],
     "Car Owners": [
       ["Plant Workshops", "Find plant maintenance workshops"],
-      ["Plant Insurance", "Explore insurance providers"],
-      ["Plant Leasing", "Find leasing services"],
+      ["Plant Insurance", "Explore plant insurance services"],
+      ["Plant Leasing", "Find plant leasing services"],
     ],
     "Parts & Accessories": [
       ["Find Plant Parts", "Search plant spare parts"],
@@ -195,26 +195,12 @@ const categoryIcons = {
   ),
 };
 
-
-function Navbar() {
+function Navbar({ activeCategory, onCategoryChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState("Cars");
   const [activeDropdown, setActiveDropdown] = useState(null);
 
   const navigate = useNavigate();
-  const location = useLocation();
   const { logout } = useAuth();
-
-  // Keep Bikes selected when the visitor opens /bikes directly.
-  useEffect(() => {
-    if (location.pathname === "/bikes") {
-      setActiveCategory("Bikes");
-      setActiveDropdown(null);
-    } else if (location.pathname === "/") {
-      setActiveCategory("Cars");
-      setActiveDropdown(null);
-    }
-  }, [location.pathname]);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -227,25 +213,17 @@ function Navbar() {
     closeMenu();
   };
 
-const selectCategory = (category) => {
-  setActiveCategory(category);
-
-  if (category === "Cars") {
+  const selectCategory = (category) => {
+    onCategoryChange(category);
     setActiveDropdown(null);
     setMenuOpen(false);
-    navigate("/");
-    return;
-  }
 
-  if (category === "Bikes") {
-    setActiveDropdown(null);
-    setMenuOpen(false);
-    navigate("/bikes");
-    return;
-  }
+    if (category === "Cars" || category === "Bikes") {
+      return;
+    }
 
-  setActiveDropdown("Buying");
-};
+    setActiveDropdown("Buying");
+  };
 
   const toggleDropdown = (menu) => {
     setActiveDropdown((current) =>
@@ -253,7 +231,7 @@ const selectCategory = (category) => {
     );
   };
 
-  const currentMenus = categoryMenus[activeCategory];
+  const currentMenus = categoryMenus[activeCategory] || categoryMenus.Cars;
   const menuItems = Object.keys(currentMenus);
 
   return (
@@ -394,4 +372,3 @@ const selectCategory = (category) => {
 }
 
 export default Navbar;
-

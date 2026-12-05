@@ -1,4 +1,8 @@
 
+/* =========================================
+   FEATURED HOTSPOT VEHICLES
+========================================= */
+
 .featured-vehicles {
   padding: 75px 6%;
   background: #ffffff;
@@ -9,6 +13,10 @@
   max-width: 1250px;
   margin: 0 auto;
 }
+
+/* =========================================
+   SECTION HEADING
+========================================= */
 
 .featured-heading {
   display: flex;
@@ -45,17 +53,26 @@
   text-decoration: none;
   white-space: nowrap;
   padding-bottom: 5px;
+  transition: color 0.2s ease;
 }
 
 .view-all-vehicles:hover {
   color: #a80f15;
 }
 
+/* =========================================
+   VEHICLE GRID
+========================================= */
+
 .featured-vehicle-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
+
+/* =========================================
+   VEHICLE CARD
+========================================= */
 
 .featured-vehicle-card {
   background: #ffffff;
@@ -69,6 +86,10 @@
   transform: translateY(-5px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
 }
+
+/* =========================================
+   VEHICLE IMAGE
+========================================= */
 
 .featured-vehicle-image {
   height: 220px;
@@ -89,11 +110,30 @@
   transform: scale(1.05);
 }
 
+/* =========================================
+   HOTSPOT BADGE
+========================================= */
+
+.hotspot-listing-badge {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: #d71920;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Backward compatibility if JSX still uses old class */
 .demo-listing-badge {
   position: absolute;
   top: 13px;
   left: 13px;
-  background: #fff;
+  background: #ffffff;
   color: #d71920;
   padding: 6px 10px;
   border-radius: 5px;
@@ -101,6 +141,10 @@
   font-weight: 700;
   text-transform: uppercase;
 }
+
+/* =========================================
+   VEHICLE CONTENT
+========================================= */
 
 .featured-vehicle-content {
   padding: 20px;
@@ -119,12 +163,20 @@
   margin: 0 0 15px;
 }
 
+/* =========================================
+   PRICE
+========================================= */
+
 .featured-vehicle-price {
   color: #d71920;
   font-size: 21px;
   font-weight: 700;
   margin-bottom: 17px;
 }
+
+/* =========================================
+   VEHICLE DETAILS
+========================================= */
 
 .featured-vehicle-details {
   display: flex;
@@ -139,6 +191,10 @@
   color: #626b78;
   font-size: 11px;
 }
+
+/* =========================================
+   VIEW DETAILS BUTTON
+========================================= */
 
 .featured-details-btn {
   display: flex;
@@ -160,6 +216,25 @@
   background: #d71920;
   color: #ffffff;
 }
+
+/* =========================================
+   LOADING / EMPTY STATE
+========================================= */
+
+.featured-vehicles-status {
+  width: 100%;
+  padding: 35px 20px;
+  text-align: center;
+  color: #777f8b;
+  font-size: 14px;
+  background: #f8f9fb;
+  border: 1px solid #e9ebef;
+  border-radius: 10px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 900px) {
   .featured-vehicle-grid {
