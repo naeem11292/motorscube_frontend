@@ -3,12 +3,12 @@ import { useState } from "react";
 import "./PublicHome.css";
 
 import Navbar from "../../components/Navbar/Navbar";
-import HeroSection from "../../components/PublicHome/HeroSection";
 
 // =================================
 // CARS COMPONENTS
 // =================================
 
+import HeroSection from "../../components/PublicHome/HeroSection";
 import FeaturedVehicles from "../../components/PublicHome/FeaturedVehicles";
 import CarBrands from "../../components/PublicHome/CarBrands";
 import SellYourCarSection from "../../components/PublicHome/SellYourCarSection";
@@ -23,8 +23,16 @@ import BuyAccessories from "../../components/PublicHome/BuyAccessories";
 // BIKES COMPONENTS
 // =================================
 
+import BikeHeroSection from "../../components/PublicHome/BikeHeroSection";
 import FeaturedBikes from "../../components/PublicHome/FeaturedBikes";
+import BikeBrands from "../../components/PublicHome/BikeBrands";
 import SellYourBikeSection from "../../components/PublicHome/SellYourBikeSection";
+import BikeHotspotAds from "../../components/PublicHome/BikeHotspotAds";
+import SellOnClicksBike from "../../components/PublicHome/SellOnClicksBike";
+import BuyWithEaseBike from "../../components/PublicHome/BuyWithEaseBike";
+import FeaturedBikeDealers from "../../components/PublicHome/FeaturedBikeDealers";
+import ManageYourBike from "../../components/PublicHome/ManageYourBike";
+import BuyBikeAccessories from "../../components/PublicHome/BuyBikeAccessories";
 
 // =================================
 // COMMON COMPONENTS
@@ -45,14 +53,13 @@ function PublicHome() {
       />
 
       <main>
-        <HeroSection />
-
         {/* =================================
-            CARS HOMEPAGE SECTION
+            CARS HOMEPAGE
         ================================= */}
 
         {activeCategory === "Cars" && (
           <>
+            <HeroSection />
             <FeaturedVehicles />
             <CarBrands />
             <SellYourCarSection />
@@ -66,13 +73,24 @@ function PublicHome() {
         )}
 
         {/* =================================
-            BIKES HOMEPAGE SECTION
+            BIKES HOMEPAGE
         ================================= */}
 
         {activeCategory === "Bikes" && (
           <>
+            <BikeHeroSection />
             <FeaturedBikes />
+            <BikeBrands />
+            <BikeHotspotAds />
+            <SellOnClicksBike />
+            <BuyWithEaseBike />
+            <FeaturedBikeDealers />
+            <ManageYourBike />
+            <BuyBikeAccessories />
             <SellYourBikeSection />
+            
+            
+            
           </>
         )}
 

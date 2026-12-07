@@ -1,0 +1,167 @@
+
+.manage-your-bike-section {
+  width: 100%;
+  min-height: 848px;
+  padding: 25px 4.5% 60px;
+  box-sizing: border-box;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.manage-your-bike-container {
+  width: 100%;
+  max-width: 1838px;
+  margin: 0 auto;
+}
+
+.manage-your-bike-header {
+  width: 100%;
+}
+
+.manage-your-bike-label {
+  display: block;
+  color: #0872fe;
+  font-size: 22.33px;
+  font-weight: 500;
+  line-height: 47px;
+  letter-spacing: 1px;
+}
+
+.manage-your-bike-header h2 {
+  margin: 5px 0 0;
+  color: #010101;
+  font-size: 46.33px;
+  font-weight: 600;
+  line-height: 86px;
+}
+
+.manage-your-bike-header p {
+  max-width: 1269px;
+  margin: 0;
+  color: #010101;
+  font-size: 27.01px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.manage-your-bike-content {
+  display: grid;
+  grid-template-columns: repeat(3, 531px);
+  gap: 30px;
+  margin-top: 45px;
+}
+
+.manage-your-bike-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 531px;
+  min-height: 387px;
+  box-sizing: border-box;
+  padding: 0 0 0 22px;
+  color: #010101;
+}
+
+.manage-your-bike-icon {
+  width: 100%;
+  height: 77px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 0;
+  box-sizing: border-box;
+}
+
+.manage-bike-icon-placeholder {
+  width: 150px;
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.manage-bike-icon-placeholder span {
+  font-size: 100px;
+  line-height: 1;
+}
+
+.manage-your-bike-divider {
+  width: 100%;
+  height: 1px;
+  margin-left: -22px;
+  background: rgba(0, 0, 0, 0.36);
+}
+
+.manage-your-bike-card h3 {
+  margin: 65px 0 0;
+  color: #010101;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 86px;
+}
+
+.manage-your-bike-card p {
+  max-width: 490px;
+  margin: 0;
+  color: #010101;
+  font-size: 20.01px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.manage-your-bike-bottom-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.36);
+}
+
+@media (max-width: 1750px) {
+  .manage-your-bike-content {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .manage-your-bike-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .manage-your-bike-content {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-your-bike-card {
+    max-width: 531px;
+  }
+}
+
+@media (max-width: 768px) {
+  .manage-your-bike-section {
+    min-height: auto;
+    padding: 35px 20px 50px;
+  }
+
+  .manage-your-bike-header h2 {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  .manage-your-bike-header p {
+    font-size: 17px;
+  }
+
+  .manage-your-bike-card h3 {
+    font-size: 23px;
+    line-height: 1.4;
+    margin-top: 45px;
+  }
+
+  .manage-your-bike-card p {
+    font-size: 16px;
+  }
+}

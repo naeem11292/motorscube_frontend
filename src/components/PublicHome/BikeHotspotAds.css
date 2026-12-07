@@ -1,0 +1,307 @@
+
+/* =========================================
+   BIKE HOTSPOT ADS SECTION
+========================================= */
+
+.bike-hotspot-section {
+  width: 100%;
+  padding: 65px 20px;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.bike-hotspot-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.bike-hotspot-header {
+  width: 100%;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.bike-hotspot-label {
+  display: block;
+  color: #0872FE;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.bike-hotspot-title {
+  color: #171717;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.bike-hotspot-subtitle {
+  font-size: 15px;
+  color: #666666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* =========================================
+   BIKE GRID
+========================================= */
+
+.bike-hotspot-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+/* =========================================
+   BIKE CARD
+========================================= */
+
+.bike-hotspot-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e9e9e9;
+  border-radius: 12px;
+  box-shadow: none;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bike-hotspot-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
+}
+
+/* =========================================
+   BIKE IMAGE
+========================================= */
+
+.bike-hotspot-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  min-height: 230px;
+  overflow: hidden;
+  background: #f2f2f2;
+  display: block;
+}
+
+.bike-hotspot-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.bike-hotspot-card:hover .bike-hotspot-card-image {
+  transform: scale(1.05);
+}
+
+.bike-hotspot-demo-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 7px 13px;
+  background: #0872FE;
+  color: #ffffff;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   BIKE INFORMATION
+========================================= */
+
+.bike-hotspot-card-content {
+  flex: 1;
+  min-height: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: #ffffff;
+}
+
+.bike-hotspot-bike-title {
+  color: #222222;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.bike-hotspot-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.bike-hotspot-price {
+  color: #0872FE;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.bike-hotspot-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #eeeeee;
+  margin: 0 0 12px;
+}
+
+.bike-hotspot-specs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-right: 45px;
+  margin: 0;
+  color: #777777;
+  font-size: 12px;
+}
+
+.bike-hotspot-spec-divider {
+  color: #cccccc;
+  font-size: 12px;
+}
+
+/* =========================================
+   ARROW BUTTON
+========================================= */
+
+.bike-hotspot-arrow-btn {
+  position: absolute;
+  bottom: 15px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #0872FE;
+  background: transparent;
+  color: #0872FE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bike-hotspot-arrow-btn:hover {
+  background: #0872FE;
+  color: #ffffff;
+}
+
+/* =========================================
+   MESSAGE / NOTICE
+========================================= */
+
+.bike-hotspot-message {
+  width: 100%;
+  padding: 35px 15px;
+  color: #777777;
+  text-align: center;
+  font-size: 15px;
+}
+
+.bike-hotspot-notice {
+  width: 100%;
+  text-align: center;
+  color: #777777;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.bike-hotspot-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.bike-hotspot-see-all-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 28px;
+  border: 1px solid #0872FE;
+  background: transparent;
+  color: #0872FE;
+  border-radius: 30px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.bike-hotspot-see-all-btn:hover {
+  background: #0872FE;
+  color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .bike-hotspot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .bike-hotspot-title {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bike-hotspot-section {
+    padding: 45px 15px;
+  }
+
+  .bike-hotspot-header {
+    margin-bottom: 22px;
+  }
+
+  .bike-hotspot-title {
+    font-size: 23px;
+  }
+
+  .bike-hotspot-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .bike-hotspot-image-wrapper {
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .bike-hotspot-card-content {
+    padding: 15px;
+  }
+}
