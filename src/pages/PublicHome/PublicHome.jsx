@@ -35,6 +35,19 @@ import ManageYourBike from "../../components/PublicHome/ManageYourBike";
 import BuyBikeAccessories from "../../components/PublicHome/BuyBikeAccessories";
 
 // =================================
+// COMMERCIAL COMPONENTS
+// =================================
+import CommercialHeroSection from "../../components/PublicHome/CommercialHeroSection";
+
+// =================================
+// PLANTS COMPONENTS
+// =================================
+
+// =================================
+// MACHINERY COMPONENTS
+//==================================
+
+// =================================
 // COMMON COMPONENTS
 // =================================
 
@@ -93,10 +106,25 @@ function PublicHome() {
             
           </>
         )}
-
+            {/* =================================
+            BIKES HOMEPAGE
+             ================================= */}
+            {activeCategory ==="Commercial" &&(
+              <>
+              <CommercialHeroSection />
+              </>
+            )}
         {/* =================================
             COMMON HOMEPAGE SECTIONS
         ================================= */}
+
+        {/* ===============================
+        Plants HOMEPAGE
+         ==================================*/}
+         {activeCategory ==="Plants" &&(
+          <>
+            </>
+         )}
 
         <BusinessServicesSection />
         <AboutMotorsCube />
