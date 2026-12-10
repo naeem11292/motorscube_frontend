@@ -1,0 +1,161 @@
+
+.sell-machinery-section {
+  width: 100%;
+  padding: 65px 20px;
+  background: #f7f7f7;
+  font-family: "Poppins", sans-serif;
+}
+
+.sell-machinery-container {
+  max-width: 1200px;
+  width: 100%;
+  min-height: 350px;
+  margin: 0 auto;
+  padding: 35px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.sell-machinery-content {
+  flex: 1;
+  max-width: 540px;
+}
+
+.sell-machinery-eyebrow {
+  display: block;
+  margin-bottom: 15px;
+  color: #e63946;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.sell-machinery-content h2 {
+  margin: 0 0 15px;
+  color: #171717;
+  font-size: 36px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.sell-machinery-description {
+  margin: 0 0 28px;
+  color: #666666;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.sell-machinery-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sell-machinery-create-btn,
+.sell-machinery-manage-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.sell-machinery-create-btn {
+  color: #ffffff;
+  background: #e63946;
+  border: 1px solid #e63946;
+}
+
+.sell-machinery-create-btn:hover {
+  background: #bd2532;
+  border-color: #bd2532;
+}
+
+.sell-machinery-manage-btn {
+  color: #222222;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+}
+
+.sell-machinery-manage-btn:hover {
+  color: #e63946;
+  border-color: #e63946;
+}
+
+.sell-machinery-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.sell-machinery-image img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  max-height: 320px;
+  object-fit: contain;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .sell-machinery-section {
+    padding: 40px 15px;
+  }
+
+  .sell-machinery-container {
+    flex-direction: column;
+    padding: 30px 22px;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .sell-machinery-content {
+    max-width: 100%;
+  }
+
+  .sell-machinery-content h2 {
+    font-size: 28px;
+  }
+
+  .sell-machinery-description {
+    font-size: 15px;
+  }
+
+  .sell-machinery-actions {
+    justify-content: center;
+  }
+
+  .sell-machinery-image img {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sell-machinery-content h2 {
+    font-size: 24px;
+  }
+
+  .sell-machinery-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .sell-machinery-create-btn,
+  .sell-machinery-manage-btn {
+    width: 100%;
+  }
+}

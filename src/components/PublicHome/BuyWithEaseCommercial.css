@@ -1,0 +1,204 @@
+
+/* =========================================
+   BUY WITH EASE - COMMERCIAL SECTION
+========================================= */
+
+.buy-ease-commercial-section {
+  width: 100%;
+  min-height: 848px;
+  padding: 25px 83px 60px;
+  background: #FFFFFF;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.buy-ease-commercial-container {
+  width: 100%;
+  max-width: 1838px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+
+.buy-ease-commercial-header {
+  width: 100%;
+}
+
+.buy-ease-commercial-label {
+  display: block;
+  color: #0872FE;
+  font-size: 22.33px;
+  font-weight: 500;
+  line-height: 86px;
+  letter-spacing: 1px;
+}
+
+.buy-ease-commercial-title {
+  margin: 0;
+  color: #010101;
+  font-size: 46.33px;
+  font-weight: 600;
+  line-height: 86px;
+}
+
+.buy-ease-commercial-subtitle {
+  max-width: 1102px;
+  margin: 0 0 45px 3px;
+  color: #010101;
+  font-size: 27.01px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* BENEFITS GRID */
+
+.buy-ease-commercial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  width: 100%;
+}
+
+.buy-ease-commercial-card {
+  position: relative;
+  min-height: 387px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* ICON */
+
+.buy-ease-commercial-icon-container {
+  width: 125px;
+  height: 128px;
+  flex-shrink: 0;
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0px 0px 25.4px 0px #DD010142;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12.61deg);
+  margin-bottom: 26px;
+  margin-left: 5px;
+  overflow: visible;
+}
+
+.buy-ease-commercial-image {
+  width: 88px;
+  height: 92px;
+  object-fit: contain;
+  display: block;
+  transform: rotate(12.61deg);
+}
+
+/* BORDER LINES */
+
+.buy-ease-commercial-top-line,
+.buy-ease-commercial-bottom-line {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background: #000000;
+  opacity: 0.36;
+}
+
+/* CARD CONTENT */
+
+.buy-ease-commercial-card-title {
+  margin: 65px 22px 12px;
+  color: #010101;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.buy-ease-commercial-card-description {
+  margin: 0 22px 20px;
+  color: #010101;
+  font-size: 20.01px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.buy-ease-commercial-bottom-line {
+  margin-top: auto;
+}
+
+/* TABLET */
+
+@media (max-width: 1200px) {
+  .buy-ease-commercial-section {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .buy-ease-commercial-grid {
+    gap: 25px;
+  }
+
+  .buy-ease-commercial-card-title {
+    font-size: 23px;
+  }
+
+  .buy-ease-commercial-card-description {
+    font-size: 18px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .buy-ease-commercial-section {
+    padding: 25px 22px 45px;
+  }
+
+  .buy-ease-commercial-title {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+
+  .buy-ease-commercial-subtitle {
+    font-size: 18px;
+    margin-top: 12px;
+  }
+
+  .buy-ease-commercial-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .buy-ease-commercial-card {
+    min-height: 360px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .buy-ease-commercial-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .buy-ease-commercial-label {
+    font-size: 19px;
+  }
+
+  .buy-ease-commercial-title {
+    font-size: 29px;
+  }
+
+  .buy-ease-commercial-subtitle {
+    font-size: 16px;
+  }
+
+  .buy-ease-commercial-card-title {
+    font-size: 22px;
+  }
+
+  .buy-ease-commercial-card-description {
+    font-size: 17px;
+  }
+}

@@ -1,11 +1,12 @@
+
 /* =========================================
    FEATURED DEALERS SECTION
 ========================================= */
 
 .featured-dealers-section {
   width: 100%;
-  min-height: 1011px;
-  padding: 176px 4.4% 76px;
+  min-height: auto;
+  padding: 65px 4.4% 55px;
   position: relative;
   overflow: hidden;
 
@@ -18,7 +19,7 @@
 
 .featured-dealers-overlay {
   width: 100%;
-  min-height: 759px;
+  min-height: auto;
 
   background: rgba(20, 20, 20, 0.31);
   backdrop-filter: blur(10.5px);
@@ -27,10 +28,9 @@
 
 .featured-dealers-container {
   width: 100%;
-  max-width: 1756px;
-  min-height: 759px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding-bottom: 30px;
+  padding-bottom: 15px;
 }
 
 /* =========================================
@@ -39,9 +39,9 @@
 
 .featured-dealers-top {
   display: grid;
-  grid-template-columns: 552px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   align-items: start;
-  column-gap: 35px;
+  column-gap: 25px;
 }
 
 .featured-dealers-heading {
@@ -49,42 +49,45 @@
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
-  padding-top: 0;
 }
 
 .featured-dealers-label {
   color: #DD0101;
-  font-size: 22.33px;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 47px;
+  line-height: 30px;
   letter-spacing: 1px;
 }
 
 .featured-dealers-heading h2 {
   margin: 0;
   color: #FFFFFF;
-  font-size: 46.33px;
+  font-size: 28px;
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .featured-dealers-heading p {
-  max-width: 943px;
-  margin: 5px 0 18px;
+  max-width: 650px;
+  margin: 6px 0 14px;
   color: #FFFFFF;
-  font-size: 27.01px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
 }
+
+/* =========================================
+   BROWSE BUTTON
+========================================= */
 
 .browse-dealers-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  min-width: 131px;
-  min-height: 25px;
-  padding: 3px 12px;
+  min-width: 110px;
+  min-height: 29px;
+  padding: 5px 13px;
 
   border: 1px solid #0872FE;
   border-radius: 20px;
@@ -93,7 +96,7 @@
   background: transparent;
 
   font-family: "Roboto", sans-serif;
-  font-size: 16.43px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
 
@@ -106,43 +109,47 @@
 }
 
 /* =========================================
-   DEALER CARDS - FIXED DIMENSIONS
+   DEALER CARDS
 ========================================= */
 
 .featured-dealer-card {
-  width: 552px;
-  min-width: 552px;
-  max-width: 552px;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
 
-  height: 349px;
-  min-height: 349px;
-  max-height: 349px;
+  height: 180px;
+  min-height: 180px;
+  max-height: 180px;
 
   box-sizing: border-box;
-  padding: 20px;
+  padding: 12px;
 
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
 
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 15px;
 
   background: rgba(255, 255, 255, 0.075);
-  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.025);
 }
 
 .featured-dealer-name {
   color: #FFFFFF;
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 400;
   text-align: center;
 }
 
+/* =========================================
+   DEALER LOGO
+========================================= */
+
 .featured-dealer-logo {
-  width: 275px;
-  height: 264px;
+  width: 160px;
+  height: 120px;
 
   display: flex;
   flex-direction: column;
@@ -152,17 +159,25 @@
   text-align: center;
 }
 
+.featured-dealer-image {
+  width: 100%;
+  height: 100%;
+  max-width: 140px;
+  max-height: 110px;
+  object-fit: contain;
+}
+
 .dealer-logo-main {
-  font-size: 28px;
+  font-size: 21px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -1px;
 }
 
 .dealer-logo-tagline {
-  margin-top: 5px;
+  margin-top: 4px;
   color: #FFFFFF;
-  font-size: 15px;
+  font-size: 11px;
 }
 
 /* CarAamad */
@@ -175,7 +190,7 @@
 
 .zubair .dealer-logo-main {
   color: #ED1734;
-  font-size: 30px;
+  font-size: 22px;
   font-style: italic;
   text-shadow: 2px 2px 0 #FFFFFF;
 }
@@ -184,7 +199,7 @@
 
 .carnation .dealer-logo-main {
   color: #FFFFFF;
-  font-size: 27px;
+  font-size: 20px;
   font-style: italic;
   letter-spacing: 1px;
   text-shadow: 0 3px 0 #087C55;
@@ -194,65 +209,94 @@
 
 .carjapan .dealer-logo-main {
   color: #FF424E;
-  font-size: 22px;
+  font-size: 18px;
   font-style: italic;
   text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
 }
 
 /* =========================================
-   BOTTOM THREE DEALERS
+   BOTTOM DEALERS
 ========================================= */
 
 .featured-dealers-grid {
   display: grid;
-  grid-template-columns: repeat(3, 552px);
-  gap: 18px;
-  margin-top: 40px;
+  grid-template-columns: repeat(3, 240px);
+  gap: 15px;
+  margin-top: 25px;
 }
 
 /* =========================================
-   RESPONSIVE
-   Cards retain their fixed dimensions.
+   LOADING / EMPTY STATUS
 ========================================= */
 
-@media (max-width: 1200px) {
-  .featured-dealers-section {
-    padding-left: 25px;
-    padding-right: 25px;
-    overflow-x: auto;
-  }
-
-  .featured-dealers-container {
-    width: 1756px;
-    margin-left: 0;
-  }
-}
-
-@media (max-width: 600px) {
-  .featured-dealers-section {
-    padding: 45px 18px;
-  }
-
-  .featured-dealers-container {
-    width: 1756px;
-  }
-}
-.featured-dealer-image {
-  width: 100%;
-  height: 100%;
-  max-width: 275px;
-  max-height: 264px;
-  object-fit: contain;
-}
-
 .featured-dealers-status {
-  width: 552px;
-  min-height: 150px;
+  width: 240px;
+  min-height: 100px;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+
+  color: #FFFFFF;
   font-family: "Poppins", sans-serif;
-  font-size: 18px;
+  font-size: 13px;
   text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .featured-dealers-section {
+    padding: 50px 25px;
+  }
+
+  .featured-dealers-top {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .featured-dealers-heading {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .featured-dealers-grid {
+    grid-template-columns: repeat(2, 240px);
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .featured-dealers-section {
+    padding: 40px 18px;
+  }
+
+  .featured-dealers-heading h2 {
+    font-size: 23px;
+  }
+
+  .featured-dealers-heading p {
+    font-size: 14px;
+  }
+
+  .featured-dealers-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 15px;
+  }
+
+  .featured-dealer-card {
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
+  }
+
+  .featured-dealers-status {
+    width: 240px;
+  }
 }

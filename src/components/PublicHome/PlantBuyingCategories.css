@@ -1,0 +1,131 @@
+
+.plant-buying-categories {
+  width: 100%;
+  padding: 75px 6%;
+  background: #f7f8fa;
+}
+
+.plant-buying-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.plant-buying-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 45px;
+}
+
+.plant-buying-subtitle {
+  display: inline-block;
+  color: #f5a623;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.plant-buying-heading h2 {
+  color: #171717;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 0 0 15px;
+}
+
+.plant-buying-heading p {
+  color: #707070;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.plant-buying-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.plant-buying-card {
+  min-height: 290px;
+  padding: 35px 30px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plant-buying-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+.plant-buying-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #fff4df;
+  font-size: 34px;
+}
+
+.plant-buying-card-content h3 {
+  color: #191919;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 25px 0 10px;
+}
+
+.plant-buying-card-content p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+.plant-buying-link {
+  color: #e99b16;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.plant-buying-link span {
+  font-size: 19px;
+  margin-left: 5px;
+  transition: margin-left 0.2s ease;
+}
+
+.plant-buying-card:hover .plant-buying-link span {
+  margin-left: 11px;
+}
+
+@media (max-width: 900px) {
+  .plant-buying-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .plant-buying-categories {
+    padding: 55px 5%;
+  }
+
+  .plant-buying-heading h2 {
+    font-size: 26px;
+  }
+
+  .plant-buying-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .plant-buying-card {
+    min-height: 250px;
+  }
+}

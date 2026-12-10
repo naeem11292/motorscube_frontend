@@ -1,0 +1,128 @@
+
+.machinery-buying-categories {
+  width: 100%;
+  padding: 75px 6%;
+  background: #f7f8fa;
+}
+
+.machinery-buying-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.machinery-buying-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 45px;
+}
+
+.machinery-buying-heading span {
+  display: inline-block;
+  color: #f5a623;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.machinery-buying-heading h2 {
+  color: #171717;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 0 0 15px;
+}
+
+.machinery-buying-heading p {
+  color: #707070;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.machinery-buying-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.machinery-buying-card {
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.machinery-buying-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+}
+
+.machinery-buying-image {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.machinery-buying-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.machinery-buying-card:hover .machinery-buying-image img {
+  transform: scale(1.06);
+}
+
+.machinery-buying-content {
+  padding: 25px;
+}
+
+.machinery-buying-content h3 {
+  color: #191919;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.machinery-buying-content p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 48px;
+  margin: 0 0 20px;
+}
+
+.machinery-buying-link {
+  color: #e99b16;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.machinery-buying-link span {
+  font-size: 19px;
+  margin-left: 5px;
+}
+
+@media (max-width: 900px) {
+  .machinery-buying-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .machinery-buying-categories {
+    padding: 55px 5%;
+  }
+
+  .machinery-buying-heading h2 {
+    font-size: 26px;
+  }
+
+  .machinery-buying-grid {
+    grid-template-columns: 1fr;
+  }
+}

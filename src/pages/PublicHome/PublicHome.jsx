@@ -38,16 +38,26 @@ import BuyBikeAccessories from "../../components/PublicHome/BuyBikeAccessories";
 // COMMERCIAL COMPONENTS
 // =================================
 import CommercialHeroSection from "../../components/PublicHome/CommercialHeroSection";
-
+import CommericalPrenium from "../../components/PublicHome/CommericalPrenium";
+import CommercialBrands from "../../components/PublicHome/CommericalBrands";
+import FeaturedCommercialDealers from "../../components/PublicHome/FeaturedCommercialDealers";
+import ManageYourCommercial from "../../components/PublicHome/ManageYourCommercial";
+import BuyWithEaseCommercial from "../../components/PublicHome/BuyWithEaseCommercial";
+import BuyAccessoriesCommercial from "../../components/PublicHome/BuyAccessoriesCommercial";
 // =================================
 // PLANTS COMPONENTS
 // =================================
-
+import PlantBuyingCategories from "../../components/PublicHome/PlantBuyingCategories";
 // =================================
 // MACHINERY COMPONENTS
 //==================================
-
-// =================================
+import MachineryHeroSection from "../../components/PublicHome/MachineryHeroSection";
+import MachineryBuyingCategories from "../../components/PublicHome/MachineryBuyingCategories";
+import MachineryPremium from "../../components/PublicHome/MachineryPremium";
+import SellYourMachinerySection from "../../components/PublicHome/SellYourMachinerySection";
+import MachineryBuyWithEase from "../../components/PublicHome/MachineryBuyWithEase";
+import MachineryFeaturedDealers from "../../components/PublicHome/MachineryFeaturedDealers";
+import MachineryAccessories from "../../components/PublicHome/MachineryAccessories";
 // COMMON COMPONENTS
 // =================================
 
@@ -107,11 +117,18 @@ function PublicHome() {
           </>
         )}
             {/* =================================
-            BIKES HOMEPAGE
+            COMMERCIAL HOMEPAGE
              ================================= */}
             {activeCategory ==="Commercial" &&(
               <>
               <CommercialHeroSection />
+              <CommericalPrenium />
+              <CommercialBrands />
+              <BuyWithEaseCommercial />
+              <ManageYourCommercial />
+              <FeaturedCommercialDealers />
+              <BuyAccessoriesCommercial />
+
               </>
             )}
         {/* =================================
@@ -121,8 +138,16 @@ function PublicHome() {
         {/* ===============================
         Plants HOMEPAGE
          ==================================*/}
-         {activeCategory ==="Plants" &&(
+         {activeCategory ==="Machinery" &&(
           <>
+              <MachineryHeroSection />
+             
+               <MachineryBuyingCategories />
+               <MachineryPremium />
+               <SellYourMachinerySection />
+               <MachineryBuyWithEase />
+               <MachineryFeaturedDealers />
+               <MachineryAccessories />
             </>
          )}
 

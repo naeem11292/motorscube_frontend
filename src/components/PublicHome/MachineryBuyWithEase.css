@@ -1,0 +1,186 @@
+
+.machinery-buy-ease-section {
+  width: 100%;
+  min-height: 848px;
+  padding: 25px 83px 60px;
+  background: #FFFFFF;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.machinery-buy-ease-container {
+  width: 100%;
+  max-width: 1838px;
+  margin: 0 auto;
+}
+
+.machinery-buy-ease-header {
+  width: 100%;
+}
+
+.machinery-buy-ease-label {
+  display: block;
+  color: #0872FE;
+  font-size: 22.33px;
+  font-weight: 500;
+  line-height: 86px;
+  letter-spacing: 1px;
+}
+
+.machinery-buy-ease-title {
+  margin: 0;
+  color: #010101;
+  font-size: 46.33px;
+  font-weight: 600;
+  line-height: 86px;
+}
+
+.machinery-buy-ease-subtitle {
+  max-width: 1102px;
+  margin: 0 0 45px 3px;
+  color: #010101;
+  font-size: 27.01px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.machinery-buy-ease-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  width: 100%;
+}
+
+.machinery-buy-ease-card {
+  position: relative;
+  min-height: 387px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.machinery-buy-ease-icon-container {
+  width: 125px;
+  height: 128px;
+  flex-shrink: 0;
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0px 0px 25.4px 0px #DD010142;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12.61deg);
+  margin-bottom: 26px;
+  margin-left: 5px;
+  overflow: visible;
+}
+
+.machinery-buy-ease-image {
+  width: 88px;
+  height: 92px;
+  object-fit: contain;
+  display: block;
+  transform: rotate(12.61deg);
+}
+
+.machinery-buy-ease-top-line,
+.machinery-buy-ease-bottom-line {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background: #000000;
+  opacity: 0.36;
+}
+
+.machinery-buy-ease-card-title {
+  margin: 65px 22px 12px;
+  color: #010101;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.machinery-buy-ease-card-description {
+  margin: 0 22px 20px;
+  color: #010101;
+  font-size: 20.01px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.machinery-buy-ease-bottom-line {
+  margin-top: auto;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .machinery-buy-ease-section {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .machinery-buy-ease-grid {
+    gap: 25px;
+  }
+
+  .machinery-buy-ease-card-title {
+    font-size: 23px;
+  }
+
+  .machinery-buy-ease-card-description {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .machinery-buy-ease-section {
+    padding: 25px 22px 45px;
+  }
+
+  .machinery-buy-ease-title {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+
+  .machinery-buy-ease-subtitle {
+    font-size: 18px;
+    margin-top: 12px;
+  }
+
+  .machinery-buy-ease-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .machinery-buy-ease-card {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 480px) {
+  .machinery-buy-ease-section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .machinery-buy-ease-label {
+    font-size: 19px;
+  }
+
+  .machinery-buy-ease-title {
+    font-size: 29px;
+  }
+
+  .machinery-buy-ease-subtitle {
+    font-size: 16px;
+  }
+
+  .machinery-buy-ease-card-title {
+    font-size: 22px;
+  }
+
+  .machinery-buy-ease-card-description {
+    font-size: 17px;
+  }
+}

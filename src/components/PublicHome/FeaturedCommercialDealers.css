@@ -1,0 +1,185 @@
+/* =========================================
+   FEATURED COMMERCIAL DEALERS
+========================================= */
+
+.featured-commercial-dealers-section {
+  width: 100%;
+  min-height: auto;
+  padding: 80px 4.4%;
+  position: relative;
+  overflow: hidden;
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  font-family: "Poppins", sans-serif;
+}
+
+.featured-commercial-dealers-overlay {
+  width: 100%;
+  min-height: auto;
+  background: rgba(20, 20, 20, 0.31);
+  backdrop-filter: blur(10.5px);
+}
+
+.featured-commercial-dealers-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* TOP AREA */
+
+.featured-commercial-dealers-top {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+}
+
+.featured-commercial-dealers-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.featured-commercial-dealers-label {
+  color: #DD0101;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.featured-commercial-dealers-heading h2 {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.featured-commercial-dealers-heading p {
+  margin: 8px 0 18px;
+  color: #FFFFFF;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.browse-commercial-dealers-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border: 1px solid #0872FE;
+  border-radius: 20px;
+  color: #0872FE;
+  background: transparent;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.browse-commercial-dealers-btn:hover {
+  color: #FFFFFF;
+  background: #0872FE;
+}
+
+/* DEALER CARD */
+
+.featured-commercial-dealer-card {
+  width: 300px;
+  height: 230px;
+  box-sizing: border-box;
+  padding: 15px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.featured-commercial-dealer-name {
+  color: #FFFFFF;
+  font-size: 14px;
+  text-align: center;
+}
+
+.featured-commercial-dealer-logo {
+  width: 200px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featured-commercial-dealer-image {
+  width: 100%;
+  height: 100%;
+  max-width: 180px;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+.commercial-dealer-logo-main {
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* BOTTOM DEALERS */
+
+.featured-commercial-dealers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.featured-commercial-dealers-status {
+  width: 300px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 16px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .featured-commercial-dealers-top {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-commercial-dealers-heading {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .featured-commercial-dealers-grid {
+    grid-template-columns: repeat(2, 300px);
+  }
+}
+
+@media (max-width: 650px) {
+  .featured-commercial-dealers-section {
+    padding: 45px 18px;
+  }
+
+  .featured-commercial-dealers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-commercial-dealer-card {
+    width: 100%;
+    max-width: 300px;
+  }
+}
