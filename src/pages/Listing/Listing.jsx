@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import { getAllListings } from "../../api/listing.api";
 import FeaturedDealerships from "../../components/Dealership/FeaturedDealerships";
@@ -8,9 +8,94 @@ import MoreFilters from "./MoreFilters";
 import "./Listing.css";
 
 const API_BASE = "http://localhost:5000";
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 25;
 
-// TEMPORARY DEMO PROMOTION ADS
+const brandLogos = {
+  Honda: "https://cdn.simpleicons.org/honda/111111",
+  Suzuki: "https://cdn.simpleicons.org/suzuki/111111",
+  Toyota: "https://cdn.simpleicons.org/toyota/111111",
+  Nissan: "https://cdn.simpleicons.org/nissan/111111",
+  Daewoo: "https://cdn.simpleicons.org/daewoo/111111",
+  BMW: "https://cdn.simpleicons.org/bmw/111111",
+  Audi: "https://cdn.simpleicons.org/audi/111111",
+  FAW: "https://cdn.simpleicons.org/faw/111111",
+};
+
+const MACHINERY_DEMO_IMAGES = [
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85",
+];
+
+const DEMO_MACHINERY_LISTINGS = [
+  {
+    listing_id: "demo-machinery-001",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "machinery",
+    make: "Caterpillar",
+    model: "320",
+    version: "Standard",
+    year: 2023,
+    condition: "Used",
+    weight: "22,000 kg",
+    dimensions: "9.5 × 2.8 × 3.0 m",
+    hours_used: 1250,
+    registration_city: "Lahore",
+    display_price: 18500000,
+    description:
+      "Caterpillar 320 excavator in excellent working condition. Suitable for construction, excavation and heavy-duty projects. Well maintained with reliable performance.",
+    images: MACHINERY_DEMO_IMAGES,
+    is_demo: true,
+  },
+  {
+    listing_id: "demo-machinery-002",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "machinery",
+    make: "JCB",
+    model: "3DX",
+    version: "Eco",
+    year: 2022,
+    condition: "Used",
+    weight: "8,100 kg",
+    dimensions: "5.6 × 2.4 × 3.0 m",
+    hours_used: 1800,
+    registration_city: "Islamabad",
+    display_price: 12500000,
+    description:
+      "JCB 3DX backhoe loader with strong digging performance and reliable hydraulics. Ideal for construction and earthmoving work.",
+    images: MACHINERY_DEMO_IMAGES,
+    is_demo: true,
+  },
+  {
+    listing_id: "demo-machinery-003",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "machinery",
+    make: "Komatsu",
+    model: "D65",
+    version: "Standard",
+    year: 2021,
+    condition: "Used",
+    weight: "20,500 kg",
+    dimensions: "5.4 × 3.5 × 3.2 m",
+    hours_used: 2400,
+    registration_city: "Rawalpindi",
+    display_price: 22000000,
+    description:
+      "Komatsu D65 bulldozer suitable for land development, road construction and heavy earthmoving operations.",
+    images: MACHINERY_DEMO_IMAGES,
+    is_demo: true,
+  },
+];
+
 const DEMO_PROMOTION_ADS = [
   {
     listing_id: "demo-hotspot-001",
@@ -79,6 +164,81 @@ const DEMO_PROMOTION_ADS = [
   },
 ];
 
+const DEMO_BIKE_HOTSPOT_ADS = [
+  {
+    listing_id: "demo-hotspot-bike-001",
+    sale_id: "demo-hotspot-bike-001",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "bike",
+    make: "Yamaha",
+    model: "YBR 125G",
+    version: "Special Edition",
+    year: 2024,
+    engine_capacity: 125,
+    fuel_type: "Petrol",
+    condition: "Used",
+    registration_city: "Lahore",
+    city: "Lahore",
+    display_price: 485000,
+    price: 485000,
+    description:
+      "Yamaha YBR 125G Special Edition in excellent condition. A comfortable and reliable motorcycle for everyday commuting.",
+    images: [
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
+    ],
+    is_demo: true,
+  },
+  {
+    listing_id: "demo-hotspot-bike-002",
+    sale_id: "demo-hotspot-bike-002",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "bike",
+    make: "Honda",
+    model: "CB 150F",
+    version: "Special Edition",
+    year: 2024,
+    engine_capacity: 150,
+    fuel_type: "Petrol",
+    condition: "Used",
+    registration_city: "Islamabad",
+    city: "Islamabad",
+    display_price: 520000,
+    price: 520000,
+    description:
+      "Honda CB 150F Special Edition with a sporty design and comfortable riding position.",
+    images: [
+      "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85",
+    ],
+    is_demo: true,
+  },
+  {
+    listing_id: "demo-hotspot-bike-003",
+    sale_id: "demo-hotspot-bike-003",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "bike",
+    make: "Suzuki",
+    model: "GS 150",
+    version: "Standard",
+    year: 2023,
+    engine_capacity: 150,
+    fuel_type: "Petrol",
+    condition: "Used",
+    registration_city: "Rawalpindi",
+    city: "Rawalpindi",
+    display_price: 390000,
+    price: 390000,
+    description:
+      "Suzuki GS 150 Standard offering a comfortable ride and dependable performance.",
+    images: [
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85",
+    ],
+    is_demo: true,
+  },
+];
+
 const EMPTY_ADVANCED_FILTERS = {
   condition: [],
   city: [],
@@ -104,6 +264,40 @@ const EMPTY_ADVANCED_FILTERS = {
   withPictures: false,
 };
 
+// CHECK JWT SESSION
+const hasValidSession = () => {
+  try {
+    const storedToken = localStorage.getItem("motorscube_token");
+
+    if (!storedToken) return false;
+
+    const token = storedToken.replace(/^Bearer\s+/i, "").trim();
+    const parts = token.split(".");
+
+    if (parts.length !== 3) return false;
+
+    const base64 = parts[1]
+      .replace(/-/g, "+")
+      .replace(/_/g, "/");
+
+    const paddedBase64 =
+      base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+
+    const payload = JSON.parse(atob(paddedBase64));
+
+    return (
+      typeof payload.exp === "number" &&
+      payload.exp * 1000 > Date.now()
+    );
+  } catch {
+    return false;
+  }
+};
+
+// NORMALIZE TEXT
+const normalize = (value) =>
+  String(value || "").trim().toLowerCase();
+
 // IMAGE URLS
 const getImageUrls = (images) => {
   if (!images) return [];
@@ -123,10 +317,7 @@ const getImageUrls = (images) => {
   }
 
   return parsedImages
-    .filter(
-      (image) =>
-        typeof image === "string" && image.trim()
-    )
+    .filter((image) => typeof image === "string" && image.trim())
     .map((filename) => {
       if (/^https?:\/\//i.test(filename)) {
         return filename;
@@ -143,11 +334,7 @@ const getImageUrls = (images) => {
 
 // PRICE
 const formatPrice = (value) => {
-  if (
-    value === null ||
-    value === undefined ||
-    value === ""
-  ) {
+  if (value === null || value === undefined || value === "") {
     return "Price on request";
   }
 
@@ -160,24 +347,30 @@ const formatPrice = (value) => {
   return `PKR ${number.toLocaleString("en-PK")}`;
 };
 
-// PICTURES
-const hasPictures = (images) =>
-  getImageUrls(images).length > 0;
-
 // PROMOTION PLAN
 const getListingPlan = (item) => {
-  const plan = String(
-    item.promotion_plan ||
-      item.ad_plan ||
-      item.listing_plan ||
-      "normal"
-  )
-    .trim()
-    .toLowerCase()
-    .replace(/[\s_-]+/g, "");
+  const plans = [
+    item.promotion_plan,
+    item.ad_plan,
+    item.listing_plan,
+    item.upgrade_to,
+    item.post_type,
+  ]
+    .filter(
+      (value) =>
+        value !== null &&
+        value !== undefined &&
+        String(value).trim() !== ""
+    )
+    .map((value) =>
+      String(value)
+        .trim()
+        .toLowerCase()
+        .replace(/[\s_-]+/g, "")
+    );
 
-  if (plan === "hotspot") return "hotspot";
-  if (plan === "supreme") return "supreme";
+  if (plans.includes("hotspot")) return "hotspot";
+  if (plans.includes("supreme")) return "supreme";
 
   return "normal";
 };
@@ -198,14 +391,69 @@ const limitDescription = (description, limit) => {
   return `${value.slice(0, limit).trimEnd()}...`;
 };
 
+const getText = (...values) =>
+  values.find(
+    (value) => value !== null && value !== undefined && value !== ""
+  )?.toString().trim() || "";
+
+const matchesSelectedValues = (selectedValues, itemValues) => {
+  if (!Array.isArray(selectedValues) || selectedValues.length === 0) {
+    return true;
+  }
+
+  const values = Array.isArray(itemValues) ? itemValues : [itemValues];
+
+  return selectedValues.some((selected) =>
+    values.some(
+      (value) => normalize(value) === normalize(selected)
+    )
+  );
+};
+
 const Listing = () => {
   const navigate = useNavigate();
+  const routerLocation = useLocation();
 
-  const [selectedListingType, setSelectedListingType] =
-    useState("");
+  // AUTHENTICATION STATUS
+  const [isLoggedIn, setIsLoggedIn] = useState(hasValidSession);
 
-  const [selectedVehicleType, setSelectedVehicleType] =
-    useState("");
+  useEffect(() => {
+    const updateAuthStatus = () => {
+      setIsLoggedIn(hasValidSession());
+    };
+
+    window.addEventListener("auth-changed", updateAuthStatus);
+    window.addEventListener("storage", updateAuthStatus);
+    window.addEventListener("focus", updateAuthStatus);
+
+    return () => {
+      window.removeEventListener("auth-changed", updateAuthStatus);
+      window.removeEventListener("storage", updateAuthStatus);
+      window.removeEventListener("focus", updateAuthStatus);
+    };
+  }, []);
+
+  // URL PARAMETERS
+  const urlParams = new URLSearchParams(routerLocation.search);
+
+  const selectedMake = urlParams.get("make") || "";
+
+  const selectedPromotionPlan = normalize(
+    urlParams.get("promotion_plan")
+  );
+
+  const isPromotionPage = ["hotspot", "supreme"].includes(
+    selectedPromotionPlan
+  );
+
+  const selectedBrandLogo = Object.entries(brandLogos).find(
+    ([brand]) => normalize(brand) === normalize(selectedMake)
+  )?.[1];
+
+  const isBrandPage = Boolean(selectedMake);
+
+  const [selectedListingType, setSelectedListingType] = useState("");
+  const [selectedVehicleType, setSelectedVehicleType] = useState("");
 
   const vehicleCategories = [
     { label: "Car", value: "car", icon: "🚗" },
@@ -218,6 +466,7 @@ const Listing = () => {
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [hasLoadedListings, setHasLoadedListings] = useState(false);
 
   const [makeModel, setMakeModel] = useState("");
   const [location, setLocation] = useState("");
@@ -227,10 +476,40 @@ const Listing = () => {
     ...EMPTY_ADVANCED_FILTERS,
   });
 
-  const [showMoreFilters, setShowMoreFilters] =
-    useState(false);
-
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+
+  // READ SEARCH FILTERS FROM URL
+  useEffect(() => {
+    const params = new URLSearchParams(routerLocation.search);
+
+    const promotionPlan = normalize(
+      params.get("promotion_plan")
+    );
+
+    const isPromotion = ["hotspot", "supreme"].includes(
+      promotionPlan
+    );
+
+    const vehicleType =
+      params.get("vehicle_type") ||
+      (isPromotion ? "car" : "");
+
+    const listingType =
+      params.get("listing_type") ||
+      (vehicleType || isPromotion ? "sale" : "");
+
+    const model = params.get("model") || "";
+    const city = params.get("city") || "";
+
+    setSelectedListingType(listingType);
+    setSelectedVehicleType(vehicleType);
+    setMakeModel(model);
+    setLocation(city);
+    setCondition("all");
+    setAdvancedFilters({ ...EMPTY_ADVANCED_FILTERS });
+    setCurrentPage(1);
+  }, [routerLocation.search]);
 
   // LOAD BACKEND LISTINGS
   useEffect(() => {
@@ -238,6 +517,7 @@ const Listing = () => {
       setListings([]);
       setLoading(false);
       setError("");
+      setHasLoadedListings(false);
       return;
     }
 
@@ -246,6 +526,7 @@ const Listing = () => {
     const loadListings = async () => {
       setLoading(true);
       setError("");
+      setHasLoadedListings(false);
 
       try {
         const response = await getAllListings({
@@ -253,19 +534,19 @@ const Listing = () => {
           vehicle_type: selectedVehicleType,
         });
 
-        const result =
-          Array.isArray(response)
-            ? response
-            : Array.isArray(response?.data?.data)
-              ? response.data.data
-              : Array.isArray(response?.data?.listings)
-                ? response.data.listings
-                : Array.isArray(response?.data)
-                  ? response.data
-                  : [];
+        const result = Array.isArray(response)
+          ? response
+          : Array.isArray(response?.data?.data)
+            ? response.data.data
+            : Array.isArray(response?.data?.listings)
+              ? response.data.listings
+              : Array.isArray(response?.data)
+                ? response.data
+                : [];
 
         if (isActive) {
           setListings(result);
+          setHasLoadedListings(true);
         }
       } catch (apiError) {
         console.error("Listing API error:", apiError);
@@ -276,6 +557,7 @@ const Listing = () => {
             apiError?.response?.data?.message ||
               "Unable to load vehicle listings."
           );
+          setHasLoadedListings(true);
         }
       } finally {
         if (isActive) {
@@ -292,15 +574,17 @@ const Listing = () => {
   }, [selectedListingType, selectedVehicleType]);
 
   // COMBINE DEMO ADS WITH BACKEND LISTINGS
-  const allListings = useMemo(() => {
-    const showDemoAds =
-      selectedListingType === "sale" &&
-      selectedVehicleType === "car";
+ 
+const allListings = useMemo(() => {
+  if (selectedMake) {
+    return listings;
+  }
 
-    if (!showDemoAds) {
-      return listings;
-    }
-
+  // CAR DEMO ADS
+  if (
+    selectedListingType === "sale" &&
+    selectedVehicleType === "car"
+  ) {
     const demoIds = new Set(
       DEMO_PROMOTION_ADS.map((item) =>
         String(item.listing_id)
@@ -308,142 +592,248 @@ const Listing = () => {
     );
 
     const realListings = listings.filter(
-      (item) =>
-        !demoIds.has(String(item.listing_id))
+      (item) => !demoIds.has(String(item.listing_id))
     );
 
     return [...DEMO_PROMOTION_ADS, ...realListings];
-  }, [
-    listings,
-    selectedListingType,
-    selectedVehicleType,
-  ]);
+  }
 
-  // FILTER DEMO AND BACKEND LISTINGS TOGETHER
+  // BIKE HOTSPOT DEMO ADS
+  if (
+    selectedListingType === "sale" &&
+    selectedVehicleType === "bike"
+  ) {
+    const demoIds = new Set(
+      DEMO_BIKE_HOTSPOT_ADS.map((item) =>
+        String(item.listing_id)
+      )
+    );
+
+    const realListings = listings.filter(
+      (item) => !demoIds.has(String(item.listing_id))
+    );
+
+    return [...DEMO_BIKE_HOTSPOT_ADS, ...realListings];
+  }
+
+  // MACHINERY DEMO ADS
+  if (
+    selectedListingType === "sale" &&
+    selectedVehicleType === "machinery"
+  ) {
+    if (!hasLoadedListings || loading || error) {
+      return listings;
+    }
+
+    if (listings.length > 0) {
+      return listings;
+    }
+
+    return DEMO_MACHINERY_LISTINGS;
+  }
+
+  return listings;
+}, [
+  listings,
+  selectedMake,
+  selectedListingType,
+  selectedVehicleType,
+  hasLoadedListings,
+  loading,
+  error,
+]);
+
+
+  // FILTER LISTINGS
   const filteredListings = useMemo(() => {
     return allListings.filter((item) => {
+      const itemMake = normalize(
+        getText(
+          item.make,
+          item.make_name,
+          item.vehicle_make,
+          item.vehicle_make_name
+        )
+      );
+
+      const itemModel = getText(item.model, item.model_name);
+      const itemVersion = getText(item.version, item.version_name);
+
       const combinedMakeModel = [
         item.make,
+        item.make_name,
         item.model,
+        item.model_name,
         item.version,
+        item.version_name,
         item.plant_name,
       ]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
 
-      const itemLocation = String(
-        item.registration_city ||
-          item.city ||
-          item.location ||
-          ""
-      ).toLowerCase();
+      const searchableModel = selectedMake
+        ? `${itemModel} ${itemVersion}`.toLowerCase()
+        : combinedMakeModel;
 
-      const itemCondition = String(
-        item.condition || ""
-      ).toLowerCase();
+      const matchesBrand =
+        !selectedMake || itemMake === normalize(selectedMake);
 
-      const itemPrice = Number(item.display_price);
-      const itemYear = Number(item.year);
-      const itemMileage = Number(item.mileage);
-      const itemEngineSize = Number(item.engine_size);
+      const matchesMakeModel = searchableModel.includes(
+        normalize(makeModel)
+      );
 
-      const matchesMakeModel =
-        combinedMakeModel.includes(
-          makeModel.trim().toLowerCase()
-        );
+      const itemLocation = normalize(
+        getText(
+          item.registration_city,
+          item.city,
+          item.location
+        )
+      );
 
       const matchesLocation =
-        itemLocation.includes(
-          location.trim().toLowerCase()
-        );
+        !location || itemLocation.includes(normalize(location));
+
+      const itemCondition = normalize(item.condition);
 
       const matchesCondition =
         condition === "all" ||
-        itemCondition === condition.toLowerCase();
+        !condition ||
+        itemCondition === normalize(condition);
 
-      const matchesSelected = (key, value) => {
-        const selectedValues = advancedFilters[key] || [];
+      // PROMOTION PLAN FILTER
+      const matchesPromotionPlan =
+        !isPromotionPage ||
+        getListingPlan(item) === selectedPromotionPlan;
 
-        if (!selectedValues.length) return true;
+      const itemYear = Number(item.year);
 
-        return selectedValues.some(
-          (selectedValue) =>
-            String(selectedValue).toLowerCase() ===
-            String(value ?? "").toLowerCase()
-        );
-      };
+      const itemPrice = Number(
+        item.display_price ?? item.price ?? item.amount
+      );
 
-      const matchesRange = (minimum, maximum, value) => {
-        const minMatch =
-          !minimum ||
-          (Number.isFinite(value) &&
-            value >= Number(minimum));
+      const itemMileage = Number(item.mileage);
 
-        const maxMatch =
-          !maximum ||
-          (Number.isFinite(value) &&
-            value <= Number(maximum));
+      const itemEngine = Number(
+        item.engine_capacity ?? item.engine_cc ?? item.engine
+      );
 
-        return minMatch && maxMatch;
-      };
+      const matchesYearMin =
+        !advancedFilters.yearMin ||
+        (Number.isFinite(itemYear) &&
+          itemYear >= Number(advancedFilters.yearMin));
 
-      const matchesPictures =
-        !advancedFilters.withPictures ||
-        hasPictures(item.images);
+      const matchesYearMax =
+        !advancedFilters.yearMax ||
+        (Number.isFinite(itemYear) &&
+          itemYear <= Number(advancedFilters.yearMax));
+
+      const matchesPriceMin =
+        !advancedFilters.priceMin ||
+        (Number.isFinite(itemPrice) &&
+          itemPrice >= Number(advancedFilters.priceMin));
+
+      const matchesPriceMax =
+        !advancedFilters.priceMax ||
+        (Number.isFinite(itemPrice) &&
+          itemPrice <= Number(advancedFilters.priceMax));
+
+      const matchesMileageMin =
+        !advancedFilters.mileageMin ||
+        (Number.isFinite(itemMileage) &&
+          itemMileage >= Number(advancedFilters.mileageMin));
+
+      const matchesMileageMax =
+        !advancedFilters.mileageMax ||
+        (Number.isFinite(itemMileage) &&
+          itemMileage <= Number(advancedFilters.mileageMax));
+
+      const matchesEngineMin =
+        !advancedFilters.engineMin ||
+        (Number.isFinite(itemEngine) &&
+          itemEngine >= Number(advancedFilters.engineMin));
+
+      const matchesEngineMax =
+        !advancedFilters.engineMax ||
+        (Number.isFinite(itemEngine) &&
+          itemEngine <= Number(advancedFilters.engineMax));
+
+      const matchesAdvancedFilters =
+        matchesSelectedValues(advancedFilters.condition, item.condition) &&
+        matchesSelectedValues(advancedFilters.city, item.city) &&
+        matchesSelectedValues(
+          advancedFilters.registrationCity,
+          item.registration_city
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.make,
+          getText(item.make, item.make_name)
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.model,
+          getText(item.model, item.model_name)
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.version,
+          getText(item.version, item.version_name)
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.fuelType,
+          getText(item.fuel_type, item.fuelType)
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.bodyType,
+          getText(item.body_type, item.bodyType)
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.transmission,
+          item.transmission
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.engineType,
+          getText(item.engine_type, item.engineType)
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.color,
+          item.color
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.adType,
+          getText(item.ad_type, item.listing_type)
+        ) &&
+        matchesSelectedValues(
+          advancedFilters.doors,
+          item.doors
+        ) &&
+        matchesYearMin &&
+        matchesYearMax &&
+        matchesPriceMin &&
+        matchesPriceMax &&
+        matchesMileageMin &&
+        matchesMileageMax &&
+        matchesEngineMin &&
+        matchesEngineMax &&
+        (!advancedFilters.withPictures ||
+          getImageUrls(item.images).length > 0);
 
       return (
+        matchesBrand &&
         matchesMakeModel &&
         matchesLocation &&
         matchesCondition &&
-        matchesSelected("condition", item.condition) &&
-        matchesSelected("city", item.city) &&
-        matchesSelected(
-          "registrationCity",
-          item.registration_city
-        ) &&
-        matchesSelected("make", item.make) &&
-        matchesSelected("model", item.model) &&
-        matchesSelected("version", item.version) &&
-        matchesSelected("fuelType", item.fuel_type) &&
-        matchesSelected("bodyType", item.body_type) &&
-        matchesSelected(
-          "transmission",
-          item.transmission
-        ) &&
-        matchesSelected("engineType", item.engine_type) &&
-        matchesSelected("color", item.color) &&
-        matchesSelected("adType", item.ad_type) &&
-        matchesSelected("doors", item.doors) &&
-        matchesRange(
-          advancedFilters.yearMin,
-          advancedFilters.yearMax,
-          itemYear
-        ) &&
-        matchesRange(
-          advancedFilters.priceMin,
-          advancedFilters.priceMax,
-          itemPrice
-        ) &&
-        matchesRange(
-          advancedFilters.mileageMin,
-          advancedFilters.mileageMax,
-          itemMileage
-        ) &&
-        matchesRange(
-          advancedFilters.engineMin,
-          advancedFilters.engineMax,
-          itemEngineSize
-        ) &&
-        matchesPictures
+        matchesPromotionPlan &&
+        matchesAdvancedFilters
       );
     });
   }, [
     allListings,
+    selectedMake,
     makeModel,
     location,
     condition,
     advancedFilters,
+    isPromotionPage,
+    selectedPromotionPlan,
   ]);
 
   const displayListings = filteredListings;
@@ -458,6 +848,8 @@ const Listing = () => {
     advancedFilters,
     selectedListingType,
     selectedVehicleType,
+    selectedMake,
+    selectedPromotionPlan,
   ]);
 
   // PAGINATION
@@ -475,10 +867,23 @@ const Listing = () => {
     setMakeModel("");
     setLocation("");
     setCondition("all");
-    setAdvancedFilters({
-      ...EMPTY_ADVANCED_FILTERS,
-    });
+    setAdvancedFilters({ ...EMPTY_ADVANCED_FILTERS });
     setCurrentPage(1);
+
+    const params = new URLSearchParams(routerLocation.search);
+
+    if (!selectedMake) {
+      params.delete("make");
+    }
+
+    params.delete("model");
+    params.delete("city");
+
+    const query = params.toString();
+
+    navigate(`/listing${query ? `?${query}` : ""}`, {
+      replace: true,
+    });
   };
 
   // CHANGE SALE / HIRE
@@ -506,9 +911,9 @@ const Listing = () => {
       return;
     }
 
-    navigate(
-      `/listing/${item.listing_type}/${item.listing_id}`
-    );
+    const url = `/listing/${item.listing_type}/${item.listing_id}`;
+
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   // IMAGE RENDERER
@@ -536,13 +941,14 @@ const Listing = () => {
     const plan = getListingPlan(item);
     const imageUrls = getImageUrls(item.images);
 
-    const title = [
-      item.make,
-      item.model,
-      item.version,
-    ]
-      .filter(Boolean)
-      .join(" ") ||
+    const title =
+      [
+        getText(item.make, item.make_name, item.vehicle_make),
+        getText(item.model, item.model_name),
+        getText(item.version, item.version_name),
+      ]
+        .filter(Boolean)
+        .join(" ") ||
       item.plant_name ||
       item.vehicle_type ||
       "Vehicle Listing";
@@ -556,9 +962,7 @@ const Listing = () => {
     const description = getListingDescription(item);
 
     const priceLabel =
-      item.listing_type === "hire"
-        ? item.charges_type
-        : "";
+      item.listing_type === "hire" ? item.charges_type : "";
 
     return (
       <article
@@ -623,15 +1027,9 @@ const Listing = () => {
           {plan !== "normal" && (
             <div className="listing-card-specs">
               {item.year && <span>{item.year}</span>}
-              {item.condition && (
-                <span>{item.condition}</span>
-              )}
-              {item.transmission && (
-                <span>{item.transmission}</span>
-              )}
-              {item.fuel_type && (
-                <span>{item.fuel_type}</span>
-              )}
+              {item.condition && <span>{item.condition}</span>}
+              {item.transmission && <span>{item.transmission}</span>}
+              {item.fuel_type && <span>{item.fuel_type}</span>}
               {item.mileage && (
                 <span>
                   {Number(item.mileage).toLocaleString()} km
@@ -671,7 +1069,9 @@ const Listing = () => {
 
           <div className="listing-card-price">
             <strong>
-              {formatPrice(item.display_price)}
+              {formatPrice(
+                item.display_price ?? item.price ?? item.amount
+              )}
             </strong>
             {priceLabel && <small>{priceLabel}</small>}
           </div>
@@ -693,161 +1093,216 @@ const Listing = () => {
 
   return (
     <main className="listing-page">
-      {/* HERO */}
-      <section className="listing-hero">
-        <div className="listing-hero-overlay">
-          <div className="listing-hero-content">
-            <span className="listing-hero-label">
-              DISCOVER MOTORSCUBE
-            </span>
+      {/* GENERAL HERO - LOGGED-IN USERS ONLY */}
+      {!isBrandPage && !isPromotionPage && isLoggedIn && (
+        <section className="listing-hero">
+          <div className="listing-hero-overlay">
+            <div className="listing-hero-content">
+              <span className="listing-hero-label">
+                DISCOVER MOTORSCUBE
+              </span>
 
-            <h1>
-              Drive the Legacy
-              <br />
-              of Luxury
-            </h1>
+              <h1>
+                Drive the Legacy
+                <br />
+                of Luxury
+              </h1>
 
-            <p>
-              Explore vehicles for sale and hire. Find the right
-              vehicle for your next journey.
-            </p>
+              <p>
+                Explore vehicles for sale and hire. Find the right
+                vehicle for your next journey.
+              </p>
 
-            <button
-              type="button"
-              onClick={() =>
-                document
-                  .getElementById("vehicle-listings")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              Explore Listings
-            </button>
+              <button
+                type="button"
+                onClick={() =>
+                  document
+                    .getElementById("vehicle-listings")
+                    ?.scrollIntoView({ behavior: "smooth" })
+                }
+              >
+                Explore Listings
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* MAIN LISTING SECTION */}
       <section
         className="listing-main-section"
         id="vehicle-listings"
       >
-        <div className="listing-section-heading">
-          <div>
-            <span className="listing-eyebrow">
-              MOTORSCUBE MARKETPLACE
-            </span>
+        {/* BRAND HEADER */}
+        {isLoggedIn && isBrandPage ? (
+          <div className="listing-brand-header">
+            <div className="listing-brand-identity">
+              <div className="listing-brand-logo">
+                {selectedBrandLogo ? (
+                  <img
+                    src={selectedBrandLogo}
+                    alt={`${selectedMake} logo`}
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+                ) : (
+                  <span>
+                    {selectedMake.charAt(0).toUpperCase()}
+                  </span>
+                )}
+              </div>
 
-            <h2>Explore Vehicles</h2>
+              <div>
+                <span className="listing-eyebrow">
+                  MOTORSCUBE MARKETPLACE
+                </span>
 
-            <p>
-              Find vehicles available for sale and hire.
-            </p>
-          </div>
+                <h1>{selectedMake} Cars for Sale</h1>
 
-          <span className="listing-count">
-            {selectedListingType && selectedVehicleType
-              ? `${displayListings.length} Listings`
-              : "Choose a category"}
-          </span>
-        </div>
-
-        {/* SALE / HIRE */}
-        <div className="listing-selection-section">
-          <div className="listing-selection-heading">
-            <span className="listing-eyebrow">
-              CHOOSE YOUR REQUIREMENT
-            </span>
-
-            <h2>What are you looking for?</h2>
-
-            <p>
-              Select Sale or Hire to explore available listings.
-            </p>
-          </div>
-
-          <div className="listing-type-options">
-            <button
-              type="button"
-              className={`listing-type-option ${
-                selectedListingType === "sale" ? "selected" : ""
-              }`}
-              onClick={() => handleListingTypeChange("sale")}
-              aria-pressed={selectedListingType === "sale"}
-            >
-              <span className="listing-option-icon">🏷️</span>
-              <span className="listing-option-content">
-                <strong>Sale</strong>
-                <small>
-                  Find vehicles available for purchase
-                </small>
-              </span>
-              <span className="listing-option-arrow">→</span>
-            </button>
-
-            <button
-              type="button"
-              className={`listing-type-option ${
-                selectedListingType === "hire" ? "selected" : ""
-              }`}
-              onClick={() => handleListingTypeChange("hire")}
-              aria-pressed={selectedListingType === "hire"}
-            >
-              <span className="listing-option-icon">🔑</span>
-              <span className="listing-option-content">
-                <strong>Hire</strong>
-                <small>
-                  Find vehicles available for hire
-                </small>
-              </span>
-              <span className="listing-option-arrow">→</span>
-            </button>
-          </div>
-
-          {selectedListingType && (
-            <div className="listing-category-section">
-              <h3>
-                Select a category for{" "}
-                {selectedListingType === "sale" ? "Sale" : "Hire"}
-              </h3>
-
-              <p>Choose the type of vehicle you want.</p>
-
-              <div className="listing-category-options">
-                {vehicleCategories.map((category) => (
-                  <button
-                    type="button"
-                    key={category.value}
-                    className={`listing-category-option ${
-                      selectedVehicleType === category.value
-                        ? "selected"
-                        : ""
-                    }`}
-                    onClick={() =>
-                      handleVehicleTypeChange(category.value)
-                    }
-                    aria-pressed={
-                      selectedVehicleType === category.value
-                    }
-                  >
-                    <span className="listing-category-icon">
-                      {category.icon}
-                    </span>
-                    <strong>{category.label}</strong>
-                  </button>
-                ))}
+                <p>
+                  Explore available {selectedMake} vehicles.
+                </p>
               </div>
             </div>
-          )}
-        </div>
 
-        {/* FILTERS AND RESULTS */}
-        {selectedListingType && selectedVehicleType && (
+            <span className="listing-count">
+              {displayListings.length} Listings
+            </span>
+          </div>
+        ) : !isBrandPage && isLoggedIn ? (
+          <div className="listing-section-heading">
+            <div>
+              <span className="listing-eyebrow">
+                MOTORSCUBE MARKETPLACE
+              </span>
+
+              <h2>
+                {isPromotionPage
+                  ? `${selectedPromotionPlan.charAt(0).toUpperCase()}${selectedPromotionPlan.slice(1)} Listings`
+                  : "Explore Vehicles"}
+              </h2>
+
+              <p>
+                {isPromotionPage
+                  ? `Explore all available ${selectedPromotionPlan} vehicle advertisements.`
+                  : "Find vehicles available for sale and hire."}
+              </p>
+            </div>
+
+            <span className="listing-count">
+              {selectedListingType && selectedVehicleType
+                ? `${displayListings.length} Listings`
+                : "Choose a category"}
+            </span>
+          </div>
+        ) : null}
+
+        {/* SALE / HIRE AND CATEGORY SELECTION */}
+        {!isBrandPage && !isPromotionPage && isLoggedIn && (
+          <div className="listing-selection-section">
+            <div className="listing-selection-heading">
+              <span className="listing-eyebrow">
+                CHOOSE YOUR REQUIREMENT
+              </span>
+
+              <h2>What are you looking for?</h2>
+
+              <p>
+                Select Sale or Hire to explore available listings.
+              </p>
+            </div>
+
+            <div className="listing-type-options">
+              <button
+                type="button"
+                className={`listing-type-option ${
+                  selectedListingType === "sale" ? "selected" : ""
+                }`}
+                onClick={() => handleListingTypeChange("sale")}
+                aria-pressed={selectedListingType === "sale"}
+              >
+                <span className="listing-option-icon">🏷️</span>
+
+                <span className="listing-option-content">
+                  <strong>Sale</strong>
+                  <small>
+                    Find vehicles available for purchase
+                  </small>
+                </span>
+
+                <span className="listing-option-arrow">→</span>
+              </button>
+
+              <button
+                type="button"
+                className={`listing-type-option ${
+                  selectedListingType === "hire" ? "selected" : ""
+                }`}
+                onClick={() => handleListingTypeChange("hire")}
+                aria-pressed={selectedListingType === "hire"}
+              >
+                <span className="listing-option-icon">🔑</span>
+
+                <span className="listing-option-content">
+                  <strong>Hire</strong>
+                  <small>Find vehicles available for hire</small>
+                </span>
+
+                <span className="listing-option-arrow">→</span>
+              </button>
+            </div>
+
+            {selectedListingType && (
+              <div className="listing-category-section">
+                <h3>
+                  Select a category for{" "}
+                  {selectedListingType === "sale" ? "Sale" : "Hire"}
+                </h3>
+
+                <p>Choose the type of vehicle you want.</p>
+
+                <div className="listing-category-options">
+                  {vehicleCategories.map((category) => (
+                    <button
+                      type="button"
+                      key={category.value}
+                      className={`listing-category-option ${
+                        selectedVehicleType === category.value
+                          ? "selected"
+                          : ""
+                      }`}
+                      onClick={() =>
+                        handleVehicleTypeChange(category.value)
+                      }
+                      aria-pressed={
+                        selectedVehicleType === category.value
+                      }
+                    >
+                      <span className="listing-category-icon">
+                        {category.icon}
+                      </span>
+
+                      <strong>{category.label}</strong>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* FILTERS AND RESULTS - AVAILABLE TO GUESTS */}
+        {(isBrandPage ||
+          (selectedListingType && selectedVehicleType)) && (
           <>
             <div className="listing-filter-wrapper">
               <div className="listing-filters">
                 <input
                   type="text"
-                  placeholder="Make & Model"
+                  placeholder={
+                    isBrandPage ? "Search Model" : "Make & Model"
+                  }
                   value={makeModel}
                   onChange={(event) =>
                     setMakeModel(event.target.value)
@@ -955,7 +1410,9 @@ const Listing = () => {
                 ) : (
                   <div className="listing-state">
                     <h3>No vehicles found</h3>
-                    <p>Try changing your search or filters.</p>
+                    <p>
+                      Try changing your search or filters.
+                    </p>
 
                     <button
                       type="button"
@@ -977,33 +1434,22 @@ const Listing = () => {
         )}
       </section>
 
-      {/* PROMOTIONAL BANNER */}
-      <section className="listing-promo listing-promo-first">
-        <div className="listing-promo-content">
-          <span>DISCOVER MORE</span>
-
-          <h2>Find Your Next Dream Vehicle</h2>
-
-          <p>
-            Explore a wide range of vehicles available on MotorsCube.
-          </p>
-
+      {/* BACK TO HOMEPAGE - BRAND PAGES */}
+      {isBrandPage && (
+        <div className="listing-back-home">
           <button
             type="button"
-            onClick={() => {
-              handleListingTypeChange("sale");
-              document
-                .getElementById("vehicle-listings")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
+            onClick={() => navigate("/")}
           >
-            Explore Sale Listings
+            ← Back to Homepage
           </button>
         </div>
-      </section>
+      )}
 
       {/* SECOND LISTING GROUP */}
-      {selectedListingType &&
+      {!isBrandPage &&
+        !isPromotionPage &&
+        selectedListingType &&
         selectedVehicleType &&
         !loading &&
         displayListings.length > ITEMS_PER_PAGE && (
@@ -1013,6 +1459,7 @@ const Listing = () => {
                 <span className="listing-eyebrow">
                   MORE TO EXPLORE
                 </span>
+
                 <h2>More Vehicles</h2>
               </div>
             </div>
@@ -1025,29 +1472,6 @@ const Listing = () => {
           </section>
         )}
 
-      {/* BUSINESS PROMO */}
-      <section className="listing-promo listing-promo-business">
-        <div className="listing-promo-content">
-          <span>GROW WITH MOTORSCUBE</span>
-
-          <h2>Advertise Your Business Here</h2>
-
-          <p>
-            Reach vehicle buyers and connect with customers through
-            MotorsCube.
-          </p>
-
-          <button
-            type="button"
-            onClick={() =>
-              navigate("/dashboard/business-services")
-            }
-          >
-            Explore Business Services
-          </button>
-        </div>
-      </section>
-
       {/* FOOTER */}
       <footer className="listing-footer">
         <div className="listing-footer-inner">
@@ -1055,6 +1479,7 @@ const Listing = () => {
             <h2>
               Motors<span>Cube</span>
             </h2>
+
             <p>Your journey. Your vehicle. Your MotorsCube.</p>
           </div>
 

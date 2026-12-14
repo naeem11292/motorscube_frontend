@@ -339,6 +339,8 @@ function FeaturedBikes() {
 
                     <Link
                       to={`/listing/sale/${bikeId}`}
+                      target="_blank"
+                      rel="noopener noopener"
                       className="featured-details-btn"
                     >
                       View Details <span>→</span>

@@ -17,10 +17,12 @@ export const getPublicDealerships = async () => {
   return response.data;
 };
 
+
 export const getDealershipById = async (id) => {
-  const response = await axios.get(`/dealership/${id}`);
+  const response = await axios.get(`/dealership/public/${id}`);
   return response.data;
 };
+
 
 export const updateDealership = async (id, data) => {
   const response = await axios.put(`/dealership/${id}`, data);

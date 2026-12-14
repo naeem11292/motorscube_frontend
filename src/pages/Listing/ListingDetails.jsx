@@ -7,7 +7,232 @@ import "./ListingDetails.css";
 const API_BASE = "http://localhost:5000";
 const MAX_GALLERY_IMAGES = 30;
 
+// --------------------------------------------------
+// DEMO MACHINERY PHOTOS - 30 IMAGE ENTRIES
+// --------------------------------------------------
+
+const MACHINERY_DEMO_IMAGES = [
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=75",
+  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=70",
+  "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=70",
+  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=70",
+];
+
+// --------------------------------------------------
+// DEMO LISTINGS
+// --------------------------------------------------
+
 const DUMMY_LISTINGS = {
+  
+  "demo-hotspot-bike-001": {
+    sale_id: "demo-hotspot-bike-001",
+    listing_id: "demo-hotspot-bike-001",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "bike",
+    make: "Yamaha",
+    model: "YBR 125G",
+    version: "Special Edition",
+    year: 2024,
+    engine_capacity: 125,
+    fuel_type: "Petrol",
+    condition: "Used",
+    city: "Lahore",
+    registration_city: "Lahore",
+    location: "Lahore",
+    price: 485000,
+    display_price: 485000,
+    registered_user_name: "MotorsCube Advertiser",
+    description: "Yamaha YBR 125G Special Edition in excellent condition. A comfortable and reliable motorcycle for everyday commuting.",
+    images: [
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  "demo-hotspot-bike-002": {
+    sale_id: "demo-hotspot-bike-002",
+    listing_id: "demo-hotspot-bike-002",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "bike",
+    make: "Honda",
+    model: "CB 150F",
+    version: "Special Edition",
+    year: 2024,
+    engine_capacity: 150,
+    fuel_type: "Petrol",
+    condition: "Used",
+    city: "Islamabad",
+    registration_city: "Islamabad",
+    location: "Islamabad",
+    price: 520000,
+    display_price: 520000,
+    registered_user_name: "MotorsCube Advertiser",
+    description: "Honda CB 150F Special Edition with sporty styling and a comfortable riding position.",
+    images: [
+      "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  "demo-hotspot-bike-003": {
+    sale_id: "demo-hotspot-bike-003",
+    listing_id: "demo-hotspot-bike-003",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "bike",
+    make: "Suzuki",
+    model: "GS 150",
+    version: "Standard",
+    year: 2023,
+    engine_capacity: 150,
+    fuel_type: "Petrol",
+    condition: "Used",
+    city: "Rawalpindi",
+    registration_city: "Rawalpindi",
+    location: "Rawalpindi",
+    price: 390000,
+    display_price: 390000,
+    registered_user_name: "MotorsCube Advertiser",
+    description: "Suzuki GS 150 Standard offering a comfortable ride and dependable performance.",
+    images: [
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  "demo-hotspot-001": {
+    sale_id: "demo-hotspot-001",
+    listing_id: "demo-hotspot-001",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "car",
+    make: "Toyota",
+    model: "Fortuner",
+    version: "2.8 Sigma 4",
+    year: 2023,
+    condition: "Used",
+    transmission: "Automatic",
+    fuel_type: "Diesel",
+    mileage: 18000,
+    city: "Islamabad",
+    registration_city: "Islamabad",
+    location: "Islamabad",
+    price: 14500000,
+    display_price: 14500000,
+    registered_user_name: "MotorsCube Advertiser",
+    description:
+      "Well-maintained Toyota Fortuner 2.8 Sigma 4 with a powerful diesel engine, spacious interior and excellent road presence. A great option for family travel and long journeys.",
+    images: [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  "demo-hotspot-002": {
+    sale_id: "demo-hotspot-002",
+    listing_id: "demo-hotspot-002",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "car",
+    make: "Honda",
+    model: "Civic",
+    version: "RS Turbo",
+    year: 2022,
+    condition: "Used",
+    transmission: "Automatic",
+    fuel_type: "Petrol",
+    mileage: 25000,
+    city: "Rawalpindi",
+    registration_city: "Rawalpindi",
+    location: "Rawalpindi",
+    price: 9200000,
+    display_price: 9200000,
+    registered_user_name: "MotorsCube Advertiser",
+    description:
+      "Honda Civic RS Turbo featuring sporty exterior styling, a refined interior and smooth automatic transmission. A comfortable sedan for daily driving.",
+    images: [
+      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  "demo-hotspot-003": {
+    sale_id: "demo-hotspot-003",
+    listing_id: "demo-hotspot-003",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "car",
+    make: "Toyota",
+    model: "Corolla",
+    version: "Altis Grande",
+    year: 2023,
+    condition: "Used",
+    transmission: "Automatic",
+    fuel_type: "Petrol",
+    mileage: 15000,
+    city: "Lahore",
+    registration_city: "Lahore",
+    location: "Lahore",
+    price: 8800000,
+    display_price: 8800000,
+    registered_user_name: "MotorsCube Advertiser",
+    description:
+      "Toyota Corolla Altis Grande with a comfortable cabin, elegant styling and dependable performance. Carefully maintained and suitable for city and highway driving.",
+    images: [
+      "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  "demo-hotspot-004": {
+    sale_id: "demo-hotspot-004",
+    listing_id: "demo-hotspot-004",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "car",
+    make: "Kia",
+    model: "Sportage",
+    version: "AWD",
+    year: 2022,
+    condition: "Used",
+    transmission: "Automatic",
+    fuel_type: "Petrol",
+    mileage: 22000,
+    city: "Karachi",
+    registration_city: "Karachi",
+    location: "Karachi",
+    price: 8500000,
+    display_price: 8500000,
+    registered_user_name: "MotorsCube Advertiser",
+    description:
+      "Kia Sportage AWD offering a practical SUV design, spacious interior and comfortable driving experience. A versatile vehicle for everyday use and family trips.",
+    images: [
+      "https://images.unsplash.com/photo-1519583272095-6433daf26b6e?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
   "demo-supreme-001": {
     sale_id: "demo-supreme-001",
     listing_id: "demo-supreme-001",
@@ -28,8 +253,8 @@ const DUMMY_LISTINGS = {
     mileage: 8500,
     fuel_type: "Petrol",
     transmission: "Automatic",
-    seller_name: "MotorsCube Advertiser",
-    phone: "",
+    registered_user_name: "MotorsCube Advertiser",
+    registered_user_phone: "",
     description:
       "Experience premium German engineering with this stunning BMW 530i M Sport. Featuring a luxurious interior, advanced technology, powerful performance, elegant exterior styling and exceptional comfort. Carefully maintained with an excellent service record.",
     images: [
@@ -37,6 +262,180 @@ const DUMMY_LISTINGS = {
       "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",
     ],
+  },
+
+  // ------------------------------------------------
+  // DUMMY SUPREME BIKES
+  // IDs MUST MATCH FeaturedBikes.jsx
+  // ------------------------------------------------
+
+  "demo-bike-001": {
+    sale_id: "demo-bike-001",
+    listing_id: "demo-bike-001",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "bike",
+    make: "Yamaha",
+    model: "YBR 125G",
+    version: "Special Edition",
+    year: 2024,
+    engine_capacity: 125,
+    fuel_type: "Petrol",
+    condition: "Used",
+    city: "Lahore",
+    registration_city: "Lahore",
+    location: "Lahore",
+    price: 485000,
+    display_price: 485000,
+    registered_user_name: "MotorsCube Advertiser",
+    registered_user_phone: "",
+    description:
+      "Yamaha YBR 125G Special Edition in excellent condition. A comfortable and reliable motorcycle, suitable for everyday commuting and longer rides.",
+    images: [
+      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  "demo-bike-002": {
+    sale_id: "demo-bike-002",
+    listing_id: "demo-bike-002",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "bike",
+    make: "Honda",
+    model: "CB 150F",
+    version: "Special Edition",
+    year: 2024,
+    engine_capacity: 150,
+    fuel_type: "Petrol",
+    condition: "Used",
+    city: "Islamabad",
+    registration_city: "Islamabad",
+    location: "Islamabad",
+    price: 520000,
+    display_price: 520000,
+    registered_user_name: "MotorsCube Advertiser",
+    registered_user_phone: "",
+    description:
+      "Honda CB 150F Special Edition with a sporty design and comfortable riding position. A practical motorcycle for city use and daily commuting.",
+    images: [
+      "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  "demo-bike-003": {
+    sale_id: "demo-bike-003",
+    listing_id: "demo-bike-003",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "bike",
+    make: "Suzuki",
+    model: "GS 150",
+    version: "Standard",
+    year: 2023,
+    engine_capacity: 150,
+    fuel_type: "Petrol",
+    condition: "Used",
+    city: "Rawalpindi",
+    registration_city: "Rawalpindi",
+    location: "Rawalpindi",
+    price: 390000,
+    display_price: 390000,
+    registered_user_name: "MotorsCube Advertiser",
+    registered_user_phone: "",
+    description:
+      "Suzuki GS 150 Standard offering a comfortable ride and dependable performance. A suitable option for daily travel and regular commuting.",
+    images: [
+      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+
+  // ------------------------------------------------
+  // DUMMY MACHINERY
+  // ------------------------------------------------
+
+  "demo-machinery-001": {
+    sale_id: "demo-machinery-001",
+    listing_id: "demo-machinery-001",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "machinery",
+    make: "Caterpillar",
+    model: "320",
+    version: "Standard",
+    type: "Construction Machinery",
+    subtype: "Excavator",
+    year: 2023,
+    condition: "Used",
+    weight: "22,000 kg",
+    dimensions: "9.5 × 2.8 × 3.0 m",
+    hours_used: 1250,
+    city: "Lahore",
+    registration_city: "Lahore",
+    location: "Lahore",
+    price: 18500000,
+    display_price: 18500000,
+    registered_user_name: "MotorsCube Advertiser",
+    registered_user_phone: "",
+    description:
+      "Caterpillar 320 excavator in excellent working condition. Suitable for construction, excavation and heavy-duty projects. Well maintained with reliable performance.",
+    images: MACHINERY_DEMO_IMAGES,
+  },
+
+  "demo-machinery-002": {
+    sale_id: "demo-machinery-002",
+    listing_id: "demo-machinery-002",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "machinery",
+    make: "JCB",
+    model: "3DX",
+    version: "Eco",
+    type: "Construction Machinery",
+    subtype: "Backhoe Loader",
+    year: 2022,
+    condition: "Used",
+    weight: "8,100 kg",
+    dimensions: "5.6 × 2.4 × 3.0 m",
+    hours_used: 1800,
+    city: "Islamabad",
+    registration_city: "Islamabad",
+    location: "Islamabad",
+    price: 12500000,
+    display_price: 12500000,
+    registered_user_name: "MotorsCube Advertiser",
+    registered_user_phone: "",
+    description:
+      "JCB 3DX backhoe loader with strong digging performance and reliable hydraulics. Ideal for construction and earthmoving work.",
+    images: MACHINERY_DEMO_IMAGES,
+  },
+
+  "demo-machinery-003": {
+    sale_id: "demo-machinery-003",
+    listing_id: "demo-machinery-003",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "machinery",
+    make: "Komatsu",
+    model: "D65",
+    version: "Standard",
+    type: "Construction Machinery",
+    subtype: "Bulldozer",
+    year: 2021,
+    condition: "Used",
+    weight: "20,500 kg",
+    dimensions: "5.4 × 3.5 × 3.2 m",
+    hours_used: 2400,
+    city: "Rawalpindi",
+    registration_city: "Rawalpindi",
+    location: "Rawalpindi",
+    price: 22000000,
+    display_price: 22000000,
+    registered_user_name: "MotorsCube Advertiser",
+    registered_user_phone: "",
+    description:
+      "Komatsu D65 bulldozer suitable for land development, road construction and heavy earthmoving operations.",
+    images: MACHINERY_DEMO_IMAGES,
   },
 };
 
@@ -88,12 +487,11 @@ const getImages = (images) => {
       return `${API_BASE}/uploads/${cleanFilename}`;
     })
     .filter(Boolean)
-    .filter((image, index, array) => array.indexOf(image) === index)
     .slice(0, MAX_GALLERY_IMAGES);
 };
 
 // --------------------------------------------------
-// OTHER HELPERS
+// PRICE HELPER
 // --------------------------------------------------
 
 const formatPrice = (value) => {
@@ -110,6 +508,10 @@ const formatPrice = (value) => {
   return `PKR ${amount.toLocaleString("en-PK")}`;
 };
 
+// --------------------------------------------------
+// PROMOTION PLAN
+// --------------------------------------------------
+
 const getPlan = (listing) => {
   const plan = String(
     listing?.promotion_plan ||
@@ -123,23 +525,44 @@ const getPlan = (listing) => {
   return ["supreme", "hotspot"].includes(plan) ? plan : "normal";
 };
 
+// --------------------------------------------------
+// REGISTERED ADVERTISER INFORMATION
+// --------------------------------------------------
+
 const getAdvertiserName = (listing) =>
-  listing?.seller_name ||
-  listing?.user_name ||
-  listing?.owner_name ||
-  listing?.contact_person ||
-  listing?.advertiser_name ||
-  listing?.name ||
+  listing?.registered_user_name ||
+  listing?.user?.user_name ||
+  listing?.seller?.user_name ||
   "Advertiser";
 
 const getAdvertiserPhone = (listing) =>
-  listing?.phone ||
-  listing?.phone_number ||
-  listing?.contact_number ||
-  listing?.mobile ||
-  listing?.contact ||
-  listing?.advertiser_phone ||
+  listing?.registered_user_phone ||
+  [
+    listing?.registered_user_country_code,
+    listing?.registered_user_mobile,
+  ]
+    .filter(Boolean)
+    .join(" ") ||
+  listing?.user?.user_mobile ||
   "";
+
+const getAdvertiserPicture = (listing) => {
+  const picture =
+    listing?.registered_user_picture ||
+    listing?.user?.user_picture ||
+    "";
+
+  if (!picture) return "";
+
+  if (/^https?:\/\//i.test(picture)) {
+    return picture;
+  }
+
+  return `${API_BASE}/uploads/${String(picture)
+    .replace(/\\/g, "/")
+    .replace(/^\/+/, "")
+    .replace(/^uploads\//, "")}`;
+};
 
 // --------------------------------------------------
 // COMPONENT
@@ -177,6 +600,8 @@ function ListingDetails({ type: typeProp }) {
       setGalleryIndex(0);
 
       try {
+        // IMPORTANT: DEMO LISTINGS ARE LOADED LOCALLY.
+        // NEVER SEND THEIR TEXT IDS TO THE BACKEND.
         const demoListing = DUMMY_LISTINGS[id];
 
         if (demoListing) {
@@ -190,6 +615,7 @@ function ListingDetails({ type: typeProp }) {
           return;
         }
 
+        // ONLY REAL DATABASE LISTINGS REACH THE API.
         const response =
           listingType === "sale"
             ? await getSaleById(id)
@@ -340,6 +766,7 @@ function ListingDetails({ type: typeProp }) {
   // ------------------------------------------------
 
   const plan = getPlan(listing);
+  const isMachinery = listing.vehicle_type === "machinery";
 
   const title =
     [listing.make, listing.model, listing.version]
@@ -370,6 +797,7 @@ function ListingDetails({ type: typeProp }) {
 
   const advertiserName = getAdvertiserName(listing);
   const advertiserPhone = getAdvertiserPhone(listing);
+  const advertiserPicture = getAdvertiserPicture(listing);
 
   const phoneLink = advertiserPhone
     ? `tel:${String(advertiserPhone).replace(/[^\d+]/g, "")}`
@@ -389,11 +817,13 @@ function ListingDetails({ type: typeProp }) {
   );
 
   // ------------------------------------------------
-  // VEHICLE SPECIFICATIONS
+  // VEHICLE / MACHINERY SPECIFICATIONS
   // ------------------------------------------------
 
   const specifications = [
     ["Vehicle Type", listing.vehicle_type],
+    ["Machinery Type", listing.type],
+    ["Machinery Subtype", listing.subtype],
     ["Make", listing.make],
     ["Model", listing.model],
     ["Version", listing.version],
@@ -405,6 +835,9 @@ function ListingDetails({ type: typeProp }) {
         ? `${Number(listing.mileage).toLocaleString()} km`
         : "",
     ],
+    ["Weight", listing.weight],
+    ["Dimensions", listing.dimensions],
+    ["Hours Used", listing.hours_used],
     ["Fuel Type", listing.fuel_type],
     ["Transmission", listing.transmission],
     ["Engine Capacity", listing.engine_capacity || listing.engine_size],
@@ -414,19 +847,29 @@ function ListingDetails({ type: typeProp }) {
     ["Doors", listing.doors],
   ].filter(([, value]) => value !== null && value !== undefined && value !== "");
 
-  const quickSpecifications = [
-    ["Year", listing.year],
-    ["Condition", listing.condition],
-    [
-      "Mileage",
-      listing.mileage
-        ? `${Number(listing.mileage).toLocaleString()} km`
-        : "",
-    ],
-    ["Transmission", listing.transmission],
-    ["Fuel", listing.fuel_type],
-    ["Engine", listing.engine_capacity || listing.engine_size],
-  ].filter(([, value]) => value !== null && value !== undefined && value !== "");
+  const quickSpecifications = (
+    isMachinery
+      ? [
+          ["Year", listing.year],
+          ["Condition", listing.condition],
+          ["Weight", listing.weight],
+          ["Dimensions", listing.dimensions],
+          ["Hours Used", listing.hours_used],
+        ]
+      : [
+          ["Year", listing.year],
+          ["Condition", listing.condition],
+          [
+            "Mileage",
+            listing.mileage
+              ? `${Number(listing.mileage).toLocaleString()} km`
+              : "",
+          ],
+          ["Transmission", listing.transmission],
+          ["Fuel", listing.fuel_type],
+          ["Engine", listing.engine_capacity || listing.engine_size],
+        ]
+  ).filter(([, value]) => value !== null && value !== undefined && value !== "");
 
   // ------------------------------------------------
   // RENDER
@@ -450,7 +893,6 @@ function ListingDetails({ type: typeProp }) {
         {/* VEHICLE IMAGE GALLERY */}
         <section className="listing-details-gallery-section">
           <div className="listing-details-gallery">
-
             <div className="listing-details-gallery-grid">
 
               {/* MAIN IMAGE */}
@@ -500,10 +942,7 @@ function ListingDetails({ type: typeProp }) {
                       type="button"
                       key={`${image}-${index}`}
                       className="listing-details-side-image"
-                      onClick={() => {
-                        setSelectedImage(image);
-                        openGallery(image);
-                      }}
+                      onClick={() => openGallery(image)}
                       aria-label={`Open photo ${images.indexOf(image) + 1}`}
                     >
                       <img
@@ -535,10 +974,7 @@ function ListingDetails({ type: typeProp }) {
                     <button
                       type="button"
                       key={`${image}-${imageIndex}`}
-                      onClick={() => {
-                        setSelectedImage(image);
-                        openGallery(image);
-                      }}
+                      onClick={() => openGallery(image)}
                       aria-label={`Open photo ${imageIndex + 1}`}
                     >
                       <img
@@ -584,7 +1020,7 @@ function ListingDetails({ type: typeProp }) {
                 </span>
 
                 <span className="listing-details-category">
-                  {listing.vehicle_type || "Vehicle"}
+                  {isMachinery ? "Machinery" : listing.vehicle_type || "Vehicle"}
                 </span>
               </div>
 
@@ -603,11 +1039,11 @@ function ListingDetails({ type: typeProp }) {
               </div>
             </section>
 
-            {/* VEHICLE OVERVIEW */}
+            {/* OVERVIEW */}
             <section className="listing-details-section">
               <div className="listing-details-section-heading">
-                <span>VEHICLE INFORMATION</span>
-                <h2>Vehicle Overview</h2>
+                <span>{isMachinery ? "MACHINERY INFORMATION" : "VEHICLE INFORMATION"}</span>
+                <h2>{isMachinery ? "Machinery Overview" : "Vehicle Overview"}</h2>
               </div>
 
               <div className="listing-details-quick-specs">
@@ -643,7 +1079,7 @@ function ListingDetails({ type: typeProp }) {
             {/* DESCRIPTION */}
             <section className="listing-details-section">
               <div className="listing-details-section-heading">
-                <span>ABOUT THIS VEHICLE</span>
+                <span>ABOUT THIS {isMachinery ? "MACHINERY" : "VEHICLE"}</span>
                 <h2>Description</h2>
               </div>
 
@@ -671,24 +1107,44 @@ function ListingDetails({ type: typeProp }) {
 
               <div className="listing-details-contact-divider" />
 
-              <h3>Advertiser Information</h3>
+              <h3>Registered Advertiser</h3>
 
-              <p className="listing-details-seller-name">
-                {advertiserName}
-              </p>
+              <div className="listing-details-advertiser-info">
+                {advertiserPicture ? (
+                  <img
+                    src={advertiserPicture}
+                    alt={advertiserName}
+                    className="listing-details-advertiser-picture"
+                  />
+                ) : (
+                  <div className="listing-details-advertiser-avatar">
+                    {advertiserName.charAt(0).toUpperCase()}
+                  </div>
+                )}
 
-              {advertiserPhone ? (
-                <a
-                  href={phoneLink}
-                  className="listing-details-contact-button"
-                >
-                  Call Advertiser
-                </a>
-              ) : (
-                <p className="listing-details-no-contact">
-                  Contact number unavailable
+                <p className="listing-details-seller-name">
+                  {advertiserName}
                 </p>
-              )}
+
+                {advertiserPhone ? (
+                  <>
+                    <p className="listing-details-seller-phone">
+                      {advertiserPhone}
+                    </p>
+
+                    <a
+                      href={phoneLink}
+                      className="listing-details-contact-button"
+                    >
+                      Call Advertiser
+                    </a>
+                  </>
+                ) : (
+                  <p className="listing-details-no-contact">
+                    Registered phone number unavailable
+                  </p>
+                )}
+              </div>
 
               <p className="listing-details-safety-note">
                 Always verify vehicle documents and condition before
@@ -709,10 +1165,7 @@ function ListingDetails({ type: typeProp }) {
         </div>
       </div>
 
-      {/* =========================================
-          FULL-SCREEN PHOTO GALLERY
-      ========================================= */}
-
+      {/* FULL-SCREEN PHOTO GALLERY */}
       {galleryOpen && images.length > 0 && (
         <div
           className="listing-gallery-modal"
@@ -780,11 +1233,7 @@ function ListingDetails({ type: typeProp }) {
                 <button
                   type="button"
                   key={`${image}-${index}`}
-                  className={
-                    galleryIndex === index
-                      ? "active"
-                      : ""
-                  }
+                  className={galleryIndex === index ? "active" : ""}
                   onClick={() => changeGalleryImage(index)}
                   aria-label={`Select photo ${index + 1}`}
                 >

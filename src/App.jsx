@@ -61,6 +61,7 @@ import ImporterListing from "./pages/BusinessListings/ImporterListing";
 import ExporterListing from "./pages/BusinessListings/ExporterListing";
 import DrivingSchoolListing from "./pages/BusinessListings/DrivingSchoolListing";
 import ShowroomListing from "./pages/BusinessListings/ShowroomListing";
+import DealershipDetails from "./pages/BusinessListings/DealershipDetails";
 
 import ExploreCategory from "./pages/ExploreCategory/ExploreCategory";
 
@@ -270,7 +271,10 @@ function App() {
           path="/business/dealerships"
           element={<DealershipListing />}
         />
-
+        <Route
+          path="/dealership/:id"
+          element={<DealershipDetails />}
+        />
         <Route
           path="/business/insurance"
           element={<InsuranceListing />}

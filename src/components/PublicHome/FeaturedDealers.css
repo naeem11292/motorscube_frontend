@@ -142,7 +142,26 @@
   font-weight: 400;
   text-align: center;
 }
+.featured-dealer-card {
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
+.featured-dealer-card:hover {
+  transform: translateY(-5px);
+}
+
+.featured-dealer-view {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.featured-dealer-card:hover .featured-dealer-view {
+  opacity: 1;
+}
 /* =========================================
    DEALER LOGO
 ========================================= */

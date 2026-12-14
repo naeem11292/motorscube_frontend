@@ -1,8 +1,38 @@
 
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./SellYourCarSection.css";
 
 function SellYourCarSection() {
+  const navigate = useNavigate();
+
+  const handleSellCar = () => {
+    const token = localStorage.getItem("motorscube_token");
+
+    let isAuthenticated = false;
+
+    if (token) {
+      try {
+        const payload = JSON.parse(
+          atob(token.split(".")[1])
+        );
+
+        isAuthenticated =
+          typeof payload.exp === "number" &&
+          payload.exp * 1000 > Date.now();
+      } catch {
+        isAuthenticated = false;
+      }
+    }
+
+    if (isAuthenticated) {
+      // Already signed in
+      navigate("/dashboard/add-sale");
+    } else {
+      // Not signed in: start with registration
+      navigate("/signup");
+    }
+  };
+
   return (
     <section className="sell-car-section-exact">
       <div className="background-image-wrapper">
@@ -32,14 +62,13 @@ function SellYourCarSection() {
         </p>
 
         <div className="button-group">
-          <Link
-            to="/dashboard/add-sale"
+          <button
+            type="button"
+            onClick={handleSellCar}
             className="btn btn-primary"
           >
             Sell Your Car
-          </Link>
-
-         
+          </button>
         </div>
       </div>
     </section>

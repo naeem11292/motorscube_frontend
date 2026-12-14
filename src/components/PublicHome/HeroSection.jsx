@@ -1,21 +1,131 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import api from "../../api/axios";
 import "./HeroSection.css";
 
+function getRows(response) {
+  const data = response?.data;
+
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.data)) return data.data;
+  if (Array.isArray(data?.data?.makes)) return data.data.makes;
+  if (Array.isArray(data?.data?.models)) return data.data.models;
+  if (Array.isArray(data?.makes)) return data.makes;
+  if (Array.isArray(data?.models)) return data.models;
+
+  return [];
+}
+
 function HeroSection() {
+  const [makes, setMakes] = useState([]);
+  const [models, setModels] = useState([]);
+
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
   const [city, setCity] = useState("");
-  const [carType, setCarType] = useState("");
-  const [minPrice, setMinPrice] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
 
+  const [loadingMakes, setLoadingMakes] = useState(false);
+  const [loadingModels, setLoadingModels] = useState(false);
+
+  // Fetch Car Makes from Database
+  useEffect(() => {
+    const fetchMakes = async () => {
+      try {
+        setLoadingMakes(true);
+
+        const response = await api.get("/vehicle-makes", {
+          params: { vehicle_type: "car" },
+        });
+
+        const rows = getRows(response);
+
+        setMakes(
+          rows.filter(
+            (item) =>
+              !item.vehicle_type ||
+              item.vehicle_type.toLowerCase() === "car"
+          )
+        );
+      } catch (error) {
+        console.error("Error fetching car makes:", error);
+      } finally {
+        setLoadingMakes(false);
+      }
+    };
+
+    fetchMakes();
+  }, []);
+
+  // Fetch Car Models for Selected Make
+  useEffect(() => {
+    if (!make) {
+      setModels([]);
+      setModel("");
+      return;
+    }
+
+    const fetchModels = async () => {
+      try {
+        setLoadingModels(true);
+
+        const response = await api.get("/vehicle-models", {
+          params: {
+            vehicle_make_id: make,
+            vehicle_type: "car",
+          },
+        });
+
+        const rows = getRows(response);
+
+        setModels(
+          rows.filter((item) => {
+            const correctType =
+              !item.vehicle_type ||
+              item.vehicle_type.toLowerCase() === "car";
+
+            const correctMake =
+              !item.vehicle_make_id ||
+              String(item.vehicle_make_id) === String(make);
+
+            return correctType && correctMake;
+          })
+        );
+      } catch (error) {
+        console.error("Error fetching car models:", error);
+        setModels([]);
+      } finally {
+        setLoadingModels(false);
+      }
+    };
+
+    fetchModels();
+  }, [make]);
+
+  // Search Cars
   const handleSearch = () => {
     const params = new URLSearchParams();
 
-    if (make) params.set("make", make);
-    if (model) params.set("model", model);
-    if (city) params.set("city", city);
+    params.set("vehicle_type", "car");
+
+    const selectedMake = makes.find(
+      (item) => String(item.vehicle_make_id) === String(make)
+    );
+
+    const selectedModel = models.find(
+      (item) => String(item.vehicle_model_id) === String(model)
+    );
+
+    if (selectedMake) {
+      params.set("make", selectedMake.make_name);
+    }
+
+    if (selectedModel) {
+      params.set("model", selectedModel.model_name);
+    }
+
+    if (city) {
+      params.set("city", city);
+    }
 
     window.location.href = `/listing?${params.toString()}`;
   };
@@ -31,22 +141,28 @@ function HeroSection() {
           </div>
 
           <div className="elite-heading">
-            <span className="elite-eyebrow">WELCOME TO MOTORSCUBE</span>
-            <h1>Drive the leagacy of luxury</h1>
+            <span className="elite-eyebrow">
+              WELCOME TO MOTORSCUBE
+            </span>
+
+            <h1>Drive the legacy of luxury</h1>
+
             <p>
               Find your perfect car in just a few clicks.
             </p>
           </div>
 
           <div className="elite-search-panel">
+
             <div className="elite-search-title">
               <div>
                 <h2>Find Your Dream Car</h2>
-                <span>Search Cars 32</span>
+                <span>Search Cars</span>
               </div>
             </div>
 
             <div className="elite-search-fields">
+
               <label>
                 Car Make
                 <select
@@ -56,13 +172,18 @@ function HeroSection() {
                     setModel("");
                   }}
                 >
-                  <option value="">Select Make</option>
-                  <option value="Toyota">Toyota</option>
-                  <option value="Honda">Honda</option>
-                  <option value="Suzuki">Suzuki</option>
-                  <option value="Nissan">Nissan</option>
-                  <option value="BMW">BMW</option>
-                  <option value="Audi">Audi</option>
+                  <option value="">
+                    {loadingMakes ? "Loading Makes..." : "Select Make"}
+                  </option>
+
+                  {makes.map((item) => (
+                    <option
+                      key={item.vehicle_make_id}
+                      value={item.vehicle_make_id}
+                    >
+                      {item.make_name}
+                    </option>
+                  ))}
                 </select>
               </label>
 
@@ -70,14 +191,25 @@ function HeroSection() {
                 Car Model
                 <select
                   value={model}
+                  disabled={!make || loadingModels}
                   onChange={(e) => setModel(e.target.value)}
                 >
-                  <option value="">Select Model</option>
-                  <option value="Corolla">Corolla</option>
-                  <option value="Civic">Civic</option>
-                  <option value="Prius">Prius</option>
-                  <option value="Swift">Swift</option>
-                  <option value="City">City</option>
+                  <option value="">
+                    {!make
+                      ? "Select Make First"
+                      : loadingModels
+                      ? "Loading Models..."
+                      : "Select Model"}
+                  </option>
+
+                  {models.map((item) => (
+                    <option
+                      key={item.vehicle_model_id}
+                      value={item.vehicle_model_id}
+                    >
+                      {item.model_name}
+                    </option>
+                  ))}
                 </select>
               </label>
 
@@ -93,85 +225,17 @@ function HeroSection() {
                   <option value="Lahore">Lahore</option>
                   <option value="Karachi">Karachi</option>
                   <option value="Peshawar">Peshawar</option>
+                  <option value="Faisalabad">Faisalabad</option>
+                  <option value="Multan">Multan</option>
                 </select>
               </label>
 
               <button type="button" onClick={handleSearch}>
                 Search Cars <span>→</span>
               </button>
+
             </div>
           </div>
-
-          {/*
-          <div className="premium-search">
-            <div className="premium-search-heading">
-              <span>PREMIUM RIDES</span>
-              <h2>Drive the Legacy of Luxury</h2>
-              <p>
-                Discover premium cars, trusted dealers, and a seamless
-                buying experience, all in one place.
-              </p>
-            </div>
-
-            <div className="premium-search-fields">
-              <label>
-                Car Type
-                <select
-                  value={carType}
-                  onChange={(e) => setCarType(e.target.value)}
-                >
-                  <option value="">Select Type</option>
-                  <option value="Sedan">Sedan</option>
-                  <option value="SUV">SUV</option>
-                  <option value="Hatchback">Hatchback</option>
-                  <option value="Luxury">Luxury</option>
-                </select>
-              </label>
-
-              <label>
-                Car Make
-                <select
-                  value={make}
-                  onChange={(e) => setMake(e.target.value)}
-                >
-                  <option value="">Select Make</option>
-                  <option value="Toyota">Toyota</option>
-                  <option value="Honda">Honda</option>
-                  <option value="BMW">BMW</option>
-                  <option value="Mercedes">Mercedes-Benz</option>
-                  <option value="Audi">Audi</option>
-                </select>
-              </label>
-
-              <label>
-                Min Price (PKR)
-                <input
-                  type="number"
-                  placeholder="0"
-                  value={minPrice}
-                  onChange={(e) => setMinPrice(e.target.value)}
-                />
-              </label>
-
-              <label>
-                Max Price (PKR)
-                <input
-                  type="number"
-                  placeholder="50000000"
-                  value={maxPrice}
-                  onChange={(e) => setMaxPrice(e.target.value)}
-                />
-              </label>
-
-              <Link
-                to={`/listing?type=${encodeURIComponent(carType)}&make=${encodeURIComponent(make)}&minPrice=${minPrice}&maxPrice=${maxPrice}`}
-                className="premium-search-button"
-              >
-                Explore Premium Cars →
-              </Link>
-            </div>
-          </div>
-          */}
 
         </div>
       </div>

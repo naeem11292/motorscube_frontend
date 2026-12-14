@@ -4,10 +4,7 @@ import "./PublicHome.css";
 
 import Navbar from "../../components/Navbar/Navbar";
 
-// =================================
-// CARS COMPONENTS
-// =================================
-
+// CARS
 import HeroSection from "../../components/PublicHome/HeroSection";
 import FeaturedVehicles from "../../components/PublicHome/FeaturedVehicles";
 import CarBrands from "../../components/PublicHome/CarBrands";
@@ -19,10 +16,7 @@ import BuyWithEase from "../../components/PublicHome/BuyWithEase";
 import Manageyourcar from "../../components/PublicHome/Manageyourcar";
 import BuyAccessories from "../../components/PublicHome/BuyAccessories";
 
-// =================================
-// BIKES COMPONENTS
-// =================================
-
+// BIKES
 import BikeHeroSection from "../../components/PublicHome/BikeHeroSection";
 import FeaturedBikes from "../../components/PublicHome/FeaturedBikes";
 import BikeBrands from "../../components/PublicHome/BikeBrands";
@@ -34,9 +28,7 @@ import FeaturedBikeDealers from "../../components/PublicHome/FeaturedBikeDealers
 import ManageYourBike from "../../components/PublicHome/ManageYourBike";
 import BuyBikeAccessories from "../../components/PublicHome/BuyBikeAccessories";
 
-// =================================
-// COMMERCIAL COMPONENTS
-// =================================
+// COMMERCIAL
 import CommercialHeroSection from "../../components/PublicHome/CommercialHeroSection";
 import CommericalPrenium from "../../components/PublicHome/CommericalPrenium";
 import CommercialBrands from "../../components/PublicHome/CommericalBrands";
@@ -44,13 +36,11 @@ import FeaturedCommercialDealers from "../../components/PublicHome/FeaturedComme
 import ManageYourCommercial from "../../components/PublicHome/ManageYourCommercial";
 import BuyWithEaseCommercial from "../../components/PublicHome/BuyWithEaseCommercial";
 import BuyAccessoriesCommercial from "../../components/PublicHome/BuyAccessoriesCommercial";
-// =================================
-// PLANTS COMPONENTS
-// =================================
+
+// PLANTS
 import PlantBuyingCategories from "../../components/PublicHome/PlantBuyingCategories";
-// =================================
-// MACHINERY COMPONENTS
-//==================================
+
+// MACHINERY
 import MachineryHeroSection from "../../components/PublicHome/MachineryHeroSection";
 import MachineryBuyingCategories from "../../components/PublicHome/MachineryBuyingCategories";
 import MachineryPremium from "../../components/PublicHome/MachineryPremium";
@@ -58,9 +48,8 @@ import SellYourMachinerySection from "../../components/PublicHome/SellYourMachin
 import MachineryBuyWithEase from "../../components/PublicHome/MachineryBuyWithEase";
 import MachineryFeaturedDealers from "../../components/PublicHome/MachineryFeaturedDealers";
 import MachineryAccessories from "../../components/PublicHome/MachineryAccessories";
-// COMMON COMPONENTS
-// =================================
 
+// COMMON
 import BusinessServicesSection from "../../components/PublicHome/BusinessServicesSection";
 import AboutMotorsCube from "../../components/PublicHome/AboutMotorsCube";
 import PublicFooter from "../../components/PublicHome/PublicFooter";
@@ -76,10 +65,7 @@ function PublicHome() {
       />
 
       <main>
-        {/* =================================
-            CARS HOMEPAGE
-        ================================= */}
-
+        {/* CARS HOMEPAGE */}
         {activeCategory === "Cars" && (
           <>
             <HeroSection />
@@ -95,62 +81,56 @@ function PublicHome() {
           </>
         )}
 
-        {/* =================================
-            BIKES HOMEPAGE
-        ================================= */}
-
+        {/* BIKES HOMEPAGE */}
         {activeCategory === "Bikes" && (
           <>
             <BikeHeroSection />
             <FeaturedBikes />
             <BikeBrands />
+            <SellYourBikeSection />
             <BikeHotspotAds />
             <SellOnClicksBike />
-            <BuyWithEaseBike />
             <FeaturedBikeDealers />
+            <BuyWithEaseBike />
             <ManageYourBike />
             <BuyBikeAccessories />
-            <SellYourBikeSection />
-            
-            
-            
           </>
         )}
-            {/* =================================
-            COMMERCIAL HOMEPAGE
-             ================================= */}
-            {activeCategory ==="Commercial" &&(
-              <>
-              <CommercialHeroSection />
-              <CommericalPrenium />
-              <CommercialBrands />
-              <BuyWithEaseCommercial />
-              <ManageYourCommercial />
-              <FeaturedCommercialDealers />
-              <BuyAccessoriesCommercial />
 
-              </>
-            )}
-        {/* =================================
-            COMMON HOMEPAGE SECTIONS
-        ================================= */}
-
-        {/* ===============================
-        Plants HOMEPAGE
-         ==================================*/}
-         {activeCategory ==="Machinery" &&(
+        {/* COMMERCIAL HOMEPAGE */}
+        {activeCategory === "Commercial" && (
           <>
-              <MachineryHeroSection />
-             
-               <MachineryBuyingCategories />
-               <MachineryPremium />
-               <SellYourMachinerySection />
-               <MachineryBuyWithEase />
-               <MachineryFeaturedDealers />
-               <MachineryAccessories />
-            </>
-         )}
+            <CommercialHeroSection />
+            <CommericalPrenium />
+            <CommercialBrands />
+            <BuyWithEaseCommercial />
+            <ManageYourCommercial />
+            <FeaturedCommercialDealers />
+            <BuyAccessoriesCommercial />
+          </>
+        )}
 
+        {/* PLANTS HOMEPAGE */}
+        {(activeCategory === "Plant" || activeCategory === "Plants") && (
+          <>
+            <PlantBuyingCategories />
+          </>
+        )}
+
+        {/* MACHINERY HOMEPAGE */}
+        {activeCategory === "Machinery" && (
+          <>
+            <MachineryHeroSection />
+            <MachineryBuyingCategories />
+            <MachineryPremium />
+            <SellYourMachinerySection />
+            <MachineryBuyWithEase />
+            <MachineryFeaturedDealers />
+            <MachineryAccessories />
+          </>
+        )}
+
+        {/* COMMON SECTIONS */}
         <BusinessServicesSection />
         <AboutMotorsCube />
       </main>

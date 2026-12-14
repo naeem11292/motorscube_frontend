@@ -957,7 +957,122 @@
   text-align: center;
   font-size: 10px;
 }
+/* =========================================
+   BRAND-SPECIFIC LISTING HEADER
+========================================= */
 
+.listing-brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0 25px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.listing-brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.listing-brand-logo {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+}
+
+.listing-brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.listing-brand-logo span {
+  font-size: 42px;
+  font-weight: 800;
+  color: #e32636;
+}
+
+.listing-brand-identity h1 {
+  margin: 8px 0;
+  color: #171717;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.listing-brand-identity p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* =========================================
+   BACK TO HOMEPAGE
+========================================= */
+
+.listing-back-home {
+  display: flex;
+  justify-content: center;
+  padding: 35px 15px 55px;
+}
+
+.listing-back-home button {
+  padding: 13px 25px;
+  background: #fff;
+  border: 1px solid #e32636;
+  border-radius: 5px;
+  color: #e32636;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.listing-back-home button:hover {
+  background: #e32636;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   BRAND PAGE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .listing-brand-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .listing-brand-identity {
+    gap: 14px;
+  }
+
+  .listing-brand-logo {
+    width: 75px;
+    height: 75px;
+    padding: 10px;
+  }
+
+  .listing-brand-identity h1 {
+    font-size: 22px;
+  }
+
+  .listing-brand-identity p {
+    font-size: 11px;
+  }
+}
 /* =========================================
    TABLET RESPONSIVE
 ========================================= */

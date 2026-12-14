@@ -6,11 +6,6 @@ import "./FeaturedVehicles.css";
 
 const API_BASE = "http://localhost:5000";
 
-// =========================================
-// DUMMY SUPREME AD
-// Reused from Listing.jsx
-// =========================================
-
 const DEMO_SUPREME_VEHICLES = [
   {
     listing_id: "demo-supreme-001",
@@ -37,12 +32,8 @@ const DEMO_SUPREME_VEHICLES = [
   },
 ];
 
-// =========================================
-// LISTING PLAN
-// =========================================
-
 const getListingPlan = (item) => {
-  const plan = String(
+  return String(
     item.promotion_plan ||
       item.ad_plan ||
       item.listing_plan ||
@@ -51,13 +42,7 @@ const getListingPlan = (item) => {
     .trim()
     .toLowerCase()
     .replace(/[\s_-]+/g, "");
-
-  return plan;
 };
-
-// =========================================
-// IMAGE URL HANDLER
-// =========================================
 
 const getImageUrls = (images) => {
   if (!images) return [];
@@ -95,10 +80,6 @@ const getImageUrls = (images) => {
     });
 };
 
-// =========================================
-// PRICE FORMATTER
-// =========================================
-
 const formatPrice = (value) => {
   if (
     value === null ||
@@ -116,10 +97,6 @@ const formatPrice = (value) => {
 
   return `PKR ${number.toLocaleString("en-PK")}`;
 };
-
-// =========================================
-// FEATURED VEHICLES COMPONENT
-// =========================================
 
 function FeaturedVehicles() {
   const [vehicles, setVehicles] = useState(
@@ -148,18 +125,21 @@ function FeaturedVehicles() {
                 ? response.data
                 : [];
 
-        // Get real Supreme advertisements from backend
         const realSupremeVehicles = result.filter(
-          (item) => getListingPlan(item) === "supreme"
-        );
-
-        // Avoid duplicating the dummy BMW if API also returns it
-        const realVehiclesWithoutDemo = realSupremeVehicles.filter(
           (item) =>
-            String(item.listing_id) !== "demo-supreme-001"
+            getListingPlan(item) === "supreme" &&
+            String(
+              item.vehicle_type || item.ad_for || ""
+            ).toLowerCase() === "car"
         );
 
-        // Combine dummy and real Supreme advertisements
+        const realVehiclesWithoutDemo =
+          realSupremeVehicles.filter(
+            (item) =>
+              String(item.listing_id) !==
+              "demo-supreme-001"
+          );
+
         const combinedVehicles = [
           ...DEMO_SUPREME_VEHICLES,
           ...realVehiclesWithoutDemo,
@@ -174,7 +154,6 @@ function FeaturedVehicles() {
           error
         );
 
-        // Keep dummy Supreme advertisement visible
         if (isActive) {
           setVehicles(DEMO_SUPREME_VEHICLES);
         }
@@ -199,7 +178,6 @@ function FeaturedVehicles() {
     >
       <div className="public-section-container">
 
-        {/* SECTION HEADING */}
         <div className="featured-heading">
           <div className="public-section-heading">
             <span>FIND YOUR NEXT VEHICLE</span>
@@ -212,15 +190,15 @@ function FeaturedVehicles() {
             </p>
           </div>
 
+          {/* ONLY CAR LISTINGS */}
           <Link
-            to="/listing"
+            to="/listing?vehicle_type=car&listing_type=sale"
             className="view-all-vehicles"
           >
             View All Cars <span>→</span>
           </Link>
         </div>
 
-        {/* SUPREME VEHICLE CARDS */}
         {vehicles.length > 0 ? (
           <div className="featured-vehicle-grid">
             {vehicles.map((vehicle) => {
@@ -302,8 +280,11 @@ function FeaturedVehicles() {
                       )}
                     </div>
 
+                    {/* OPEN SINGLE LISTING IN NEW TAB */}
                     <Link
                       to={`/listing/${vehicle.listing_type || "sale"}/${vehicle.listing_id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="featured-details-btn"
                     >
                       View Details <span>→</span>
