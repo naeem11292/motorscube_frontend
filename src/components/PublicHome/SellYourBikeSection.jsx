@@ -2,35 +2,34 @@
 import { useNavigate } from "react-router-dom";
 import "./SellYourBikeSection.css";
 
-function isUserLoggedIn() {
-  const token = localStorage.getItem("motorscube_token");
-
-  if (!token) return false;
-
-  try {
-    const payload = JSON.parse(
-      atob(token.split(".")[1])
-    );
-
-    // Check whether the access token has expired.
-    if (payload.exp && payload.exp * 1000 <= Date.now()) {
-      return false;
-    }
-
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function SellYourBikeSection() {
   const navigate = useNavigate();
 
   const handleSellBike = () => {
-    if (isUserLoggedIn()) {
+    const token = localStorage.getItem("motorscube_token");
+
+    let isAuthenticated = false;
+
+    if (token) {
+      try {
+        const payload = JSON.parse(
+          atob(token.split(".")[1])
+        );
+
+        isAuthenticated =
+          typeof payload.exp === "number" &&
+          payload.exp * 1000 > Date.now();
+      } catch {
+        isAuthenticated = false;
+      }
+    }
+
+    if (isAuthenticated) {
+      // Already signed in
       navigate("/dashboard/add-sale");
     } else {
-      navigate("/signup?redirect=/dashboard/add-sale");
+      // Not signed in: go to Login
+      navigate("/login");
     }
   };
 

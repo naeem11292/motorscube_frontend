@@ -1,4 +1,5 @@
 
+import { getAdvertisementsForPlacement } from "../../api/advertisements.api";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -9,6 +10,7 @@ import "./Listing.css";
 
 const API_BASE = "http://localhost:5000";
 const ITEMS_PER_PAGE = 25;
+const ADS_INTERVAL = 7;
 
 const brandLogos = {
   Honda: "https://cdn.simpleicons.org/honda/111111",
@@ -94,6 +96,168 @@ const DEMO_MACHINERY_LISTINGS = [
     images: MACHINERY_DEMO_IMAGES,
     is_demo: true,
   },
+
+  {
+    listing_id: "demo-hotspot-003",
+    sale_id: "demo-hotspot-003",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "car",
+    make: "Toyota",
+    model: "Corolla",
+    version: "Altis Grande",
+    year: 2023,
+    condition: "Used",
+    transmission: "Automatic",
+    fuel_type: "Petrol",
+    mileage: 15000,
+    registration_city: "Lahore",
+    city: "Lahore",
+    display_price: 8800000,
+    price: 8800000,
+    description:
+      "Toyota Corolla Altis Grande with a comfortable cabin, elegant styling and dependable performance. Carefully maintained and suitable for city and highway driving.",
+    images: [
+      "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=85",
+    ],
+    is_demo: true,
+  },
+  {
+    listing_id: "demo-hotspot-004",
+    sale_id: "demo-hotspot-004",
+    listing_type: "sale",
+    promotion_plan: "hotspot",
+    vehicle_type: "car",
+    make: "Kia",
+    model: "Sportage",
+    version: "AWD",
+    year: 2022,
+    condition: "Used",
+    transmission: "Automatic",
+    fuel_type: "Petrol",
+    mileage: 22000,
+    registration_city: "Karachi",
+    city: "Karachi",
+    display_price: 8500000,
+    price: 8500000,
+    description:
+      "Kia Sportage AWD offering a practical SUV design, spacious interior and comfortable driving experience. A versatile vehicle for everyday use and family trips.",
+    images: [
+      "https://images.unsplash.com/photo-1519583272095-6433daf26b6e?auto=format&fit=crop&w=1200&q=85",
+    ],
+    is_demo: true,
+  },
+
+];
+
+const EXTRA_DEMO_MACHINERY_LISTINGS = [
+  {
+    make: "Caterpillar", model: "320D", version: "Standard",
+    year: 2022, display_price: 17500000, registration_city: "Lahore",
+  },
+  {
+    make: "JCB", model: "4CX", version: "Eco",
+    year: 2023, display_price: 14500000, registration_city: "Islamabad",
+  },
+  {
+    make: "Komatsu", model: "PC200", version: "Standard",
+    year: 2021, display_price: 16500000, registration_city: "Karachi",
+  },
+  {
+    make: "Hitachi", model: "ZX200", version: "Standard",
+    year: 2022, display_price: 15800000, registration_city: "Rawalpindi",
+  },
+  {
+    make: "Hyundai", model: "R220LC", version: "Standard",
+    year: 2023, display_price: 16200000, registration_city: "Lahore",
+  },
+  {
+    make: "Bobcat", model: "S650", version: "Skid Steer",
+    year: 2022, display_price: 8500000, registration_city: "Faisalabad",
+  },
+  {
+    make: "John Deere", model: "310L", version: "Backhoe",
+    year: 2021, display_price: 11500000, registration_city: "Multan",
+  },
+  {
+    make: "Caterpillar", model: "D6", version: "Bulldozer",
+    year: 2022, display_price: 24000000, registration_city: "Lahore",
+  },
+  {
+    make: "JCB", model: "3DX", version: "Backhoe Loader",
+    year: 2023, display_price: 12800000, registration_city: "Gujranwala",
+  },
+  {
+    make: "Komatsu", model: "D65", version: "Bulldozer",
+    year: 2020, display_price: 21000000, registration_city: "Islamabad",
+  },
+  {
+    make: "Hitachi", model: "ZX350", version: "Excavator",
+    year: 2022, display_price: 22500000, registration_city: "Karachi",
+  },
+  {
+    make: "Bobcat", model: "T590", version: "Compact Track Loader",
+    year: 2023, display_price: 7800000, registration_city: "Rawalpindi",
+  },
+  {
+    make: "Hyundai", model: "R300LC", version: "Excavator",
+    year: 2021, display_price: 19500000, registration_city: "Lahore",
+  },
+  {
+    make: "Caterpillar", model: "420F", version: "Backhoe",
+    year: 2022, display_price: 13200000, registration_city: "Peshawar",
+  },
+  {
+    make: "John Deere", model: "850K", version: "Crawler Dozer",
+    year: 2020, display_price: 23000000, registration_city: "Multan",
+  },
+  {
+    make: "JCB", model: "JS220", version: "Excavator",
+    year: 2023, display_price: 18000000, registration_city: "Faisalabad",
+  },
+  {
+    make: "Komatsu", model: "PC300", version: "Excavator",
+    year: 2021, display_price: 25000000, registration_city: "Karachi",
+  },
+  {
+    make: "Hitachi", model: "ZX70", version: "Mini Excavator",
+    year: 2022, display_price: 9500000, registration_city: "Islamabad",
+  },
+  {
+    make: "Bobcat", model: "E35", version: "Mini Excavator",
+    year: 2023, display_price: 7200000, registration_city: "Lahore",
+  },
+  {
+    make: "Hyundai", model: "R210", version: "Excavator",
+    year: 2022, display_price: 15500000, registration_city: "Rawalpindi",
+  },
+];
+
+const MACHINERY_DEMO_PROMOTIONS = EXTRA_DEMO_MACHINERY_LISTINGS.map(
+  (item, index) => {
+    const plan =
+      index < 7 ? "hotspot" : "normal";
+
+    return {
+      ...item,
+      listing_id: `demo-machinery-extra-${index + 1}`,
+      sale_id: `demo-machinery-extra-${index + 1}`,
+      listing_type: "sale",
+      vehicle_type: "machinery",
+      promotion_plan: plan,
+      condition: "Used",
+      weight: "Heavy Duty",
+      hours_used: 1200 + index * 100,
+      description: `${item.make} ${item.model} machinery in good working condition. Suitable for construction, earthmoving and industrial projects. Well maintained and ready for work.`,
+      images: MACHINERY_DEMO_IMAGES,
+      is_demo: true,
+    };
+  }
+);
+
+const ALL_DEMO_MACHINERY_LISTINGS = [
+  ...DEMO_MACHINERY_LISTINGS,
+  ...MACHINERY_DEMO_PROMOTIONS,
 ];
 
 const DEMO_PROMOTION_ADS = [
@@ -350,11 +514,13 @@ const formatPrice = (value) => {
 // PROMOTION PLAN
 const getListingPlan = (item) => {
   const plans = [
+    item.promotion_type,
     item.promotion_plan,
     item.ad_plan,
     item.listing_plan,
     item.upgrade_to,
     item.post_type,
+    item.ad_type,
   ]
     .filter(
       (value) =>
@@ -413,6 +579,10 @@ const matchesSelectedValues = (selectedValues, itemValues) => {
 const Listing = () => {
   const navigate = useNavigate();
   const routerLocation = useLocation();
+
+  // PLACEMENT ADVERTISEMENT STATE
+  const [placementAds, setPlacementAds] = useState([]);
+  const [adsLoading, setAdsLoading] = useState(false);
 
   // AUTHENTICATION STATUS
   const [isLoggedIn, setIsLoggedIn] = useState(hasValidSession);
@@ -511,6 +681,52 @@ const Listing = () => {
     setCurrentPage(1);
   }, [routerLocation.search]);
 
+  // LOAD PLACEMENT ADVERTISEMENTS FOR ALL FIVE CATEGORIES
+  useEffect(() => {
+    if (!selectedListingType || !selectedVehicleType) {
+      setPlacementAds([]);
+      setAdsLoading(false);
+      return;
+    }
+
+    let isActive = true;
+
+    const loadPlacementAds = async () => {
+      setAdsLoading(true);
+
+      try {
+        const response = await getAdvertisementsForPlacement(
+          selectedVehicleType,
+          selectedListingType
+        );
+
+        const ads = Array.isArray(response?.data)
+          ? response.data
+          : [];
+
+        if (isActive) {
+          setPlacementAds(ads);
+        }
+      } catch (apiError) {
+        console.error("Placement advertisement error:", apiError);
+
+        if (isActive) {
+          setPlacementAds([]);
+        }
+      } finally {
+        if (isActive) {
+          setAdsLoading(false);
+        }
+      }
+    };
+
+    loadPlacementAds();
+
+    return () => {
+      isActive = false;
+    };
+  }, [selectedListingType, selectedVehicleType]);
+
   // LOAD BACKEND LISTINGS
   useEffect(() => {
     if (!selectedListingType || !selectedVehicleType) {
@@ -534,18 +750,36 @@ const Listing = () => {
           vehicle_type: selectedVehicleType,
         });
 
-        const result = Array.isArray(response)
-          ? response
-          : Array.isArray(response?.data?.data)
-            ? response.data.data
-            : Array.isArray(response?.data?.listings)
-              ? response.data.listings
-              : Array.isArray(response?.data)
-                ? response.data
-                : [];
+        const result = Array.isArray(response) ? response : [];
+
+        const normalizedListings = result
+  .map((item) => {
+    // The detail endpoint needs the actual sale_id or hire_id.
+    const detailId =
+      selectedListingType === "sale"
+        ? item.sale_id ?? item.listing_id
+        : item.hire_id ?? item.listing_id;
+
+    return {
+      ...item,
+      detail_id: detailId,
+      listing_id: detailId,
+      listing_type: selectedListingType,
+      vehicle_type: item.vehicle_type || selectedVehicleType,
+    };
+  })
+  // Hide records that cannot open a valid single-view page.
+  .filter((item) => {
+    const id = Number(item.detail_id);
+
+    return (
+      Number.isSafeInteger(id) &&
+      id > 0
+    );
+  });
 
         if (isActive) {
-          setListings(result);
+          setListings(normalizedListings);
           setHasLoadedListings(true);
         }
       } catch (apiError) {
@@ -574,73 +808,62 @@ const Listing = () => {
   }, [selectedListingType, selectedVehicleType]);
 
   // COMBINE DEMO ADS WITH BACKEND LISTINGS
- 
-const allListings = useMemo(() => {
-  if (selectedMake) {
-    return listings;
-  }
 
-  // CAR DEMO ADS
+const allListings = useMemo(() => {
+  // CAR SALE: DATABASE LISTINGS + FOUR DEMO HOTSPOT ADS
   if (
     selectedListingType === "sale" &&
     selectedVehicleType === "car"
   ) {
-    const demoIds = new Set(
-      DEMO_PROMOTION_ADS.map((item) =>
-        String(item.listing_id)
-      )
+    const demoHotspotCars = DEMO_PROMOTION_ADS.filter(
+      (item) =>
+        item.promotion_plan === "hotspot" &&
+        item.vehicle_type === "car"
     );
 
-    const realListings = listings.filter(
-      (item) => !demoIds.has(String(item.listing_id))
-    );
+    const combined = [...listings, ...demoHotspotCars];
 
-    return [...DEMO_PROMOTION_ADS, ...realListings];
+    // Prevent duplicate listing IDs
+    const uniqueListings = [];
+    const seenIds = new Set();
+
+    combined.forEach((item) => {
+      const id = String(item.listing_id || item.sale_id || "");
+
+      if (id && !seenIds.has(id)) {
+        seenIds.add(id);
+        uniqueListings.push(item);
+      }
+    });
+
+    return uniqueListings;
   }
 
-  // BIKE HOTSPOT DEMO ADS
+  // BIKE SALE
   if (
     selectedListingType === "sale" &&
     selectedVehicleType === "bike"
   ) {
-    const demoIds = new Set(
-      DEMO_BIKE_HOTSPOT_ADS.map((item) =>
-        String(item.listing_id)
-      )
-    );
-
-    const realListings = listings.filter(
-      (item) => !demoIds.has(String(item.listing_id))
-    );
-
-    return [...DEMO_BIKE_HOTSPOT_ADS, ...realListings];
+    return [...DEMO_BIKE_HOTSPOT_ADS, ...listings];
   }
 
-  // MACHINERY DEMO ADS
+  // MACHINERY SALE
   if (
     selectedListingType === "sale" &&
     selectedVehicleType === "machinery"
   ) {
-    if (!hasLoadedListings || loading || error) {
-      return listings;
-    }
-
-    if (listings.length > 0) {
-      return listings;
-    }
-
-    return DEMO_MACHINERY_LISTINGS;
+    return [
+      ...ALL_DEMO_MACHINERY_LISTINGS,
+      ...listings,
+    ];
   }
 
+  // ALL OTHER CATEGORIES
   return listings;
 }, [
   listings,
-  selectedMake,
   selectedListingType,
   selectedVehicleType,
-  hasLoadedListings,
-  loading,
-  error,
 ]);
 
 
@@ -701,7 +924,6 @@ const allListings = useMemo(() => {
         !condition ||
         itemCondition === normalize(condition);
 
-      // PROMOTION PLAN FILTER
       const matchesPromotionPlan =
         !isPromotionPage ||
         getListingPlan(item) === selectedPromotionPlan;
@@ -709,7 +931,9 @@ const allListings = useMemo(() => {
       const itemYear = Number(item.year);
 
       const itemPrice = Number(
-        item.display_price ?? item.price ?? item.amount
+        item.listing_type === "hire"
+          ? item.charges ?? item.display_price ?? item.price ?? item.amount
+          : item.display_price ?? item.price ?? item.amount
       );
 
       const itemMileage = Number(item.mileage);
@@ -862,6 +1086,46 @@ const allListings = useMemo(() => {
     currentPage * ITEMS_PER_PAGE
   );
 
+  // SHARED ADVERTISEMENT INSERTION FOR ALL CATEGORIES
+  // Ads appear after every 7 vehicle listings.
+  // Global listing count keeps the sequence continuous across pages.
+  // Available ads rotate repeatedly.
+
+  const paginatedFeedItems = useMemo(() => {
+    const items = [];
+
+    const pageStartIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+
+    paginatedListings.forEach((listing, index) => {
+      items.push({
+        type: "vehicle",
+        data: listing,
+        key: `vehicle-${listing.listing_type}-${listing.listing_id}`,
+      });
+
+      const globalListingNumber = pageStartIndex + index + 1;
+
+      if (
+        globalListingNumber % ADS_INTERVAL === 0 &&
+        placementAds.length > 0
+      ) {
+        const globalAdIndex =
+          Math.floor(globalListingNumber / ADS_INTERVAL) - 1;
+
+        const adIndex = globalAdIndex % placementAds.length;
+        const ad = placementAds[adIndex];
+
+        items.push({
+          type: "advertisement",
+          data: ad,
+          key: `placement-ad-${globalListingNumber}-${ad.advertisement_id ?? ad.id ?? adIndex}`,
+        });
+      }
+    });
+
+    return items;
+  }, [paginatedListings, placementAds, currentPage]);
+
   // CLEAR FILTERS
   const clearFilters = () => {
     setMakeModel("");
@@ -891,6 +1155,7 @@ const allListings = useMemo(() => {
     setSelectedListingType(type);
     setSelectedVehicleType("");
     setListings([]);
+    setPlacementAds([]);
     setCurrentPage(1);
     clearFilters();
     setShowMoreFilters(false);
@@ -899,22 +1164,64 @@ const allListings = useMemo(() => {
   // CHANGE VEHICLE CATEGORY
   const handleVehicleTypeChange = (type) => {
     setSelectedVehicleType(type);
+    setPlacementAds([]);
     setCurrentPage(1);
     clearFilters();
     setShowMoreFilters(false);
   };
 
-  // OPEN DETAILS
-  const openListing = (item) => {
-    if (!item.listing_id || !item.listing_type) {
-      console.error("Listing ID/type missing:", item);
-      return;
+// OPEN DETAILS
+const getListingDetailUrl = (item) => {
+  if (!item || item.is_demo) return null;
+
+  const id = item.detail_id ?? item.listing_id;
+
+  if (
+    !id ||
+    !Number.isSafeInteger(Number(id)) ||
+    Number(id) <= 0 ||
+    !["sale", "hire"].includes(item.listing_type)
+  ) {
+    return null;
+  }
+
+  return `/listing/${item.listing_type}/${id}`;
+};
+
+
+const openListing = (item) => {
+  if (!item) return;
+
+  const id = item.is_demo
+    ? item.listing_id
+    : item.detail_id ?? item.listing_id;
+
+  if (!id || !["sale", "hire"].includes(item.listing_type)) {
+    return;
+  }
+
+  const url = `/listing/${item.listing_type}/${encodeURIComponent(id)}`;
+
+  const newTab = window.open("about:blank", "_blank");
+
+  if (!newTab) {
+    alert("Please allow pop-ups for MotorsCube.");
+    return;
+  }
+
+  if (item.is_demo) {
+    try {
+      localStorage.setItem(
+        `motorscube_demo_listing_${id}`,
+        JSON.stringify(item)
+      );
+    } catch (error) {
+      console.error("Unable to save demo listing:", error);
     }
+  }
 
-    const url = `/listing/${item.listing_type}/${item.listing_id}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
+  newTab.location.href = url;
+};
 
   // IMAGE RENDERER
   const renderImage = (url, alt, className) => (
@@ -962,13 +1269,20 @@ const allListings = useMemo(() => {
     const description = getListingDescription(item);
 
     const priceLabel =
-      item.listing_type === "hire" ? item.charges_type : "";
+      item.listing_type === "hire"
+        ? item.charges_type || "Per Day"
+        : "";
+
+    const cardPrice =
+      item.listing_type === "hire"
+        ? item.charges ?? item.display_price ?? item.price ?? item.amount
+        : item.display_price ?? item.price ?? item.amount;
 
     return (
       <article
         className={`listing-card ${plan}-ad`}
         key={`${item.listing_type}-${item.listing_id}`}
-        onClick={() => openListing(item)}
+        onClick={() => !item.is_demo && openListing(item)}
       >
         {plan !== "supreme" &&
           renderImage(
@@ -1069,23 +1383,161 @@ const allListings = useMemo(() => {
 
           <div className="listing-card-price">
             <strong>
-              {formatPrice(
-                item.display_price ?? item.price ?? item.amount
-              )}
+              {formatPrice(cardPrice)}
             </strong>
             {priceLabel && <small>{priceLabel}</small>}
           </div>
 
           <button
-            className="listing-view-button"
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              openListing(item);
-            }}
-          >
-            View Details
-          </button>
+  className="listing-view-button"
+  type="button"
+  
+  onClick={(event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openListing(item);
+  }}
+>
+  View Details
+</button>
+        </div>
+      </article>
+    );
+  };
+
+  // PLACEMENT ADVERTISEMENT CARD
+  const renderPlacementAd = (ad, key) => {
+    const imageUrls = getImageUrls(
+      ad.ad_image ||
+      ad.ad_image_url ||
+      ad.banner_image ||
+      ad.banner_image_url ||
+      ad.images ||
+      ad.image_url ||
+      ad.image
+    );
+
+    const logoUrls = getImageUrls(
+      ad.business_logo ||
+      ad.business_logo_url ||
+      ad.company_logo ||
+      ad.company_logo_url ||
+      ad.advertiser_logo ||
+      ad.logo_url ||
+      ad.logo
+    );
+
+    const bannerImage = imageUrls[0];
+    const businessLogo = logoUrls[0];
+
+    const businessName =
+      ad.business_name ||
+      ad.advertiser_name ||
+      ad.company_name ||
+      ad.name ||
+      "Business Advertisement";
+
+    const title =
+      ad.ad_title ||
+      ad.title ||
+      businessName;
+
+    const description =
+      ad.ad_description ||
+      ad.description ||
+      ad.business_description ||
+      "";
+
+    const targetUrl =
+      ad.ad_link ||
+      ad.target_url ||
+      ad.redirect_url ||
+      ad.website_url ||
+      ad.link ||
+      "";
+
+    const handleAdClick = () => {
+      if (targetUrl) {
+        window.open(targetUrl, "_blank", "noopener,noreferrer");
+      }
+    };
+
+    return (
+      <article
+        className="listing-placement-ad"
+        key={key}
+        onClick={handleAdClick}
+        role={targetUrl ? "link" : undefined}
+        tabIndex={targetUrl ? 0 : undefined}
+        onKeyDown={(event) => {
+          if (
+            targetUrl &&
+            (event.key === "Enter" || event.key === " ")
+          ) {
+            event.preventDefault();
+            handleAdClick();
+          }
+        }}
+      >
+        <div className="placement-ad-header">
+          <div className="placement-ad-business">
+            <div className="placement-ad-logo">
+              {businessLogo ? (
+                <img
+                  src={businessLogo}
+                  alt={`${businessName} logo`}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : (
+                <span>
+                  {businessName.charAt(0).toUpperCase()}
+                </span>
+              )}
+            </div>
+
+            <div className="placement-ad-business-info">
+              <strong>{businessName}</strong>
+              <span>Verified Business Advertisement</span>
+            </div>
+          </div>
+
+          <span className="placement-ad-sponsored">
+            Sponsored
+          </span>
+        </div>
+
+        {bannerImage ? (
+          <div className="placement-ad-banner">
+            <img
+              src={bannerImage}
+              alt={title}
+              loading="lazy"
+              onError={(event) => {
+                event.currentTarget.style.display = "none";
+              }}
+            />
+          </div>
+        ) : (
+          <div className="placement-ad-no-image">
+            Advertisement
+          </div>
+        )}
+
+        <div className="placement-ad-content">
+          <h3>{title}</h3>
+
+          {description && (
+            <p>{limitDescription(description, 180)}</p>
+          )}
+
+          {targetUrl && (
+            <span className="placement-ad-link">
+              Learn More →
+            </span>
+          )}
         </div>
       </article>
     );
@@ -1367,7 +1819,11 @@ const allListings = useMemo(() => {
                 ) : paginatedListings.length > 0 ? (
                   <>
                     <div className="listing-cards">
-                      {paginatedListings.map(renderVehicleCard)}
+                      {paginatedFeedItems.map((item) =>
+                        item.type === "vehicle"
+                          ? renderVehicleCard(item.data)
+                          : renderPlacementAd(item.data, item.key)
+                      )}
                     </div>
 
                     {totalPages > 1 && (
@@ -1445,32 +1901,6 @@ const allListings = useMemo(() => {
           </button>
         </div>
       )}
-
-      {/* SECOND LISTING GROUP */}
-      {!isBrandPage &&
-        !isPromotionPage &&
-        selectedListingType &&
-        selectedVehicleType &&
-        !loading &&
-        displayListings.length > ITEMS_PER_PAGE && (
-          <section className="listing-secondary-section">
-            <div className="listing-section-heading">
-              <div>
-                <span className="listing-eyebrow">
-                  MORE TO EXPLORE
-                </span>
-
-                <h2>More Vehicles</h2>
-              </div>
-            </div>
-
-            <div className="listing-cards">
-              {displayListings
-                .slice(ITEMS_PER_PAGE, ITEMS_PER_PAGE * 2)
-                .map(renderVehicleCard)}
-            </div>
-          </section>
-        )}
 
       {/* FOOTER */}
       <footer className="listing-footer">

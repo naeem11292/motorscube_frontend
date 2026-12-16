@@ -108,6 +108,26 @@
   transform: scale(1.05);
 }
 
+.demo-bike-dealer-label {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #f0ad4e;
+  color: #222;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.featured-bike-dealer-view {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
 .featured-bike-badge {
   position: absolute;
   top: 14px;
@@ -207,5 +227,87 @@
 
   .featured-bike-info {
     padding: 15px;
+  }
+}
+
+/* =========================================
+   FEATURED BIKES HEADER
+========================================= */
+
+.featured-bikes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.featured-bikes-heading h2 {
+  margin: 0 0 7px;
+}
+
+.featured-bikes-heading p {
+  margin: 0;
+}
+
+/* =========================================
+   VIEW ALL BIKE LISTINGS BUTTON
+========================================= */
+
+.featured-bikes-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: 1px solid #e21b2d;
+  border-radius: 6px;
+  background: transparent;
+  color: #e21b2d;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.featured-bikes-view-all span {
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.featured-bikes-view-all:hover {
+  background: #e21b2d;
+  color: #ffffff;
+}
+
+.featured-bikes-view-all:hover span {
+  transform: translateX(5px);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.featured-bikes-empty {
+  padding: 25px 0;
+  text-align: center;
+  color: #777;
+}
+
+/* =========================================
+   RESPONSIVE HEADER
+========================================= */
+
+@media (max-width: 600px) {
+  .featured-bikes-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .featured-bikes-view-all {
+    width: 100%;
   }
 }

@@ -1,68 +1,69 @@
 
 import React, { useEffect, useState } from "react";
-import "./FeaturedDealers.css";
+import "./FeaturedBikeDealers.css";
+
 import featuredDealersBg from "../../assets/Featured-Dealers/featured-dealers-bg.png";
 import { getPublicDealerships } from "../../api/dealership.api";
 
 // =========================================
-// TEMPORARY DEMO DEALERSHIPS
+// TEMPORARY DEMO BIKE DEALERSHIPS
 // Automatically hidden when real dealerships exist
 // =========================================
 
-const DEMO_DEALERSHIPS = [
+const DEMO_BIKE_DEALERSHIPS = [
   {
-    id: "demo-dealer-001",
-    business_name: "AutoWorld Motors",
+    id: "demo-bike-dealer-001",
+    business_name: "Pak Suzuki Motors",
     city: "Lahore",
     logo_url:
-      "https://ui-avatars.com/api/?name=AutoWorld+Motors&background=14213d&color=ffffff&size=256&bold=true",
+      "https://ui-avatars.com/api/?name=Pak+Suzuki+Motors&background=14213d&color=ffffff&size=256&bold=true",
     isDemo: true,
   },
   {
-    id: "demo-dealer-002",
-    business_name: "Premium Wheels",
+    id: "demo-bike-dealer-002",
+    business_name: "Honda Motorcycle Centre",
     city: "Islamabad",
     logo_url:
-      "https://ui-avatars.com/api/?name=Premium+Wheels&background=9b2226&color=ffffff&size=256&bold=true",
+      "https://ui-avatars.com/api/?name=Honda+Motorcycle+Centre&background=9b2226&color=ffffff&size=256&bold=true",
     isDemo: true,
   },
   {
-    id: "demo-dealer-003",
-    business_name: "Capital Car Centre",
+    id: "demo-bike-dealer-003",
+    business_name: "Yamaha Bike House",
     city: "Rawalpindi",
     logo_url:
-      "https://ui-avatars.com/api/?name=Capital+Car+Centre&background=005f73&color=ffffff&size=256&bold=true",
+      "https://ui-avatars.com/api/?name=Yamaha+Bike+House&background=005f73&color=ffffff&size=256&bold=true",
     isDemo: true,
   },
   {
-    id: "demo-dealer-004",
-    business_name: "Elite Auto Gallery",
+    id: "demo-bike-dealer-004",
+    business_name: "United Motorcycle Gallery",
     city: "Karachi",
     logo_url:
-      "https://ui-avatars.com/api/?name=Elite+Auto+Gallery&background=6a4c93&color=ffffff&size=256&bold=true",
+      "https://ui-avatars.com/api/?name=United+Motorcycle+Gallery&background=6a4c93&color=ffffff&size=256&bold=true",
     isDemo: true,
   },
   {
-    id: "demo-dealer-005",
-    business_name: "Royal Motors",
+    id: "demo-bike-dealer-005",
+    business_name: "Royal Enfield Motors",
     city: "Faisalabad",
     logo_url:
-      "https://ui-avatars.com/api/?name=Royal+Motors&background=386641&color=ffffff&size=256&bold=true",
+      "https://ui-avatars.com/api/?name=Royal+Enfield+Motors&background=386641&color=ffffff&size=256&bold=true",
     isDemo: true,
   },
 ];
 
 // =========================================
-// DEALERSHIP CARD
+// BIKE DEALERSHIP CARD
 // =========================================
 
-function DealerCard({ dealer }) {
+function BikeDealerCard({ dealer }) {
   const name =
     dealer.business_name ||
     dealer.dealership_name ||
     dealer.company_name ||
     dealer.name ||
-    "Dealership";
+    "Motorcycle Dealership";
 
   const logo =
     dealer.logo_url ||
@@ -76,6 +77,11 @@ function DealerCard({ dealer }) {
     dealer.business_id;
 
   const openDealer = () => {
+    // Demo dealerships do not have real profile pages.
+    if (dealer.isDemo) {
+      return;
+    }
+
     if (!dealershipId) {
       console.error("Dealership ID is missing:", dealer);
       return;
@@ -90,7 +96,7 @@ function DealerCard({ dealer }) {
 
   return (
     <article
-      className="featured-dealer-card"
+      className="featured-bike-dealer-card"
       onClick={openDealer}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -101,32 +107,32 @@ function DealerCard({ dealer }) {
       role="link"
       tabIndex={0}
       aria-label={`View ${name} dealership profile`}
-      style={{ cursor: "pointer" }}
+      style={{ cursor: dealer.isDemo ? "default" : "pointer" }}
     >
-      <span className="featured-dealer-name">
+      <span className="featured-bike-dealer-name">
         {name}
       </span>
 
-      <div className="featured-dealer-logo">
+      <div className="featured-bike-dealer-logo">
         {logo ? (
           <img
             src={logo}
             alt={`${name} logo`}
-            className="featured-dealer-image"
+            className="featured-bike-dealer-image"
           />
         ) : (
-          <span className="dealer-logo-main">
+          <span className="bike-dealer-logo-main">
             {name}
           </span>
         )}
       </div>
 
-      <span className="featured-dealer-view">
-        View Dealership →
+      <span className="featured-bike-dealer-view">
+        {dealer.isDemo ? "Demo Dealership" : "View Dealership →"}
       </span>
 
       {dealer.isDemo && (
-        <span className="demo-dealer-label">
+        <span className="demo-bike-dealer-label">
           Demo
         </span>
       )}
@@ -135,10 +141,10 @@ function DealerCard({ dealer }) {
 }
 
 // =========================================
-// FEATURED DEALERS COMPONENT
+// FEATURED BIKE DEALERS COMPONENT
 // =========================================
 
-function FeaturedDealers() {
+function FeaturedBikeDealers() {
   const [dealers, setDealers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -165,22 +171,20 @@ function FeaturedDealers() {
           : [];
 
         if (isMounted) {
-          // Show real dealerships if available.
-          // Otherwise, show temporary demo dealerships.
           setDealers(
             realDealerships.length > 0
               ? realDealerships
-              : DEMO_DEALERSHIPS
+              : DEMO_BIKE_DEALERSHIPS
           );
         }
       } catch (err) {
         console.error(
-          "Error fetching public dealerships:",
+          "Error fetching public bike dealerships:",
           err
         );
 
         if (isMounted) {
-          setDealers(DEMO_DEALERSHIPS);
+          setDealers(DEMO_BIKE_DEALERSHIPS);
           setError("");
         }
       } finally {
@@ -202,7 +206,7 @@ function FeaturedDealers() {
 
   return (
     <section
-      className="featured-dealers-section"
+      className="featured-bike-dealers-section"
       style={{
         backgroundImage: `
           linear-gradient(
@@ -213,44 +217,44 @@ function FeaturedDealers() {
         `,
       }}
     >
-      <div className="featured-dealers-overlay">
-        <div className="featured-dealers-container">
+      <div className="featured-bike-dealers-overlay">
+        <div className="featured-bike-dealers-container">
 
-          <div className="featured-dealers-top">
+          <div className="featured-bike-dealers-top">
 
             {loading ? (
-              <div className="featured-dealers-status">
-                Loading dealerships...
+              <div className="featured-bike-dealers-status">
+                Loading motorcycle dealerships...
               </div>
             ) : error ? (
-              <div className="featured-dealers-status">
+              <div className="featured-bike-dealers-status">
                 {error}
               </div>
             ) : featuredDealer ? (
-              <DealerCard dealer={featuredDealer} />
+              <BikeDealerCard dealer={featuredDealer} />
             ) : (
-              <div className="featured-dealers-status">
-                No dealerships available yet.
+              <div className="featured-bike-dealers-status">
+                No motorcycle dealerships available yet.
               </div>
             )}
 
-            <div className="featured-dealers-heading">
-              <span className="featured-dealers-label">
-                Featured Dealers
+            <div className="featured-bike-dealers-heading">
+              <span className="featured-bike-dealers-label">
+                Featured Bike Dealers
               </span>
 
               <h2>
-                Trusted Dealers. Verified Listings.
+                Trusted Dealers. Quality Motorcycles.
               </h2>
 
               <p>
-                Connect with reliable dealers offering quality
-                vehicles, transparent pricing, and a smoother
+                Connect with reliable motorcycle dealers offering
+                quality bikes, transparent pricing, and a smoother
                 buying experience.
               </p>
 
               <a
-                className="browse-dealers-btn"
+                className="browse-bike-dealers-btn"
                 href="/business/dealerships"
               >
                 Browse All Dealers
@@ -259,10 +263,10 @@ function FeaturedDealers() {
 
           </div>
 
-          {!loading && otherDealers.length > 0 && (
-            <div className="featured-dealers-grid">
+          {!loading && dealers.length > 1 && (
+            <div className="featured-bike-dealers-grid">
               {otherDealers.map((dealer, index) => (
-                <DealerCard
+                <BikeDealerCard
                   key={
                     dealer.id ||
                     dealer.dealership_id ||
@@ -281,4 +285,4 @@ function FeaturedDealers() {
   );
 }
 
-export default FeaturedDealers;
+export default FeaturedBikeDealers;

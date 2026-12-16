@@ -29,7 +29,7 @@ function SellYourCarSection() {
       navigate("/dashboard/add-sale");
     } else {
       // Not signed in: start with registration
-      navigate("/signup");
+      navigate("/login");
     }
   };
 

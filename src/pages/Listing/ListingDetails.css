@@ -62,7 +62,8 @@
 }
 
 /* =========================================
-   IMAGE GALLERY
+   IMAGE GALLERY - DEFAULT
+   Normal and Hotspot layouts
 ========================================= */
 
 .listing-details-gallery-section {
@@ -141,6 +142,10 @@
   gap: 12px;
 }
 
+.listing-details-side-images.single {
+  grid-template-rows: minmax(0, 1fr);
+}
+
 .listing-details-side-image,
 .listing-details-empty-image {
   position: relative;
@@ -194,6 +199,8 @@
   opacity: 1;
 }
 
+/* Gallery badges */
+
 .listing-details-plan-badge {
   position: absolute;
   top: 18px;
@@ -246,6 +253,8 @@
   font-weight: 700;
 }
 
+/* Default thumbnails */
+
 .listing-details-thumbnails {
   display: flex;
   gap: 10px;
@@ -266,6 +275,7 @@
 }
 
 .listing-details-thumbnails img {
+  display: block;
   width: 100%;
   height: 100%;
   border-radius: 4px;
@@ -296,6 +306,113 @@
   color: #888;
   font-size: 13px;
   text-align: center;
+}
+
+/* =========================================
+   SUPREME SINGLE VIEW GALLERY
+   One large image + two side images
+========================================= */
+
+.listing-details-gallery.supreme .listing-details-gallery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: 460px;
+  gap: 12px;
+  min-height: 0;
+}
+
+.listing-details-gallery.supreme .listing-details-main-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.listing-details-gallery.supreme .listing-details-main-image-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.listing-details-gallery.supreme .listing-details-main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.listing-details-gallery.supreme .listing-details-side-images {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  height: 460px;
+  min-width: 0;
+}
+
+.listing-details-gallery.supreme .listing-details-side-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #e9ebef;
+  cursor: zoom-in;
+}
+
+.listing-details-gallery.supreme .listing-details-side-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.listing-details-gallery.supreme .listing-details-main-image-button:hover img,
+.listing-details-gallery.supreme .listing-details-side-image:hover img {
+  transform: scale(1.03);
+}
+
+/* Remaining Supreme photos */
+
+.listing-details-gallery.supreme .listing-details-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  overflow: visible;
+}
+
+.listing-details-gallery.supreme .listing-details-thumbnails button {
+  width: 100%;
+  height: 90px;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid #e4e5e9;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.listing-details-gallery.supreme .listing-details-thumbnails img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  object-fit: cover;
 }
 
 /* =========================================
@@ -862,6 +979,10 @@
   text-align: center;
 }
 
+/* =========================================
+   ADVERTISER INFORMATION
+========================================= */
+
 .listing-details-advertiser-info {
   display: flex;
   flex-direction: column;
@@ -897,7 +1018,6 @@
   margin: 0;
   font-size: 15px;
 }
-
 
 /* =========================================
    TABLET
@@ -972,6 +1092,10 @@
     gap: 8px;
   }
 
+  .listing-details-side-images.single {
+    grid-template-columns: 1fr;
+  }
+
   .listing-details-side-image img {
     min-height: 120px;
   }
@@ -1000,6 +1124,41 @@
     padding: 9px 11px;
     font-size: 10px;
   }
+
+  /* Supreme responsive layout */
+
+  .listing-details-gallery.supreme .listing-details-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 8px;
+  }
+
+  .listing-details-gallery.supreme .listing-details-main-image-wrapper,
+  .listing-details-gallery.supreme .listing-details-main-image-button {
+    height: 280px;
+    min-height: 0;
+  }
+
+  .listing-details-gallery.supreme .listing-details-main-image {
+    height: 280px;
+  }
+
+  .listing-details-gallery.supreme .listing-details-side-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 130px;
+    height: 130px;
+    gap: 8px;
+  }
+
+  .listing-details-gallery.supreme .listing-details-thumbnails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .listing-details-gallery.supreme .listing-details-thumbnails button {
+    height: 75px;
+  }
+
+  /* Main content */
 
   .listing-details-layout {
     grid-template-columns: 1fr;
@@ -1077,6 +1236,20 @@
 
   .listing-details-main-image {
     height: 220px;
+  }
+
+  .listing-details-gallery.supreme .listing-details-main-image-wrapper,
+  .listing-details-gallery.supreme .listing-details-main-image-button {
+    height: 220px;
+    min-height: 0;
+  }
+
+  .listing-details-gallery.supreme .listing-details-main-image {
+    height: 220px;
+  }
+
+  .listing-details-gallery.supreme .listing-details-thumbnails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .listing-details-heading-card,

@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react";
 import "./PublicHome.css";
 
@@ -11,7 +11,7 @@ import CarBrands from "../../components/PublicHome/CarBrands";
 import SellYourCarSection from "../../components/PublicHome/SellYourCarSection";
 import HotspotAds from "../../components/PublicHome/HotSpotAds";
 import SellOnClicks from "../../components/PublicHome/SellOnClicks";
-import FeaturedDealers from "../../components/PublicHome/FeaturedDealers";
+import FeaturedCarDealers from "../../components/PublicHome/FeaturedCarDealers";
 import BuyWithEase from "../../components/PublicHome/BuyWithEase";
 import Manageyourcar from "../../components/PublicHome/Manageyourcar";
 import BuyAccessories from "../../components/PublicHome/BuyAccessories";
@@ -38,7 +38,9 @@ import BuyWithEaseCommercial from "../../components/PublicHome/BuyWithEaseCommer
 import BuyAccessoriesCommercial from "../../components/PublicHome/BuyAccessoriesCommercial";
 
 // PLANTS
+import PlantHeroSection from "../../components/PublicHome/PlantHeroSection";
 import PlantBuyingCategories from "../../components/PublicHome/PlantBuyingCategories";
+import SellYourPlantSection from "../../components/PublicHome/SellYourPlantSection.jsx";
 
 // MACHINERY
 import MachineryHeroSection from "../../components/PublicHome/MachineryHeroSection";
@@ -74,7 +76,7 @@ function PublicHome() {
             <SellYourCarSection />
             <HotspotAds />
             <SellOnClicks />
-            <FeaturedDealers />
+            <FeaturedCarDealers />
             <BuyWithEase />
             <Manageyourcar />
             <BuyAccessories />
@@ -113,7 +115,9 @@ function PublicHome() {
         {/* PLANTS HOMEPAGE */}
         {(activeCategory === "Plant" || activeCategory === "Plants") && (
           <>
+            <PlantHeroSection />
             <PlantBuyingCategories />
+            <SellYourPlantSection />
           </>
         )}
 
@@ -141,3 +145,4 @@ function PublicHome() {
 }
 
 export default PublicHome;
+

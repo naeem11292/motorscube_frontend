@@ -7,8 +7,7 @@ import "./MachineryPremium.css";
 const API_BASE = "http://localhost:5000";
 
 // =========================================
-// DUMMY SUPREME MACHINERY
-// Automatically replaced by real listings
+// THREE DEMO SUPREME MACHINERY LISTINGS
 // =========================================
 
 const DEMO_SUPREME_MACHINERY = [
@@ -23,6 +22,10 @@ const DEMO_SUPREME_MACHINERY = [
     year: 2023,
     registration_city: "Lahore",
     display_price: 18500000,
+    operating_hours: 1200,
+    condition: "Used",
+    description:
+      "Well-maintained Caterpillar 320 excavator. Suitable for construction, excavation and heavy-duty industrial operations.",
     images: [
       "https://images.unsplash.com/photo-1580901368919-7738efb0f87e?w=1200&q=85",
     ],
@@ -38,6 +41,10 @@ const DEMO_SUPREME_MACHINERY = [
     year: 2022,
     registration_city: "Islamabad",
     display_price: 12500000,
+    operating_hours: 950,
+    condition: "Used",
+    description:
+      "JCB 3DX backhoe loader in excellent working condition. A practical machine for construction and material handling.",
     images: [
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85",
     ],
@@ -53,6 +60,10 @@ const DEMO_SUPREME_MACHINERY = [
     year: 2021,
     registration_city: "Rawalpindi",
     display_price: 22000000,
+    operating_hours: 1800,
+    condition: "Used",
+    description:
+      "Komatsu PC200-8 hydraulic excavator designed for demanding construction and earthmoving projects.",
     images: [
       "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1200&q=85",
     ],
@@ -145,6 +156,7 @@ function MachineryPremium() {
   const [machinery, setMachinery] = useState(
     DEMO_SUPREME_MACHINERY
   );
+
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -170,7 +182,9 @@ function MachineryPremium() {
                   : [];
 
         const premiumMachinery = result.filter(
-          (item) => getListingPlan(item) === "supreme"
+          (item) =>
+            getListingPlan(item) === "supreme" &&
+            (item.listing_id || item.sale_id || item.id)
         );
 
         if (isActive) {
@@ -210,6 +224,7 @@ function MachineryPremium() {
     >
       <div className="machinery-premium-container">
 
+        {/* HEADING */}
         <div className="machinery-premium-heading">
           <div>
             <span className="machinery-premium-subtitle">
@@ -232,6 +247,7 @@ function MachineryPremium() {
           </Link>
         </div>
 
+        {/* LOADING */}
         {loading ? (
           <p className="machinery-premium-message">
             Loading premium machinery...
@@ -240,7 +256,9 @@ function MachineryPremium() {
           <div className="machinery-premium-grid">
             {machinery.map((item) => {
               const itemId =
-                item.listing_id || item.sale_id || item.id;
+                item.listing_id ||
+                item.sale_id ||
+                item.id;
 
               const title = [
                 item.make,
@@ -276,11 +294,16 @@ function MachineryPremium() {
 
               const isDemo = String(itemId).startsWith("demo-");
 
+              const detailsUrl = isDemo
+                ? `/machinery-demo/${itemId}`
+                : `/listing/sale/${itemId}`;
+
               return (
                 <article
                   className="machinery-premium-card"
                   key={itemId}
                 >
+                  {/* IMAGE */}
                   <div className="machinery-premium-image">
                     {image ? (
                       <img
@@ -299,6 +322,7 @@ function MachineryPremium() {
                     </span>
                   </div>
 
+                  {/* CONTENT */}
                   <div className="machinery-premium-content">
                     <h3>{title}</h3>
 
@@ -324,21 +348,15 @@ function MachineryPremium() {
                       )}
                     </div>
 
-                    {isDemo ? (
-                      <Link
-                        to="/listing?listing_type=sale&vehicle_type=machinery"
-                        className="machinery-premium-details-btn"
-                      >
-                        Explore Machinery <span>→</span>
-                      </Link>
-                    ) : (
-                      <Link
-                        to={`/listing/sale/${itemId}`}
-                        className="machinery-premium-details-btn"
-                      >
-                        View Details <span>→</span>
-                      </Link>
-                    )}
+                    {/* INDIVIDUAL DETAIL PAGE */}
+                    <Link
+                      to={detailsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="machinery-premium-details-btn"
+                    >
+                      View Details <span>→</span>
+                    </Link>
                   </div>
                 </article>
               );

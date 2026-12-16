@@ -5,7 +5,6 @@ import { getAllListings } from "../../api/listing.api";
 import "./FeaturedVehicles.css";
 
 const API_BASE = "http://localhost:5000";
-
 const DEMO_SUPREME_VEHICLES = [
   {
     listing_id: "demo-supreme-001",
@@ -30,7 +29,51 @@ const DEMO_SUPREME_VEHICLES = [
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",
     ],
   },
+  {
+    listing_id: "demo-supreme-002",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    make: "Toyota",
+    model: "Fortuner",
+    version: "Legender 2.8",
+    vehicle_type: "car",
+    year: 2024,
+    condition: "Used",
+    transmission: "Automatic",
+    fuel_type: "Diesel",
+    mileage: 12000,
+    registration_city: "Islamabad",
+    display_price: 18500000,
+    description:
+      "Premium Toyota Fortuner Legender with a powerful diesel engine, spacious interior, advanced safety features and excellent road presence. Well maintained and ready to drive.",
+    images: [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=85",
+    ],
+  },
+  {
+    listing_id: "demo-supreme-003",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    make: "Mercedes-Benz",
+    model: "C-Class",
+    version: "C200 AMG",
+    vehicle_type: "car",
+    year: 2023,
+    condition: "Used",
+    transmission: "Automatic",
+    fuel_type: "Petrol",
+    mileage: 9500,
+    registration_city: "Karachi",
+    display_price: 22000000,
+    description:
+      "Elegant Mercedes-Benz C200 AMG featuring luxurious comfort, sporty styling, premium interior finishes and advanced technology. Carefully maintained in excellent condition.",
+    images: [
+      "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=85",
+    ],
+  },
 ];
+
 
 const getListingPlan = (item) => {
   return String(

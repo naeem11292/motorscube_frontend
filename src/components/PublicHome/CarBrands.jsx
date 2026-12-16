@@ -4,17 +4,6 @@ import { useNavigate } from "react-router-dom";
 import api from "../../api/axios";
 import "./CarBrands.css";
 
-const brandLogos = {
-  Honda: "https://cdn.simpleicons.org/honda/111111",
-  Suzuki: "https://cdn.simpleicons.org/suzuki/111111",
-  Toyota: "https://cdn.simpleicons.org/toyota/111111",
-  Nissan: "https://cdn.simpleicons.org/nissan/111111",
-  Daewoo: "https://cdn.simpleicons.org/daewoo/111111",
-  BMW: "https://cdn.simpleicons.org/bmw/111111",
-  Audi: "https://cdn.simpleicons.org/audi/111111",
-  FAW: "https://cdn.simpleicons.org/faw/111111",
-};
-
 function getRows(response) {
   const data = response?.data;
 
@@ -39,9 +28,7 @@ function CarBrands() {
         setLoading(true);
 
         const response = await api.get("/vehicle-makes", {
-          params: {
-            vehicle_type: "car",
-          },
+          params: { vehicle_type: "car" },
         });
 
         const rows = getRows(response);
@@ -65,8 +52,6 @@ function CarBrands() {
     fetchCarBrands();
   }, []);
 
-  // Show all matching brands when searching.
-  // Otherwise, show only the first 10 brands.
   const visibleBrands = search.trim()
     ? brands.filter((brand) =>
         brand.make_name
@@ -90,10 +75,7 @@ function CarBrands() {
   return (
     <section className="car-brands-section">
       <div className="car-brands-container">
-
-        <div className="car-brands-eyebrow">
-          Car Brands
-        </div>
+        <div className="car-brands-eyebrow">Car Brands</div>
 
         <h2 className="car-brands-heading">
           Cars From Your Favourite Brand
@@ -120,45 +102,35 @@ function CarBrands() {
           </p>
         ) : (
           <div className="car-brands-grid">
-            {visibleBrands.map((brand) => {
-              const logo = brandLogos[brand.make_name];
+            {visibleBrands.map((brand) => (
+              <button
+                className="car-brand-card"
+                key={brand.vehicle_make_id}
+                onClick={() => handleBrandClick(brand)}
+                type="button"
+              >
+                <span className="car-brand-label">
+                  {brand.make_name}
+                </span>
 
-              return (
-                <button
-                  className="car-brand-card"
-                  key={brand.vehicle_make_id}
-                  onClick={() => handleBrandClick(brand)}
-                  type="button"
-                >
-                  <span className="car-brand-label">
-                    {brand.make_name}
-                  </span>
-
-                  <div className="car-brand-logo">
-                    {logo && (
-                      <img
-                        src={logo}
-                        alt={`${brand.make_name} logo`}
-                        onError={(event) => {
-                          event.currentTarget.style.display = "none";
-                          event.currentTarget.nextElementSibling.style.display =
-                            "block";
-                        }}
-                      />
-                    )}
-
-                    <span
-                      className="car-brand-fallback"
-                      style={{
-                        display: logo ? "none" : "block",
+                <div className="car-brand-logo">
+                  {brand.make_logo ? (
+                    <img
+                      src={brand.make_logo}
+                      alt={`${brand.make_name} logo`}
+                      loading="lazy"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
                       }}
-                    >
+                    />
+                  ) : (
+                    <span className="car-brand-fallback">
                       {brand.make_name}
                     </span>
-                  </div>
-                </button>
-              );
-            })}
+                  )}
+                </div>
+              </button>
+            ))}
           </div>
         )}
 
@@ -171,7 +143,6 @@ function CarBrands() {
             Browse All Cars
           </button>
         </div>
-
       </div>
     </section>
   );

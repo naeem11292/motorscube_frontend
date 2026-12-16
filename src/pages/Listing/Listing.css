@@ -1398,3 +1398,170 @@
     margin-top: 10px;
   }
 }
+
+/* =========================================
+   INLINE BUSINESS ADVERTISEMENT
+========================================= */
+
+.listing-placement-ad {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 22px 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.listing-placement-ad[role="link"] {
+  cursor: pointer;
+}
+
+.listing-placement-ad:hover {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.placement-ad-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.placement-ad-business {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.placement-ad-logo {
+  width: 54px;
+  height: 54px;
+  min-width: 54px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.placement-ad-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.placement-ad-logo span {
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+}
+
+.placement-ad-business-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.placement-ad-business-info strong {
+  font-size: 15px;
+  color: #222;
+  overflow-wrap: anywhere;
+}
+
+.placement-ad-business-info span {
+  font-size: 11px;
+  color: #777;
+}
+
+.placement-ad-sponsored {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.placement-ad-banner {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f3f4f6;
+}
+
+.placement-ad-banner img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.placement-ad-no-image {
+  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f4f6;
+  color: #777;
+  border-radius: 10px;
+}
+
+.placement-ad-content {
+  padding: 13px 2px 2px;
+}
+
+.placement-ad-content h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  color: #222;
+}
+
+.placement-ad-content p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666;
+}
+
+.placement-ad-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #1769aa;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .listing-placement-ad {
+    padding: 11px;
+    margin: 15px 0;
+  }
+
+  .placement-ad-logo {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+
+  .placement-ad-banner {
+    height: 160px;
+  }
+
+  .placement-ad-content h3 {
+    font-size: 15px;
+  }
+}

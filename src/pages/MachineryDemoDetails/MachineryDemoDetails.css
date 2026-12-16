@@ -1,0 +1,191 @@
+
+.machinery-demo-details-page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding: 45px 20px;
+}
+
+.machinery-demo-details-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.machinery-demo-back {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #222;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.machinery-demo-back:hover {
+  color: #e76b16;
+}
+
+.machinery-demo-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 35px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.machinery-demo-image {
+  position: relative;
+  min-height: 400px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.machinery-demo-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.machinery-demo-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 9px 15px;
+  border-radius: 5px;
+  background: #e76b16;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.machinery-demo-information {
+  padding: 10px 5px;
+}
+
+.machinery-demo-subtitle {
+  color: #e76b16;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.machinery-demo-information h1 {
+  margin: 12px 0;
+  color: #222;
+  font-size: 32px;
+  line-height: 1.3;
+}
+
+.machinery-demo-price {
+  margin: 15px 0;
+  color: #e76b16;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.machinery-demo-location {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.machinery-demo-specifications {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.machinery-demo-specifications div {
+  padding: 14px;
+  background: #f7f7f7;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.machinery-demo-specifications span {
+  color: #777;
+  font-size: 12px;
+}
+
+.machinery-demo-specifications strong {
+  color: #222;
+  font-size: 15px;
+}
+
+.machinery-demo-description {
+  margin-bottom: 25px;
+}
+
+.machinery-demo-description h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  color: #222;
+}
+
+.machinery-demo-description p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.machinery-demo-explore-btn {
+  display: inline-block;
+  padding: 13px 22px;
+  background: #e76b16;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.machinery-demo-explore-btn:hover {
+  background: #c9570c;
+}
+
+.machinery-demo-not-found {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.machinery-demo-not-found a {
+  color: #e76b16;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .machinery-demo-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .machinery-demo-image,
+  .machinery-demo-image img {
+    min-height: 280px;
+  }
+
+  .machinery-demo-information h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .machinery-demo-details-page {
+    padding: 25px 12px;
+  }
+
+  .machinery-demo-layout {
+    padding: 15px;
+  }
+
+  .machinery-demo-specifications {
+    grid-template-columns: 1fr 1fr;
+  }
+}

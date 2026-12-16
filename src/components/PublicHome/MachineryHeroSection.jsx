@@ -1,24 +1,31 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../../api/axios";
 import "./MachineryHeroSection.css";
 
-function getRows(response) {
+// =========================================
+// EXTRACT API DATA
+// =========================================
+
+function getRows(response, type) {
   const data = response?.data;
 
   if (Array.isArray(data)) return data;
   if (Array.isArray(data?.data)) return data.data;
-  if (Array.isArray(data?.data?.makes)) return data.data.makes;
-  if (Array.isArray(data?.data?.models)) return data.data.models;
-  if (Array.isArray(data?.data?.versions)) return data.data.versions;
-  if (Array.isArray(data?.makes)) return data.makes;
-  if (Array.isArray(data?.models)) return data.models;
-  if (Array.isArray(data?.versions)) return data.versions;
+  if (Array.isArray(data?.[type])) return data[type];
+  if (Array.isArray(data?.data?.[type])) return data.data[type];
 
   return [];
 }
 
+// =========================================
+// MACHINERY HERO SECTION
+// =========================================
+
 function MachineryHeroSection() {
+  const navigate = useNavigate();
+
   const [makes, setMakes] = useState([]);
   const [models, setModels] = useState([]);
   const [versions, setVersions] = useState([]);
@@ -28,41 +35,66 @@ function MachineryHeroSection() {
   const [version, setVersion] = useState("");
   const [city, setCity] = useState("");
 
-  const [loadingMakes, setLoadingMakes] = useState(false);
+  const [loadingMakes, setLoadingMakes] = useState(true);
   const [loadingModels, setLoadingModels] = useState(false);
   const [loadingVersions, setLoadingVersions] = useState(false);
 
-  // Fetch Machinery Makes
+  // =========================================
+  // FETCH MACHINERY MAKES
+  // =========================================
+
   useEffect(() => {
+    let isMounted = true;
+
     const fetchMakes = async () => {
       try {
         setLoadingMakes(true);
 
         const response = await api.get("/vehicle-makes", {
-          params: { vehicle_type: "machinery" },
+          params: {
+            vehicle_type: "machinery",
+          },
         });
 
-        const rows = getRows(response);
+        console.log("Machinery Makes API:", response.data);
 
-        setMakes(
-          rows.filter(
-            (item) =>
-              !item.vehicle_type ||
-              item.vehicle_type.toLowerCase() === "machinery"
-          )
-        );
+        const rows = getRows(response, "makes");
+
+        const machineryMakes = rows.filter((item) => {
+          const type = String(item.vehicle_type || "").toLowerCase();
+
+          return !type || type === "machinery";
+        });
+
+        if (isMounted) {
+          setMakes(machineryMakes);
+        }
       } catch (error) {
-        console.error("Error fetching machinery makes:", error);
+        console.error(
+          "Error fetching machinery makes:",
+          error.response?.data || error.message
+        );
+
+        if (isMounted) setMakes([]);
       } finally {
-        setLoadingMakes(false);
+        if (isMounted) setLoadingMakes(false);
       }
     };
 
     fetchMakes();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  // Fetch Machinery Models for selected Make
+  // =========================================
+  // FETCH MACHINERY MODELS
+  // =========================================
+
   useEffect(() => {
+    let isMounted = true;
+
     if (!make) {
       setModels([]);
       setModel("");
@@ -74,6 +106,7 @@ function MachineryHeroSection() {
     const fetchModels = async () => {
       try {
         setLoadingModels(true);
+        setModels([]);
 
         const response = await api.get("/vehicle-models", {
           params: {
@@ -82,34 +115,55 @@ function MachineryHeroSection() {
           },
         });
 
-        const rows = getRows(response);
+        console.log("Machinery Models API:", response.data);
 
-        setModels(
-          rows.filter((item) => {
-            const correctType =
-              !item.vehicle_type ||
-              item.vehicle_type.toLowerCase() === "machinery";
+        const rows = getRows(response, "models");
 
-            const correctMake =
-              !item.vehicle_make_id ||
-              String(item.vehicle_make_id) === String(make);
+        const machineryModels = rows.filter((item) => {
+          const type = String(item.vehicle_type || "").toLowerCase();
 
-            return correctType && correctMake;
-          })
-        );
+          const itemMakeId =
+            item.vehicle_make_id ??
+            item.make_id;
+
+          const correctType = !type || type === "machinery";
+
+          const correctMake =
+            !itemMakeId ||
+            String(itemMakeId) === String(make);
+
+          return correctType && correctMake;
+        });
+
+        if (isMounted) {
+          setModels(machineryModels);
+        }
       } catch (error) {
-        console.error("Error fetching machinery models:", error);
-        setModels([]);
+        console.error(
+          "Error fetching machinery models:",
+          error.response?.data || error.message
+        );
+
+        if (isMounted) setModels([]);
       } finally {
-        setLoadingModels(false);
+        if (isMounted) setLoadingModels(false);
       }
     };
 
     fetchModels();
+
+    return () => {
+      isMounted = false;
+    };
   }, [make]);
 
-  // Fetch Versions for selected Model
+  // =========================================
+  // FETCH MACHINERY VERSIONS
+  // =========================================
+
   useEffect(() => {
+    let isMounted = true;
+
     if (!model) {
       setVersions([]);
       setVersion("");
@@ -119,28 +173,52 @@ function MachineryHeroSection() {
     const fetchVersions = async () => {
       try {
         setLoadingVersions(true);
-
-        const response = await api.get(`/version/model/${model}`);
-
-        const rows = getRows(response);
-
-        setVersions(
-          rows.filter(
-            (item) =>
-              !item.model_id ||
-              String(item.model_id) === String(model)
-          )
-        );
-      } catch (error) {
-        console.error("Error fetching machinery versions:", error);
         setVersions([]);
+
+        const response = await api.get(
+          `/version/model/${model}`
+        );
+
+        console.log("Machinery Versions API:", response.data);
+
+        const rows = getRows(response, "versions");
+
+        const modelVersions = rows.filter((item) => {
+          const itemModelId =
+            item.model_id ??
+            item.vehicle_model_id;
+
+          return (
+            !itemModelId ||
+            String(itemModelId) === String(model)
+          );
+        });
+
+        if (isMounted) {
+          setVersions(modelVersions);
+        }
+      } catch (error) {
+        console.error(
+          "Error fetching machinery versions:",
+          error.response?.data || error.message
+        );
+
+        if (isMounted) setVersions([]);
       } finally {
-        setLoadingVersions(false);
+        if (isMounted) setLoadingVersions(false);
       }
     };
 
     fetchVersions();
+
+    return () => {
+      isMounted = false;
+    };
   }, [model]);
+
+  // =========================================
+  // SEARCH MACHINERY
+  // =========================================
 
   const handleSearch = () => {
     const params = new URLSearchParams();
@@ -148,15 +226,18 @@ function MachineryHeroSection() {
     params.set("vehicle_type", "machinery");
 
     const selectedMake = makes.find(
-      (item) => String(item.vehicle_make_id) === String(make)
+      (item) =>
+        String(item.vehicle_make_id) === String(make)
     );
 
     const selectedModel = models.find(
-      (item) => String(item.vehicle_model_id) === String(model)
+      (item) =>
+        String(item.vehicle_model_id) === String(model)
     );
 
     const selectedVersion = versions.find(
-      (item) => String(item.version_id) === String(version)
+      (item) =>
+        String(item.version_id) === String(version)
     );
 
     if (selectedMake) {
@@ -171,10 +252,16 @@ function MachineryHeroSection() {
       params.set("version", selectedVersion.version_name);
     }
 
-    if (city) params.set("city", city);
+    if (city) {
+      params.set("city", city);
+    }
 
-    window.location.href = `/listing?${params.toString()}`;
+    navigate(`/listing?${params.toString()}`);
   };
+
+  // =========================================
+  // UI
+  // =========================================
 
   return (
     <section className="machinery-hero">
@@ -211,8 +298,10 @@ function MachineryHeroSection() {
 
             <div className="machinery-search-fields">
 
+              {/* MACHINERY MAKE */}
               <label>
                 Machinery Make
+
                 <select
                   value={make}
                   onChange={(e) => {
@@ -222,7 +311,11 @@ function MachineryHeroSection() {
                   }}
                 >
                   <option value="">
-                    {loadingMakes ? "Loading Makes..." : "Select Make"}
+                    {loadingMakes
+                      ? "Loading Makes..."
+                      : makes.length === 0
+                      ? "No Makes Available"
+                      : "Select Make"}
                   </option>
 
                   {makes.map((item) => (
@@ -236,8 +329,10 @@ function MachineryHeroSection() {
                 </select>
               </label>
 
+              {/* MACHINERY MODEL */}
               <label>
                 Machinery Model
+
                 <select
                   value={model}
                   disabled={!make || loadingModels}
@@ -251,6 +346,8 @@ function MachineryHeroSection() {
                       ? "Select Make First"
                       : loadingModels
                       ? "Loading Models..."
+                      : models.length === 0
+                      ? "No Models Available"
                       : "Select Model"}
                   </option>
 
@@ -265,8 +362,10 @@ function MachineryHeroSection() {
                 </select>
               </label>
 
+              {/* MACHINERY VERSION */}
               <label>
                 Version
+
                 <select
                   value={version}
                   disabled={!model || loadingVersions}
@@ -277,6 +376,8 @@ function MachineryHeroSection() {
                       ? "Select Model First"
                       : loadingVersions
                       ? "Loading Versions..."
+                      : versions.length === 0
+                      ? "No Versions Available"
                       : "Select Version"}
                   </option>
 
@@ -291,8 +392,10 @@ function MachineryHeroSection() {
                 </select>
               </label>
 
+              {/* CITY */}
               <label>
                 City
+
                 <select
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
@@ -308,7 +411,10 @@ function MachineryHeroSection() {
                 </select>
               </label>
 
-              <button type="button" onClick={handleSearch}>
+              <button
+                type="button"
+                onClick={handleSearch}
+              >
                 Search Machinery <span>→</span>
               </button>
 

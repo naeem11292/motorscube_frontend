@@ -8,7 +8,7 @@ const API_BASE = "http://localhost:5000";
 const MAX_GALLERY_IMAGES = 30;
 
 // --------------------------------------------------
-// DEMO MACHINERY PHOTOS - 30 IMAGE ENTRIES
+// DEMO MACHINERY PHOTOS
 // --------------------------------------------------
 
 const MACHINERY_DEMO_IMAGES = [
@@ -21,35 +21,85 @@ const MACHINERY_DEMO_IMAGES = [
   "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85",
   "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=85",
   "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85",
-  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80",
-  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1581092335878-2d9ff86ca2bf?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=75",
-  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=70",
-  "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=70",
-  "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=70",
 ];
 
 // --------------------------------------------------
-// DEMO LISTINGS
+// DEMO CAR PHOTOS
+// --------------------------------------------------
+
+const DUMMY_CAR_IMAGES = [
+  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1567818735868-e71b99932e29?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1626072557464-90403d788b00?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1632245889029-e406faaa34cd?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1520050206274-a1ae44613e6d?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85",
+];
+
+// --------------------------------------------------
+// DEMO BIKE PHOTOS
+// --------------------------------------------------
+
+const DUMMY_BIKE_IMAGES = [
+  "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1705460935224-03f990695b3a?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1619771914272-e3c1ba17ba4d?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1632157256334-518122d788bd?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1611873189125-324514ebd94e?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1623785419758-7d48241054a4?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1560236041-c2d9f63ece10?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1623343195354-edc61afdc3de?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1666339665888-03b21700a1df?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1569564263171-818bd5f81c6d?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1542019437820-256a0128e730?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1584385789460-1beda9ce6f20?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1522850003946-16cb11d41a86?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1653554933059-38638b993b40?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1489958520326-72424db9d183?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1683455425959-8f5bf1e8fbfb?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1713194197724-149595fe6fff?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1740815533329-240da217b845?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1599485213052-54e845017d55?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1725201049244-0d7823741161?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1698867110695-7f586aca0e88?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1684088215627-2bc928caaeaa?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1560344797-bde39f7aa21f?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1656589605697-44766e3d5acf?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1753563827038-5c38e554cdc3?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1775433332526-491172d5c440?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1760256998160-9c7e8a0a5dbe?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1761092993029-70ab4bc9983d?auto=format&fit=crop&w=1200&q=85",
+];
+
+// --------------------------------------------------
+// DUMMY LISTINGS
 // --------------------------------------------------
 
 const DUMMY_LISTINGS = {
-  
   "demo-hotspot-bike-001": {
     sale_id: "demo-hotspot-bike-001",
     listing_id: "demo-hotspot-bike-001",
@@ -69,7 +119,8 @@ const DUMMY_LISTINGS = {
     price: 485000,
     display_price: 485000,
     registered_user_name: "MotorsCube Advertiser",
-    description: "Yamaha YBR 125G Special Edition in excellent condition. A comfortable and reliable motorcycle for everyday commuting.",
+    description:
+      "Yamaha YBR 125G Special Edition in excellent condition. A comfortable and reliable motorcycle for everyday commuting.",
     images: [
       "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
     ],
@@ -94,7 +145,8 @@ const DUMMY_LISTINGS = {
     price: 520000,
     display_price: 520000,
     registered_user_name: "MotorsCube Advertiser",
-    description: "Honda CB 150F Special Edition with sporty styling and a comfortable riding position.",
+    description:
+      "Honda CB 150F Special Edition with sporty styling and a comfortable riding position.",
     images: [
       "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85",
     ],
@@ -119,7 +171,8 @@ const DUMMY_LISTINGS = {
     price: 390000,
     display_price: 390000,
     registered_user_name: "MotorsCube Advertiser",
-    description: "Suzuki GS 150 Standard offering a comfortable ride and dependable performance.",
+    description:
+      "Suzuki GS 150 Standard offering a comfortable ride and dependable performance.",
     images: [
       "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85",
     ],
@@ -146,7 +199,7 @@ const DUMMY_LISTINGS = {
     display_price: 14500000,
     registered_user_name: "MotorsCube Advertiser",
     description:
-      "Well-maintained Toyota Fortuner 2.8 Sigma 4 with a powerful diesel engine, spacious interior and excellent road presence. A great option for family travel and long journeys.",
+      "Well-maintained Toyota Fortuner 2.8 Sigma 4 with a powerful diesel engine, spacious interior and excellent road presence.",
     images: [
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=85",
     ],
@@ -173,7 +226,7 @@ const DUMMY_LISTINGS = {
     display_price: 9200000,
     registered_user_name: "MotorsCube Advertiser",
     description:
-      "Honda Civic RS Turbo featuring sporty exterior styling, a refined interior and smooth automatic transmission. A comfortable sedan for daily driving.",
+      "Honda Civic RS Turbo featuring sporty exterior styling, a refined interior and smooth automatic transmission.",
     images: [
       "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85",
     ],
@@ -200,7 +253,7 @@ const DUMMY_LISTINGS = {
     display_price: 8800000,
     registered_user_name: "MotorsCube Advertiser",
     description:
-      "Toyota Corolla Altis Grande with a comfortable cabin, elegant styling and dependable performance. Carefully maintained and suitable for city and highway driving.",
+      "Toyota Corolla Altis Grande with a comfortable cabin, elegant styling and dependable performance.",
     images: [
       "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=85",
     ],
@@ -227,7 +280,7 @@ const DUMMY_LISTINGS = {
     display_price: 8500000,
     registered_user_name: "MotorsCube Advertiser",
     description:
-      "Kia Sportage AWD offering a practical SUV design, spacious interior and comfortable driving experience. A versatile vehicle for everyday use and family trips.",
+      "Kia Sportage AWD offering a practical SUV design, spacious interior and comfortable driving experience.",
     images: [
       "https://images.unsplash.com/photo-1519583272095-6433daf26b6e?auto=format&fit=crop&w=1200&q=85",
     ],
@@ -254,20 +307,75 @@ const DUMMY_LISTINGS = {
     fuel_type: "Petrol",
     transmission: "Automatic",
     registered_user_name: "MotorsCube Advertiser",
-    registered_user_phone: "",
     description:
       "Experience premium German engineering with this stunning BMW 530i M Sport. Featuring a luxurious interior, advanced technology, powerful performance, elegant exterior styling and exceptional comfort. Carefully maintained with an excellent service record.",
     images: [
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85",
       "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85",
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",
+      ...DUMMY_CAR_IMAGES,
     ],
   },
 
-  // ------------------------------------------------
-  // DUMMY SUPREME BIKES
-  // IDs MUST MATCH FeaturedBikes.jsx
-  // ------------------------------------------------
+  "demo-supreme-002": {
+    sale_id: "demo-supreme-002",
+    listing_id: "demo-supreme-002",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "car",
+    title: "Toyota Fortuner Legender 2024",
+    make: "Toyota",
+    model: "Fortuner",
+    version: "Legender 2.8",
+    year: 2024,
+    price: 18500000,
+    display_price: 18500000,
+    city: "Islamabad",
+    registration_city: "Islamabad",
+    location: "Islamabad",
+    condition: "Used",
+    mileage: 12000,
+    fuel_type: "Diesel",
+    transmission: "Automatic",
+    registered_user_name: "MotorsCube Advertiser",
+    description:
+      "Premium Toyota Fortuner Legender featuring a powerful diesel engine, spacious interior, advanced safety features and excellent road presence. Well maintained and ready to drive.",
+    images: [
+      "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1519583272095-6433daf26b6e?auto=format&fit=crop&w=1200&q=85",
+      ...DUMMY_CAR_IMAGES,
+    ],
+  },
+
+  "demo-supreme-003": {
+    sale_id: "demo-supreme-003",
+    listing_id: "demo-supreme-003",
+    listing_type: "sale",
+    promotion_plan: "supreme",
+    vehicle_type: "car",
+    title: "Mercedes-Benz C200 AMG 2023",
+    make: "Mercedes-Benz",
+    model: "C-Class",
+    version: "C200 AMG",
+    year: 2023,
+    price: 22000000,
+    display_price: 22000000,
+    city: "Karachi",
+    registration_city: "Karachi",
+    location: "Karachi",
+    condition: "Used",
+    mileage: 9500,
+    fuel_type: "Petrol",
+    transmission: "Automatic",
+    registered_user_name: "MotorsCube Advertiser",
+    description:
+      "Luxury Mercedes-Benz C200 AMG featuring premium interior finishes, sporty styling and advanced technology. Carefully maintained in excellent condition.",
+    images: [
+      "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=85",
+      ...DUMMY_CAR_IMAGES,
+    ],
+  },
 
   "demo-bike-001": {
     sale_id: "demo-bike-001",
@@ -288,12 +396,9 @@ const DUMMY_LISTINGS = {
     price: 485000,
     display_price: 485000,
     registered_user_name: "MotorsCube Advertiser",
-    registered_user_phone: "",
     description:
       "Yamaha YBR 125G Special Edition in excellent condition. A comfortable and reliable motorcycle, suitable for everyday commuting and longer rides.",
-    images: [
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
-    ],
+    images: DUMMY_BIKE_IMAGES,
   },
 
   "demo-bike-002": {
@@ -315,12 +420,9 @@ const DUMMY_LISTINGS = {
     price: 520000,
     display_price: 520000,
     registered_user_name: "MotorsCube Advertiser",
-    registered_user_phone: "",
     description:
       "Honda CB 150F Special Edition with a sporty design and comfortable riding position. A practical motorcycle for city use and daily commuting.",
-    images: [
-      "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85",
-    ],
+    images: DUMMY_BIKE_IMAGES,
   },
 
   "demo-bike-003": {
@@ -342,17 +444,12 @@ const DUMMY_LISTINGS = {
     price: 390000,
     display_price: 390000,
     registered_user_name: "MotorsCube Advertiser",
-    registered_user_phone: "",
     description:
       "Suzuki GS 150 Standard offering a comfortable ride and dependable performance. A suitable option for daily travel and regular commuting.",
-    images: [
-      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85",
-    ],
+    images: DUMMY_BIKE_IMAGES,
   },
 
-  // ------------------------------------------------
-  // DUMMY MACHINERY
-  // ------------------------------------------------
+  // ---------------- MACHINERY ----------------
 
   "demo-machinery-001": {
     sale_id: "demo-machinery-001",
@@ -376,9 +473,8 @@ const DUMMY_LISTINGS = {
     price: 18500000,
     display_price: 18500000,
     registered_user_name: "MotorsCube Advertiser",
-    registered_user_phone: "",
     description:
-      "Caterpillar 320 excavator in excellent working condition. Suitable for construction, excavation and heavy-duty projects. Well maintained with reliable performance.",
+      "Caterpillar 320 excavator in excellent working condition. Suitable for construction, excavation and heavy-duty projects.",
     images: MACHINERY_DEMO_IMAGES,
   },
 
@@ -404,7 +500,6 @@ const DUMMY_LISTINGS = {
     price: 12500000,
     display_price: 12500000,
     registered_user_name: "MotorsCube Advertiser",
-    registered_user_phone: "",
     description:
       "JCB 3DX backhoe loader with strong digging performance and reliable hydraulics. Ideal for construction and earthmoving work.",
     images: MACHINERY_DEMO_IMAGES,
@@ -432,7 +527,6 @@ const DUMMY_LISTINGS = {
     price: 22000000,
     display_price: 22000000,
     registered_user_name: "MotorsCube Advertiser",
-    registered_user_phone: "",
     description:
       "Komatsu D65 bulldozer suitable for land development, road construction and heavy earthmoving operations.",
     images: MACHINERY_DEMO_IMAGES,
@@ -526,7 +620,7 @@ const getPlan = (listing) => {
 };
 
 // --------------------------------------------------
-// REGISTERED ADVERTISER INFORMATION
+// ADVERTISER INFORMATION
 // --------------------------------------------------
 
 const getAdvertiserName = (listing) =>
@@ -600,10 +694,38 @@ function ListingDetails({ type: typeProp }) {
       setGalleryIndex(0);
 
       try {
-        // IMPORTANT: DEMO LISTINGS ARE LOADED LOCALLY.
-        // NEVER SEND THEIR TEXT IDS TO THE BACKEND.
-        const demoListing = DUMMY_LISTINGS[id];
+        // 1. CHECK BUILT-IN DEMO LISTINGS.
+        // THESE IDS MUST NEVER BE SENT TO THE BACKEND.
+        let demoListing = DUMMY_LISTINGS[id] || null;
 
+        // 2. CHECK DEMO DATA SAVED BY LISTING.JSX.
+        // THIS SUPPORTS ALL EXTRA MACHINERY DEMO ADS.
+        if (!demoListing) {
+          try {
+            const savedDemo = localStorage.getItem(
+              `motorscube_demo_listing_${id}`
+            );
+
+            if (savedDemo) {
+              const parsedDemo = JSON.parse(savedDemo);
+
+              if (
+                parsedDemo &&
+                typeof parsedDemo === "object" &&
+                String(parsedDemo.listing_id) === String(id)
+              ) {
+                demoListing = parsedDemo;
+              }
+            }
+          } catch (storageError) {
+            console.error(
+              "Unable to read saved demo listing:",
+              storageError
+            );
+          }
+        }
+
+        // LOAD DEMO LISTING WITHOUT CALLING THE BACKEND.
         if (demoListing) {
           if (!isActive) return;
 
@@ -615,7 +737,7 @@ function ListingDetails({ type: typeProp }) {
           return;
         }
 
-        // ONLY REAL DATABASE LISTINGS REACH THE API.
+        // 3. REAL DATABASE LISTINGS ONLY.
         const response =
           listingType === "sale"
             ? await getSaleById(id)
@@ -666,6 +788,34 @@ function ListingDetails({ type: typeProp }) {
       isActive = false;
     };
   }, [id, listingType]);
+
+  // ------------------------------------------------
+  // REMOVE IMAGES THAT FAIL TO LOAD
+  // ------------------------------------------------
+
+  const handleImageError = (failedImage) => {
+    const remainingImages = images.filter(
+      (image) => image !== failedImage
+    );
+
+    setImages(remainingImages);
+
+    const nextSelectedImage =
+      selectedImage === failedImage
+        ? remainingImages[0] || ""
+        : selectedImage;
+
+    setSelectedImage(nextSelectedImage);
+
+    if (remainingImages.length === 0) {
+      setGalleryOpen(false);
+      setGalleryIndex(0);
+      return;
+    }
+
+    const nextIndex = remainingImages.indexOf(nextSelectedImage);
+    setGalleryIndex(nextIndex >= 0 ? nextIndex : 0);
+  };
 
   // ------------------------------------------------
   // OPEN FULL-SCREEN GALLERY
@@ -807,17 +957,60 @@ function ListingDetails({ type: typeProp }) {
   // GALLERY DISPLAY IMAGES
   // ------------------------------------------------
 
-  const sideImages = images
-    .filter((image) => image !== selectedImage)
-    .slice(0, 2);
+  const isSupreme = plan === "supreme";
 
-  const additionalImages = images.filter(
-    (image) =>
-      image !== selectedImage && !sideImages.includes(image)
-  );
+  const getSupremeDefaultImages = () => {
+    switch (listing?.vehicle_type?.toLowerCase()) {
+      case "bike":
+        return DUMMY_BIKE_IMAGES;
+
+      case "machinery":
+      case "plant":
+        return MACHINERY_DEMO_IMAGES;
+
+      case "car":
+        return DUMMY_CAR_IMAGES;
+
+      case "commercial":
+        return DUMMY_CAR_IMAGES;
+
+      default:
+        return DUMMY_CAR_IMAGES;
+    }
+  };
+
+  const supremeDefaultImages = getSupremeDefaultImages();
+
+  // Keep listing images first and add default images if needed.
+  const supremeGalleryImages = isSupreme
+    ? [
+        ...images,
+        ...supremeDefaultImages.filter(
+          (image) => !images.includes(image)
+        ),
+      ].slice(0, Math.max(3, images.length))
+    : images;
+
+  const galleryMainImage = isSupreme
+    ? supremeGalleryImages[0] || ""
+    : selectedImage;
+
+  const sideImages = isSupreme
+    ? supremeGalleryImages.slice(1, 3)
+    : images
+        .filter((image) => image !== selectedImage)
+        .slice(0, 2);
+
+  const additionalImages = isSupreme
+    ? supremeGalleryImages.slice(3)
+    : images.filter(
+        (image) =>
+          image !== selectedImage &&
+          !sideImages.includes(image)
+      );
 
   // ------------------------------------------------
-  // VEHICLE / MACHINERY SPECIFICATIONS
+  // SPECIFICATIONS
   // ------------------------------------------------
 
   const specifications = [
@@ -845,7 +1038,10 @@ function ListingDetails({ type: typeProp }) {
     ["Color", listing.color],
     ["Registration City", listing.registration_city],
     ["Doors", listing.doors],
-  ].filter(([, value]) => value !== null && value !== undefined && value !== "");
+  ].filter(
+    ([, value]) =>
+      value !== null && value !== undefined && value !== ""
+  );
 
   const quickSpecifications = (
     isMachinery
@@ -869,7 +1065,10 @@ function ListingDetails({ type: typeProp }) {
           ["Fuel", listing.fuel_type],
           ["Engine", listing.engine_capacity || listing.engine_size],
         ]
-  ).filter(([, value]) => value !== null && value !== undefined && value !== "");
+  ).filter(
+    ([, value]) =>
+      value !== null && value !== undefined && value !== ""
+  );
 
   // ------------------------------------------------
   // RENDER
@@ -892,23 +1091,27 @@ function ListingDetails({ type: typeProp }) {
 
         {/* VEHICLE IMAGE GALLERY */}
         <section className="listing-details-gallery-section">
-          <div className="listing-details-gallery">
+          <div className={`listing-details-gallery ${plan}`}>
             <div className="listing-details-gallery-grid">
 
               {/* MAIN IMAGE */}
               <div className="listing-details-main-image-wrapper">
-                {selectedImage ? (
+                {galleryMainImage ? (
                   <button
                     type="button"
                     className="listing-details-main-image-button"
-                    onClick={() => openGallery(selectedImage)}
+                    onClick={() => openGallery(galleryMainImage)}
                     aria-label="Open full-screen image gallery"
                   >
                     <img
-                      src={selectedImage}
+                      src={galleryMainImage}
                       alt={title}
                       className="listing-details-main-image"
+                      onError={() =>
+                        handleImageError(galleryMainImage)
+                      }
                     />
+
                     <span className="listing-details-open-gallery">
                       <span>⛶</span> View all photos
                     </span>
@@ -927,53 +1130,58 @@ function ListingDetails({ type: typeProp }) {
                       : "NORMAL AD"}
                 </span>
 
-                {images.length > 0 && (
+                {supremeGalleryImages.length > 0 && (
                   <span className="listing-details-photo-count">
-                    {images.length} Photos
+                    {supremeGalleryImages.length} Photos
                   </span>
                 )}
               </div>
 
-              {/* SIDE IMAGES */}
+              {/* TWO SIDE IMAGES */}
               {sideImages.length > 0 && (
-                <div className="listing-details-side-images">
-                  {sideImages.map((image, index) => (
-                    <button
-                      type="button"
-                      key={`${image}-${index}`}
-                      className="listing-details-side-image"
-                      onClick={() => openGallery(image)}
-                      aria-label={`Open photo ${images.indexOf(image) + 1}`}
-                    >
-                      <img
-                        src={image}
-                        alt={`${title} ${images.indexOf(image) + 1}`}
-                      />
-                      <span className="listing-details-image-overlay">
-                        View image
-                      </span>
-                    </button>
-                  ))}
+                <div
+                  className={`listing-details-side-images ${
+                    sideImages.length === 1 ? "single" : ""
+                  }`}
+                >
+                  {sideImages.map((image, index) => {
+                    const imageIndex = supremeGalleryImages.indexOf(image);
 
-                  {sideImages.length === 1 && (
-                    <div className="listing-details-empty-image">
-                      No image available
-                    </div>
-                  )}
+                    return (
+                      <button
+                        type="button"
+                        key={`${image}-${index}`}
+                        className="listing-details-side-image"
+                        onClick={() => openGallery(image)}
+                        aria-label={`Open photo ${imageIndex + 1}`}
+                      >
+                        <img
+                          src={image}
+                          alt={`${title} photo ${imageIndex + 1}`}
+                          onError={() => handleImageError(image)}
+                          loading="lazy"
+                        />
+
+                        <span className="listing-details-image-overlay">
+                          View image
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
 
-            {/* ALL REMAINING THUMBNAILS */}
+            {/* REMAINING IMAGES */}
             {additionalImages.length > 0 && (
               <div className="listing-details-thumbnails">
-                {additionalImages.map((image) => {
-                  const imageIndex = images.indexOf(image);
+                {additionalImages.map((image, index) => {
+                  const imageIndex = supremeGalleryImages.indexOf(image);
 
                   return (
                     <button
                       type="button"
-                      key={`${image}-${imageIndex}`}
+                      key={`${image}-${imageIndex}-${index}`}
                       onClick={() => openGallery(image)}
                       aria-label={`Open photo ${imageIndex + 1}`}
                     >
@@ -981,6 +1189,7 @@ function ListingDetails({ type: typeProp }) {
                         src={image}
                         alt={`${title} photo ${imageIndex + 1}`}
                         loading="lazy"
+                        onError={() => handleImageError(image)}
                       />
                     </button>
                   );
@@ -988,17 +1197,20 @@ function ListingDetails({ type: typeProp }) {
               </div>
             )}
 
-            {images.length > 0 && (
+            {/* VIEW ALL */}
+            {supremeGalleryImages.length > 0 && (
               <button
                 type="button"
                 className="listing-details-view-all-photos"
-                onClick={() => openGallery(selectedImage || images[0])}
+                onClick={() =>
+                  openGallery(galleryMainImage || supremeGalleryImages[0])
+                }
               >
-                View all {images.length} photos
+                View all {supremeGalleryImages.length} photos
               </button>
             )}
 
-            {images.length === 0 && (
+            {supremeGalleryImages.length === 0 && (
               <p className="listing-details-no-photos">
                 No photos have been uploaded for this listing.
               </p>
@@ -1020,7 +1232,9 @@ function ListingDetails({ type: typeProp }) {
                 </span>
 
                 <span className="listing-details-category">
-                  {isMachinery ? "Machinery" : listing.vehicle_type || "Vehicle"}
+                  {isMachinery
+                    ? "Machinery"
+                    : listing.vehicle_type || "Vehicle"}
                 </span>
               </div>
 
@@ -1042,13 +1256,24 @@ function ListingDetails({ type: typeProp }) {
             {/* OVERVIEW */}
             <section className="listing-details-section">
               <div className="listing-details-section-heading">
-                <span>{isMachinery ? "MACHINERY INFORMATION" : "VEHICLE INFORMATION"}</span>
-                <h2>{isMachinery ? "Machinery Overview" : "Vehicle Overview"}</h2>
+                <span>
+                  {isMachinery
+                    ? "MACHINERY INFORMATION"
+                    : "VEHICLE INFORMATION"}
+                </span>
+                <h2>
+                  {isMachinery
+                    ? "Machinery Overview"
+                    : "Vehicle Overview"}
+                </h2>
               </div>
 
               <div className="listing-details-quick-specs">
                 {quickSpecifications.map(([label, value]) => (
-                  <div className="listing-details-quick-spec" key={label}>
+                  <div
+                    className="listing-details-quick-spec"
+                    key={label}
+                  >
                     <span>{label}</span>
                     <strong>{value}</strong>
                   </div>
@@ -1079,7 +1304,9 @@ function ListingDetails({ type: typeProp }) {
             {/* DESCRIPTION */}
             <section className="listing-details-section">
               <div className="listing-details-section-heading">
-                <span>ABOUT THIS {isMachinery ? "MACHINERY" : "VEHICLE"}</span>
+                <span>
+                  ABOUT THIS {isMachinery ? "MACHINERY" : "VEHICLE"}
+                </span>
                 <h2>Description</h2>
               </div>
 
@@ -1094,7 +1321,9 @@ function ListingDetails({ type: typeProp }) {
             <div className="listing-details-contact-card">
 
               <span className="listing-details-sidebar-label">
-                {listingType === "sale" ? "SELLING PRICE" : "HIRING PRICE"}
+                {listingType === "sale"
+                  ? "SELLING PRICE"
+                  : "HIRING PRICE"}
               </span>
 
               <h2>{formatPrice(price)}</h2>
@@ -1166,7 +1395,7 @@ function ListingDetails({ type: typeProp }) {
       </div>
 
       {/* FULL-SCREEN PHOTO GALLERY */}
-      {galleryOpen && images.length > 0 && (
+      {galleryOpen && supremeGalleryImages.length > 0 && (
         <div
           className="listing-gallery-modal"
           onClick={closeGallery}
@@ -1190,12 +1419,12 @@ function ListingDetails({ type: typeProp }) {
             <div className="listing-gallery-topbar">
               <span>{title}</span>
               <span>
-                {galleryIndex + 1} / {images.length}
+                {galleryIndex + 1} / {supremeGalleryImages.length}
               </span>
             </div>
 
             <div className="listing-gallery-main">
-              {images.length > 1 && (
+              {supremeGalleryImages.length > 1 && (
                 <button
                   type="button"
                   className="listing-gallery-arrow listing-gallery-prev"
@@ -1207,12 +1436,15 @@ function ListingDetails({ type: typeProp }) {
               )}
 
               <img
-                src={images[galleryIndex]}
+                src={supremeGalleryImages[galleryIndex]}
                 alt={`${title} photo ${galleryIndex + 1}`}
                 className="listing-gallery-full-image"
+                onError={() =>
+                  handleImageError(supremeGalleryImages[galleryIndex])
+                }
               />
 
-              {images.length > 1 && (
+              {supremeGalleryImages.length > 1 && (
                 <button
                   type="button"
                   className="listing-gallery-arrow listing-gallery-next"
@@ -1225,11 +1457,11 @@ function ListingDetails({ type: typeProp }) {
             </div>
 
             <div className="listing-gallery-counter">
-              Photo {galleryIndex + 1} of {images.length}
+              Photo {galleryIndex + 1} of {supremeGalleryImages.length}
             </div>
 
             <div className="listing-gallery-thumbnails">
-              {images.map((image, index) => (
+              {supremeGalleryImages.map((image, index) => (
                 <button
                   type="button"
                   key={`${image}-${index}`}
@@ -1241,6 +1473,7 @@ function ListingDetails({ type: typeProp }) {
                     src={image}
                     alt={`Thumbnail ${index + 1}`}
                     loading="lazy"
+                    onError={() => handleImageError(image)}
                   />
                 </button>
               ))}

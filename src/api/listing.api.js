@@ -1,9 +1,27 @@
 
 import api from "./axios";
 
+// Extract listing arrays from supported API response formats
+const extractListings = (payload) => {
+  if (Array.isArray(payload)) return payload;
+
+  if (Array.isArray(payload?.data)) return payload.data;
+  if (Array.isArray(payload?.listings)) return payload.listings;
+  if (Array.isArray(payload?.results)) return payload.results;
+
+  if (Array.isArray(payload?.data?.listings)) {
+    return payload.data.listings;
+  }
+
+  if (Array.isArray(payload?.data?.results)) {
+    return payload.data.results;
+  }
+
+  return [];
+};
+
 // ======================================================
 // GET ALL LISTINGS
-// Uses the combined backend Listing API
 // ======================================================
 
 export const getAllListings = async ({
@@ -19,7 +37,7 @@ export const getAllListings = async ({
     },
   });
 
-  return response.data?.data ?? [];
+  return extractListings(response.data);
 };
 
 // ======================================================

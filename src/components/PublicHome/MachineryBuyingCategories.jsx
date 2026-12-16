@@ -36,19 +36,21 @@ const categories = [
 function MachineryBuyingCategories() {
   const navigate = useNavigate();
 
+  const handleExploreAll = () => {
+    navigate("/listing?vehicle_type=machinery");
+  };
+
   const handleCategoryClick = (category) => {
-    const params = new URLSearchParams();
-
-    params.set("vehicle_type", "machinery");
-    params.set("machinery_category", category);
-
-    navigate(`/listing?${params.toString()}`);
+    window.open(
+      `/machinery-category/${category}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (
     <section className="machinery-buying-categories">
       <div className="machinery-buying-container">
-
         <div className="machinery-buying-heading">
           <span>EXPLORE MACHINERY</span>
 
@@ -58,6 +60,14 @@ function MachineryBuyingCategories() {
             Browse used machinery, fresh imports and brand-new
             equipment to find the right solution for your needs.
           </p>
+
+          <button
+            type="button"
+            className="machinery-explore-listing-btn"
+            onClick={handleExploreAll}
+          >
+            EXPLORE ITS LISTING →
+          </button>
         </div>
 
         <div className="machinery-buying-grid">
@@ -91,7 +101,6 @@ function MachineryBuyingCategories() {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

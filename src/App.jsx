@@ -65,6 +65,8 @@ import DealershipDetails from "./pages/BusinessListings/DealershipDetails";
 
 import ExploreCategory from "./pages/ExploreCategory/ExploreCategory";
 
+import MachineryCategoryDetails from "./pages/MachineryCategoryDetails/MachineryCategoryDetails";
+import MachineryDemoDetails from "./pages/MachineryDemoDetails/MachineryDemoDetails";
 function App() {
   return (
     <BrowserRouter>
@@ -344,7 +346,15 @@ function App() {
             </ProtectedRoute>
           }
         />
+            <Route
+            path="/machinery-category/:category"
+            element={<MachineryCategoryDetails />}
+            />
 
+            <Route
+            path="machinery-demo/:id"
+            element={<MachineryDemoDetails />}
+            />
         {/* CAREERS */}
         <Route
           path="/careers"

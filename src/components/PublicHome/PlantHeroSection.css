@@ -1,0 +1,27 @@
+
+.plant-condition-selector {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.plant-condition-btn {
+  padding: 11px 25px;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.plant-condition-btn:hover,
+.plant-condition-btn.active {
+  background: #d71920;
+  border-color: #d71920;
+  color: #fff;
+}
