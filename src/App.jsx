@@ -67,6 +67,8 @@ import ExploreCategory from "./pages/ExploreCategory/ExploreCategory";
 
 import MachineryCategoryDetails from "./pages/MachineryCategoryDetails/MachineryCategoryDetails";
 import MachineryDemoDetails from "./pages/MachineryDemoDetails/MachineryDemoDetails";
+// Public Parts & Accessories
+import AccessoriesListing from "./pages/AccessoriesListing/AccessoriesListing";
 function App() {
   return (
     <BrowserRouter>
@@ -246,6 +248,11 @@ function App() {
 
         {/* PUBLIC VEHICLE LISTINGS */}
         <Route path="/listing" element={<Listing />} />
+        {/* PUBLIC PARTS & ACCESSORIES */}
+        <Route
+         path="/accessories"
+         element={<AccessoriesListing />}
+/>
 
         <Route
           path="/listing/sale/:id"
@@ -362,6 +369,7 @@ function App() {
         />
 
       </Routes>
+      {/*Accessories */}
     </BrowserRouter>
   );
 }

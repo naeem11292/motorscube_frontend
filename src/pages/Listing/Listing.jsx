@@ -428,6 +428,7 @@ const EMPTY_ADVANCED_FILTERS = {
   withPictures: false,
 };
 
+
 // CHECK JWT SESSION
 const hasValidSession = () => {
   try {
@@ -634,7 +635,11 @@ const Listing = () => {
   ];
 
   const [listings, setListings] = useState([]);
-  const [loading, setLoading] = useState(false);
+ 
+
+
+
+const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [hasLoadedListings, setHasLoadedListings] = useState(false);
 
@@ -727,90 +732,86 @@ const Listing = () => {
     };
   }, [selectedListingType, selectedVehicleType]);
 
-  // LOAD BACKEND LISTINGS
-  useEffect(() => {
-    if (!selectedListingType || !selectedVehicleType) {
-      setListings([]);
-      setLoading(false);
-      setError("");
-      setHasLoadedListings(false);
-      return;
-    }
 
-    let isActive = true;
+// LOAD BACKEND LISTINGS WITH SERVER-SIDE PAGINATION// LOAD ALL BACKEND LISTINGS
+useEffect(() => {
+  if (!selectedListingType || !selectedVehicleType) {
+    setListings([]);
+    setLoading(false);
+    setError("");
+    setHasLoadedListings(false);
+    return;
+  }
 
-    const loadListings = async () => {
-      setLoading(true);
-      setError("");
-      setHasLoadedListings(false);
+  let isActive = true;
 
-      try {
-        const response = await getAllListings({
-          listing_type: selectedListingType,
-          vehicle_type: selectedVehicleType,
+  const loadListings = async () => {
+    setLoading(true);
+    setError("");
+    setHasLoadedListings(false);
+
+    try {
+      const response = await getAllListings({
+        listing_type: selectedListingType,
+        vehicle_type: selectedVehicleType,
+      });
+
+      const result = Array.isArray(response) ? response : [];
+
+      const normalizedListings = result
+        .map((item) => {
+          const detailId =
+            selectedListingType === "sale"
+              ? item.sale_id ?? item.listing_id
+              : item.hire_id ?? item.listing_id;
+
+          return {
+            ...item,
+            detail_id: detailId,
+            listing_id: detailId,
+            listing_type: selectedListingType,
+            vehicle_type: item.vehicle_type || selectedVehicleType,
+          };
+        })
+        .filter((item) => {
+          const id = Number(item.detail_id);
+          return Number.isSafeInteger(id) && id > 0;
         });
 
-        const result = Array.isArray(response) ? response : [];
-
-        const normalizedListings = result
-  .map((item) => {
-    // The detail endpoint needs the actual sale_id or hire_id.
-    const detailId =
-      selectedListingType === "sale"
-        ? item.sale_id ?? item.listing_id
-        : item.hire_id ?? item.listing_id;
-
-    return {
-      ...item,
-      detail_id: detailId,
-      listing_id: detailId,
-      listing_type: selectedListingType,
-      vehicle_type: item.vehicle_type || selectedVehicleType,
-    };
-  })
-  // Hide records that cannot open a valid single-view page.
-  .filter((item) => {
-    const id = Number(item.detail_id);
-
-    return (
-      Number.isSafeInteger(id) &&
-      id > 0
-    );
-  });
-
-        if (isActive) {
-          setListings(normalizedListings);
-          setHasLoadedListings(true);
-        }
-      } catch (apiError) {
-        console.error("Listing API error:", apiError);
-
-        if (isActive) {
-          setListings([]);
-          setError(
-            apiError?.response?.data?.message ||
-              "Unable to load vehicle listings."
-          );
-          setHasLoadedListings(true);
-        }
-      } finally {
-        if (isActive) {
-          setLoading(false);
-        }
+      if (isActive) {
+        setListings(normalizedListings);
+        setHasLoadedListings(true);
       }
-    };
+    } catch (apiError) {
+      console.error("Listing API error:", apiError);
 
-    loadListings();
+      if (isActive) {
+        setListings([]);
+        setError(
+          apiError?.response?.data?.message ||
+            "Unable to load vehicle listings."
+        );
+        setHasLoadedListings(true);
+      }
+    } finally {
+      if (isActive) {
+        setLoading(false);
+      }
+    }
+  };
 
-    return () => {
-      isActive = false;
-    };
-  }, [selectedListingType, selectedVehicleType]);
+  loadListings();
+
+  return () => {
+    isActive = false;
+  };
+}, [selectedListingType, selectedVehicleType]);
+
+
 
   // COMBINE DEMO ADS WITH BACKEND LISTINGS
 
 const allListings = useMemo(() => {
-  // CAR SALE: DATABASE LISTINGS + FOUR DEMO HOTSPOT ADS
   if (
     selectedListingType === "sale" &&
     selectedVehicleType === "car"
@@ -821,25 +822,9 @@ const allListings = useMemo(() => {
         item.vehicle_type === "car"
     );
 
-    const combined = [...listings, ...demoHotspotCars];
-
-    // Prevent duplicate listing IDs
-    const uniqueListings = [];
-    const seenIds = new Set();
-
-    combined.forEach((item) => {
-      const id = String(item.listing_id || item.sale_id || "");
-
-      if (id && !seenIds.has(id)) {
-        seenIds.add(id);
-        uniqueListings.push(item);
-      }
-    });
-
-    return uniqueListings;
+    return [...listings, ...demoHotspotCars];
   }
 
-  // BIKE SALE
   if (
     selectedListingType === "sale" &&
     selectedVehicleType === "bike"
@@ -847,18 +832,18 @@ const allListings = useMemo(() => {
     return [...DEMO_BIKE_HOTSPOT_ADS, ...listings];
   }
 
-  // MACHINERY SALE
   if (
     selectedListingType === "sale" &&
     selectedVehicleType === "machinery"
   ) {
     return [
-      ...ALL_DEMO_MACHINERY_LISTINGS,
+      ...ALL_DEMO_MACHINERY_LISTINGS.filter(
+        (item) => item.vehicle_type === "machinery"
+      ),
       ...listings,
     ];
   }
 
-  // ALL OTHER CATEGORIES
   return listings;
 }, [
   listings,
@@ -866,199 +851,194 @@ const allListings = useMemo(() => {
   selectedVehicleType,
 ]);
 
-
   // FILTER LISTINGS
-  const filteredListings = useMemo(() => {
-    return allListings.filter((item) => {
-      const itemMake = normalize(
-        getText(
-          item.make,
-          item.make_name,
-          item.vehicle_make,
-          item.vehicle_make_name
-        )
-      );
+ 
+const filteredListings = useMemo(() => {
+  return allListings.filter((item) => {
+    
 
-      const itemModel = getText(item.model, item.model_name);
-      const itemVersion = getText(item.version, item.version_name);
-
-      const combinedMakeModel = [
+    const itemMake = normalize(
+      getText(
         item.make,
         item.make_name,
-        item.model,
-        item.model_name,
-        item.version,
-        item.version_name,
-        item.plant_name,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
+        item.vehicle_make,
+        item.vehicle_make_name
+      )
+    );
 
-      const searchableModel = selectedMake
-        ? `${itemModel} ${itemVersion}`.toLowerCase()
-        : combinedMakeModel;
+    const itemModel = getText(item.model, item.model_name);
+    const itemVersion = getText(item.version, item.version_name);
 
-      const matchesBrand =
-        !selectedMake || itemMake === normalize(selectedMake);
+    const combinedMakeModel = [
+      item.make,
+      item.make_name,
+      item.model,
+      item.model_name,
+      item.version,
+      item.version_name,
+      item.plant_name,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
 
-      const matchesMakeModel = searchableModel.includes(
-        normalize(makeModel)
-      );
+    const searchableModel = selectedMake
+      ? `${itemModel} ${itemVersion}`.toLowerCase()
+      : combinedMakeModel;
 
-      const itemLocation = normalize(
-        getText(
-          item.registration_city,
-          item.city,
-          item.location
-        )
-      );
+    const matchesBrand =
+      !selectedMake || itemMake === normalize(selectedMake);
 
-      const matchesLocation =
-        !location || itemLocation.includes(normalize(location));
+    const matchesMakeModel = searchableModel.includes(
+      normalize(makeModel)
+    );
 
-      const itemCondition = normalize(item.condition);
+    const itemLocation = normalize(
+      getText(item.location, item.city)
+    );
 
-      const matchesCondition =
-        condition === "all" ||
-        !condition ||
-        itemCondition === normalize(condition);
+    const matchesLocation =
+      !location || itemLocation.includes(normalize(location));
 
-      const matchesPromotionPlan =
-        !isPromotionPage ||
-        getListingPlan(item) === selectedPromotionPlan;
+    const itemCondition = normalize(item.condition);
 
-      const itemYear = Number(item.year);
+    const matchesCondition =
+      condition === "all" ||
+      !condition ||
+      itemCondition === normalize(condition);
 
-      const itemPrice = Number(
-        item.listing_type === "hire"
-          ? item.charges ?? item.display_price ?? item.price ?? item.amount
-          : item.display_price ?? item.price ?? item.amount
-      );
+    const matchesPromotionPlan =
+      !isPromotionPage ||
+      getListingPlan(item) === selectedPromotionPlan;
 
-      const itemMileage = Number(item.mileage);
+    const itemYear = Number(item.year);
 
-      const itemEngine = Number(
-        item.engine_capacity ?? item.engine_cc ?? item.engine
-      );
+    const itemPrice = Number(
+      item.listing_type === "hire"
+        ? item.charges ?? item.display_price ?? item.price ?? item.amount
+        : item.display_price ?? item.price ?? item.amount
+    );
 
-      const matchesYearMin =
-        !advancedFilters.yearMin ||
-        (Number.isFinite(itemYear) &&
-          itemYear >= Number(advancedFilters.yearMin));
+    const itemMileage = Number(item.mileage);
 
-      const matchesYearMax =
-        !advancedFilters.yearMax ||
-        (Number.isFinite(itemYear) &&
-          itemYear <= Number(advancedFilters.yearMax));
+    const itemEngine = Number(
+      item.engine_size ??
+      item.engine_capacity ??
+      item.engine_cc ??
+      item.engine
+    );
 
-      const matchesPriceMin =
-        !advancedFilters.priceMin ||
-        (Number.isFinite(itemPrice) &&
-          itemPrice >= Number(advancedFilters.priceMin));
+    const matchesYearMin =
+      !advancedFilters.yearMin ||
+      (Number.isFinite(itemYear) &&
+        itemYear >= Number(advancedFilters.yearMin));
 
-      const matchesPriceMax =
-        !advancedFilters.priceMax ||
-        (Number.isFinite(itemPrice) &&
-          itemPrice <= Number(advancedFilters.priceMax));
+    const matchesYearMax =
+      !advancedFilters.yearMax ||
+      (Number.isFinite(itemYear) &&
+        itemYear <= Number(advancedFilters.yearMax));
 
-      const matchesMileageMin =
-        !advancedFilters.mileageMin ||
-        (Number.isFinite(itemMileage) &&
-          itemMileage >= Number(advancedFilters.mileageMin));
+    const matchesPriceMin =
+      !advancedFilters.priceMin ||
+      (Number.isFinite(itemPrice) &&
+        itemPrice >= Number(advancedFilters.priceMin));
 
-      const matchesMileageMax =
-        !advancedFilters.mileageMax ||
-        (Number.isFinite(itemMileage) &&
-          itemMileage <= Number(advancedFilters.mileageMax));
+    const matchesPriceMax =
+      !advancedFilters.priceMax ||
+      (Number.isFinite(itemPrice) &&
+        itemPrice <= Number(advancedFilters.priceMax));
 
-      const matchesEngineMin =
-        !advancedFilters.engineMin ||
-        (Number.isFinite(itemEngine) &&
-          itemEngine >= Number(advancedFilters.engineMin));
+    const matchesMileageMin =
+      !advancedFilters.mileageMin ||
+      (Number.isFinite(itemMileage) &&
+        itemMileage >= Number(advancedFilters.mileageMin));
 
-      const matchesEngineMax =
-        !advancedFilters.engineMax ||
-        (Number.isFinite(itemEngine) &&
-          itemEngine <= Number(advancedFilters.engineMax));
+    const matchesMileageMax =
+      !advancedFilters.mileageMax ||
+      (Number.isFinite(itemMileage) &&
+        itemMileage <= Number(advancedFilters.mileageMax));
 
-      const matchesAdvancedFilters =
-        matchesSelectedValues(advancedFilters.condition, item.condition) &&
-        matchesSelectedValues(advancedFilters.city, item.city) &&
-        matchesSelectedValues(
-          advancedFilters.registrationCity,
-          item.registration_city
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.make,
-          getText(item.make, item.make_name)
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.model,
-          getText(item.model, item.model_name)
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.version,
-          getText(item.version, item.version_name)
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.fuelType,
-          getText(item.fuel_type, item.fuelType)
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.bodyType,
-          getText(item.body_type, item.bodyType)
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.transmission,
-          item.transmission
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.engineType,
-          getText(item.engine_type, item.engineType)
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.color,
-          item.color
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.adType,
-          getText(item.ad_type, item.listing_type)
-        ) &&
-        matchesSelectedValues(
-          advancedFilters.doors,
-          item.doors
-        ) &&
-        matchesYearMin &&
-        matchesYearMax &&
-        matchesPriceMin &&
-        matchesPriceMax &&
-        matchesMileageMin &&
-        matchesMileageMax &&
-        matchesEngineMin &&
-        matchesEngineMax &&
-        (!advancedFilters.withPictures ||
-          getImageUrls(item.images).length > 0);
+    const matchesEngineMin =
+      !advancedFilters.engineMin ||
+      (Number.isFinite(itemEngine) &&
+        itemEngine >= Number(advancedFilters.engineMin));
 
-      return (
-        matchesBrand &&
-        matchesMakeModel &&
-        matchesLocation &&
-        matchesCondition &&
-        matchesPromotionPlan &&
-        matchesAdvancedFilters
-      );
-    });
-  }, [
-    allListings,
-    selectedMake,
-    makeModel,
-    location,
-    condition,
-    advancedFilters,
-    isPromotionPage,
-    selectedPromotionPlan,
-  ]);
+    const matchesEngineMax =
+      !advancedFilters.engineMax ||
+      (Number.isFinite(itemEngine) &&
+        itemEngine <= Number(advancedFilters.engineMax));
+
+    const matchesAdvancedFilters =
+      matchesSelectedValues(advancedFilters.condition, item.condition) &&
+      matchesSelectedValues(advancedFilters.city, item.city) &&
+      matchesSelectedValues(
+        advancedFilters.registrationCity,
+        item.registration_city
+      ) &&
+      matchesSelectedValues(
+        advancedFilters.make,
+        getText(item.make, item.make_name)
+      ) &&
+      matchesSelectedValues(
+        advancedFilters.model,
+        getText(item.model, item.model_name)
+      ) &&
+      matchesSelectedValues(
+        advancedFilters.version,
+        getText(item.version, item.version_name)
+      ) &&
+      matchesSelectedValues(
+        advancedFilters.fuelType,
+        getText(item.fuel_type, item.fuelType)
+      ) &&
+      matchesSelectedValues(
+        advancedFilters.bodyType,
+        getText(item.body_type, item.bodyType)
+      ) &&
+      matchesSelectedValues(
+        advancedFilters.transmission,
+        item.transmission
+      ) &&
+      matchesSelectedValues(
+        advancedFilters.engineType,
+        getText(item.engine_type, item.engineType)
+      ) &&
+      matchesSelectedValues(advancedFilters.color, item.color) &&
+      matchesSelectedValues(
+        advancedFilters.adType,
+        getText(item.ad_type, item.listing_type)
+      ) &&
+      matchesSelectedValues(advancedFilters.doors, item.doors) &&
+      matchesYearMin &&
+      matchesYearMax &&
+      matchesPriceMin &&
+      matchesPriceMax &&
+      matchesMileageMin &&
+      matchesMileageMax &&
+      matchesEngineMin &&
+      matchesEngineMax &&
+      (!advancedFilters.withPictures ||
+        getImageUrls(item.images).length > 0);
+
+    return (
+      matchesBrand &&
+      matchesMakeModel &&
+      matchesLocation &&
+      matchesCondition &&
+      matchesPromotionPlan &&
+      matchesAdvancedFilters
+    );
+  });
+}, [
+  allListings,
+  selectedMake,
+  makeModel,
+  location,
+  condition,
+  advancedFilters,
+  isPromotionPage,
+  selectedPromotionPlan,
+]);
 
   const displayListings = filteredListings;
 
@@ -1076,15 +1056,15 @@ const allListings = useMemo(() => {
     selectedPromotionPlan,
   ]);
 
-  // PAGINATION
-  const totalPages = Math.ceil(
-    displayListings.length / ITEMS_PER_PAGE
-  );
+// FRONTEND PAGINATION
+const totalPages = Math.ceil(
+  displayListings.length / ITEMS_PER_PAGE
+);
 
-  const paginatedListings = displayListings.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
-  );
+const paginatedListings = displayListings.slice(
+  (currentPage - 1) * ITEMS_PER_PAGE,
+  currentPage * ITEMS_PER_PAGE
+);
 
   // SHARED ADVERTISEMENT INSERTION FOR ALL CATEGORIES
   // Ads appear after every 7 vehicle listings.
@@ -1244,46 +1224,57 @@ const openListing = (item) => {
   );
 
   // VEHICLE CARD
-  const renderVehicleCard = (item) => {
-    const plan = getListingPlan(item);
-    const imageUrls = getImageUrls(item.images);
+  
+const renderVehicleCard = (item) => {
+  const plan = getListingPlan(item);
+  const imageUrls = getImageUrls(item.images);
 
-    const title =
-      [
-        getText(item.make, item.make_name, item.vehicle_make),
-        getText(item.model, item.model_name),
-        getText(item.version, item.version_name),
-      ]
-        .filter(Boolean)
-        .join(" ") ||
-      item.plant_name ||
-      item.vehicle_type ||
-      "Vehicle Listing";
+  const title =
+    [
+      getText(item.make, item.make_name, item.vehicle_make),
+      getText(item.model, item.model_name),
+      getText(item.version, item.version_name),
+    ]
+      .filter(Boolean)
+      .join(" ") ||
+    item.plant_name ||
+    item.vehicle_type ||
+    "Vehicle Listing";
 
-    const itemLocation =
-      item.registration_city ||
-      item.city ||
-      item.location ||
-      "Location not specified";
+  const itemLocation =
+    item.registration_city ||
+    item.city ||
+    item.location ||
+    "Location not specified";
 
-    const description = getListingDescription(item);
+  const description = getListingDescription(item);
 
-    const priceLabel =
-      item.listing_type === "hire"
-        ? item.charges_type || "Per Day"
-        : "";
+  const priceLabel =
+    item.listing_type === "hire"
+      ? item.charges_type || "Per Day"
+      : "";
 
-    const cardPrice =
-      item.listing_type === "hire"
-        ? item.charges ?? item.display_price ?? item.price ?? item.amount
-        : item.display_price ?? item.price ?? item.amount;
+  const cardPrice =
+    item.listing_type === "hire"
+      ? item.charges ?? item.display_price ?? item.price ?? item.amount
+      : item.display_price ?? item.price ?? item.amount;
 
-    return (
-      <article
-        className={`listing-card ${plan}-ad`}
-        key={`${item.listing_type}-${item.listing_id}`}
-        onClick={() => !item.is_demo && openListing(item)}
-      >
+  return (
+    <article
+      className={`listing-card ${plan}-ad`}
+      key={`${item.listing_type}-${item.listing_id}`}
+      onClick={() => openListing(item)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openListing(item);
+        }
+      }}
+    >
+      {/* IMAGE + PLAN LABEL */}
+      <div className="listing-card-media">
         {plan !== "supreme" &&
           renderImage(
             imageUrls[0],
@@ -1313,97 +1304,69 @@ const openListing = (item) => {
           </div>
         )}
 
-        <div className="listing-card-content">
-          <span className="listing-plan-badge">
-            {plan === "normal"
-              ? "Normal Ad"
-              : plan === "hotspot"
-                ? "Hotspot Ad"
-                : "Supreme Ad"}
-          </span>
+        <span className={`listing-plan-badge ${plan}`}>
+          {plan.toUpperCase()}
+        </span>
+      </div>
 
-          <div className="listing-card-topline">
-            <span
-              className={`listing-type-badge ${item.listing_type}`}
-            >
-              {item.listing_type === "sale"
-                ? "For Sale"
-                : "For Hire"}
-            </span>
+      {/* PRICE BELOW IMAGE */}
+      <div className="listing-card-price">
+        <strong>{formatPrice(cardPrice)}</strong>
+        {priceLabel && <small>{priceLabel}</small>}
+      </div>
 
-            <span className="listing-vehicle-category">
-              {item.vehicle_type || "Vehicle"}
-            </span>
+      {/* VEHICLE DETAILS */}
+      <div className="listing-card-content">
+        <h3>{title}</h3>
+
+        {plan !== "normal" && (
+          <div className="listing-card-specs">
+            {item.year && <span>{item.year}</span>}
+            {item.condition && <span>{item.condition}</span>}
+            {item.transmission && <span>{item.transmission}</span>}
+            {item.fuel_type && <span>{item.fuel_type}</span>}
+            {item.mileage && (
+              <span>
+                {Number(item.mileage).toLocaleString()} km
+              </span>
+            )}
           </div>
+        )}
 
-          <h3>{title}</h3>
-
-          {plan !== "normal" && (
-            <div className="listing-card-specs">
-              {item.year && <span>{item.year}</span>}
-              {item.condition && <span>{item.condition}</span>}
-              {item.transmission && <span>{item.transmission}</span>}
-              {item.fuel_type && <span>{item.fuel_type}</span>}
-              {item.mileage && (
-                <span>
-                  {Number(item.mileage).toLocaleString()} km
-                </span>
-              )}
-            </div>
-          )}
-
-          {plan !== "normal" && description && (
-            <p className="listing-description">
-              {limitDescription(
-                description,
-                plan === "supreme" ? 350 : 200
-              )}
-            </p>
-          )}
-
-          <p className="listing-card-location">
-            <span>⌖</span> {itemLocation}
+        {plan !== "normal" && description && (
+          <p className="listing-description">
+            {limitDescription(
+              description,
+              plan === "supreme" ? 350 : 200
+            )}
           </p>
-        </div>
+        )}
 
-        <div className="listing-card-right">
-          <button
-            className="listing-favorite"
-            type="button"
-            aria-label="Add to favorites"
-            onClick={(event) => {
-              event.stopPropagation();
-              alert(
-                "Favorites functionality will be connected later."
-              );
-            }}
-          >
-            ♡
-          </button>
+        <p className="listing-card-location">
+          <span>⌖</span> {itemLocation}
+        </p>
+      </div>
 
-          <div className="listing-card-price">
-            <strong>
-              {formatPrice(cardPrice)}
-            </strong>
-            {priceLabel && <small>{priceLabel}</small>}
-          </div>
+      {/* FAVORITE BUTTON */}
+      <div className="listing-card-right">
+        <button
+          className="listing-favorite"
+          type="button"
+          aria-label="Add to favorites"
+          onClick={(event) => {
+            event.stopPropagation();
+            alert(
+              "Favorites functionality will be connected later."
+            );
+          }}
+        >
+          ♡
+        </button>
+      </div>
+    </article>
+  );
+};
 
-          <button
-  className="listing-view-button"
-  type="button"
-  
-  onClick={(event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    openListing(item);
-  }}
->
-  View Details
-</button>
-        </div>
-      </article>
-    );
-  };
 
   // PLACEMENT ADVERTISEMENT CARD
   const renderPlacementAd = (ad, key) => {
@@ -1829,11 +1792,9 @@ const openListing = (item) => {
                     {totalPages > 1 && (
                       <div className="listing-pagination">
                         <button
-                          disabled={currentPage === 1}
-                          onClick={() =>
-                            setCurrentPage((page) => page - 1)
-                          }
-                        >
+                          disabled={currentPage <= 1 || loading}
+                          onClick={() =>setCurrentPage((page)=>page-1)}
+                         >   
                           Previous
                         </button>
 
@@ -1843,9 +1804,8 @@ const openListing = (item) => {
                         ).map((page) => (
                           <button
                             key={page}
-                            className={
-                              currentPage === page ? "active" : ""
-                            }
+                            className={currentPage === page ? "active" : ""}
+                            disabled={loading}
                             onClick={() => setCurrentPage(page)}
                           >
                             {page}
@@ -1853,7 +1813,7 @@ const openListing = (item) => {
                         ))}
 
                         <button
-                          disabled={currentPage === totalPages}
+                          disabled={currentPage >= totalPages || loading}
                           onClick={() =>
                             setCurrentPage((page) => page + 1)
                           }

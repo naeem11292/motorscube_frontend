@@ -1,0 +1,81 @@
+
+.parts-by-make-hero {
+  position: relative;
+  width: 100%;
+  min-height: 550px;
+  overflow: hidden;
+  background: #000;
+}
+
+.parts-by-make-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.parts-by-make-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.34) 25.27%,
+    #000000 100%
+  );
+}
+
+.parts-by-make-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 164px;
+  padding-left: 69px;
+}
+
+.parts-by-make-button {
+  width: 175px;
+  height: 47px;
+  padding: 7px 17px;
+  border: none;
+  border-radius: 36px;
+  background: #ffffff;
+  color: #0872FE;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 165%;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .parts-by-make-hero {
+    min-height: 400px;
+  }
+
+  .parts-by-make-content {
+    padding-top: 110px;
+    padding-left: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .parts-by-make-hero {
+    min-height: 320px;
+  }
+
+  .parts-by-make-content {
+    padding-top: 85px;
+    padding-left: 18px;
+  }
+
+  .parts-by-make-button {
+    width: 155px;
+    height: 43px;
+    font-size: 17px;
+  }
+}

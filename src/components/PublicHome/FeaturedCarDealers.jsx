@@ -6,58 +6,45 @@ import featuredDealersBg from "../../assets/Featured-Dealers/featured-dealers-bg
 import { getPublicDealerships } from "../../api/dealership.api";
 
 // =========================================
-// TEMPORARY DEMO CAR DEALERSHIPS
-// Automatically hidden when real dealerships exist
+// BACKEND URL
 // =========================================
 
-const DEMO_CAR_DEALERSHIPS = [
-  {
-    id: "demo-car-dealer-001",
-    business_name: "Toyota Motors Pakistan",
-    city: "Lahore",
-    logo_url:
-      "https://ui-avatars.com/api/?name=Toyota+Motors&background=eb1c24&color=ffffff&size=256&bold=true",
-    isDemo: true,
-  },
-  {
-    id: "demo-car-dealer-002",
-    business_name: "Honda Car Centre",
-    city: "Islamabad",
-    logo_url:
-      "https://ui-avatars.com/api/?name=Honda+Car+Centre&background=cc0000&color=ffffff&size=256&bold=true",
-    isDemo: true,
-  },
-  {
-    id: "demo-car-dealer-003",
-    business_name: "Suzuki Auto Gallery",
-    city: "Rawalpindi",
-    logo_url:
-      "https://ui-avatars.com/api/?name=Suzuki+Auto+Gallery&background=003399&color=ffffff&size=256&bold=true",
-    isDemo: true,
-  },
-  {
-    id: "demo-car-dealer-004",
-    business_name: "BMW Premium Motors",
-    city: "Karachi",
-    logo_url:
-      "https://ui-avatars.com/api/?name=BMW+Premium+Motors&background=222222&color=ffffff&size=256&bold=true",
-    isDemo: true,
-  },
-  {
-    id: "demo-car-dealer-005",
-    business_name: "Mercedes Benz Auto House",
-    city: "Faisalabad",
-    logo_url:
-      "https://ui-avatars.com/api/?name=Mercedes+Benz&background=333333&color=ffffff&size=256&bold=true",
-    isDemo: true,
-  },
-];
+const API_BASE = (
+  import.meta.env.VITE_API_URL ||
+  "http://localhost:5000/api/v1"
+).replace(/\/api\/v1\/?$/, "");
+
+// =========================================
+// GET DEALERSHIP LOGO URL
+// =========================================
+
+const getLogoUrl = (dealer) => {
+  const logo =
+    dealer.logo_url ||
+    dealer.dealership_logo ||
+    dealer.logo ||
+    dealer.profile_image;
+
+  if (!logo || typeof logo !== "string") {
+    return "";
+  }
+
+  const cleanLogo = logo.trim();
+
+  if (/^https?:\/\//i.test(cleanLogo)) {
+    return cleanLogo;
+  }
+
+  return `${API_BASE}/${cleanLogo.replace(/^\/+/, "")}`;
+};
 
 // =========================================
 // CAR DEALERSHIP CARD
 // =========================================
 
 function CarDealerCard({ dealer }) {
+  const [imageError, setImageError] = useState(false);
+
   const name =
     dealer.business_name ||
     dealer.dealership_name ||
@@ -65,11 +52,7 @@ function CarDealerCard({ dealer }) {
     dealer.name ||
     "Car Dealership";
 
-  const logo =
-    dealer.logo_url ||
-    dealer.dealership_logo ||
-    dealer.logo ||
-    dealer.profile_image;
+  const logo = getLogoUrl(dealer);
 
   const dealershipId =
     dealer.id ||
@@ -77,8 +60,6 @@ function CarDealerCard({ dealer }) {
     dealer.business_id;
 
   const openDealer = () => {
-    if (dealer.isDemo) return;
-
     if (!dealershipId) {
       console.error("Dealership ID is missing:", dealer);
       return;
@@ -104,19 +85,23 @@ function CarDealerCard({ dealer }) {
       role="link"
       tabIndex={0}
       aria-label={`View ${name} dealership profile`}
-      style={{ cursor: dealer.isDemo ? "default" : "pointer" }}
+      style={{ cursor: "pointer" }}
     >
       <span className="featured-car-dealer-name">
         {name}
       </span>
 
       <div className="featured-car-dealer-logo">
-        {logo ? (
+        {logo && !imageError ? (
           <img
             src={logo}
             alt={`${name} logo`}
             className="featured-car-dealer-image"
             loading="lazy"
+            onError={() => {
+              console.error("Dealership logo failed to load:", logo);
+              setImageError(true);
+            }}
           />
         ) : (
           <span className="car-dealer-logo-main">
@@ -126,16 +111,8 @@ function CarDealerCard({ dealer }) {
       </div>
 
       <span className="featured-car-dealer-view">
-        {dealer.isDemo
-          ? "Demo Dealership"
-          : "View Dealership →"}
+        View Dealership →
       </span>
-
-      {dealer.isDemo && (
-        <span className="demo-car-dealer-label">
-          Demo
-        </span>
-      )}
     </article>
   );
 }
@@ -159,8 +136,11 @@ function FeaturedCarDealers() {
 
         const response = await getPublicDealerships();
 
+        console.log("Public dealerships API response:", response);
+
         const dealershipData =
           response?.data?.dealerships ||
+          response?.data?.data?.dealerships ||
           response?.data?.data ||
           response?.data ||
           response?.dealerships ||
@@ -171,21 +151,17 @@ function FeaturedCarDealers() {
           : [];
 
         if (isMounted) {
-          setDealers(
-            realDealerships.length > 0
-              ? realDealerships
-              : DEMO_CAR_DEALERSHIPS
-          );
+          setDealers(realDealerships);
         }
       } catch (err) {
         console.error(
-          "Error fetching public car dealerships:",
+          "Error fetching public dealerships:",
           err
         );
 
         if (isMounted) {
-          setDealers(DEMO_CAR_DEALERSHIPS);
-          setError("");
+          setDealers([]);
+          setError("Unable to load dealerships. Please try again later.");
         }
       } finally {
         if (isMounted) {
@@ -263,7 +239,7 @@ function FeaturedCarDealers() {
 
           </div>
 
-          {!loading && dealers.length > 1 && (
+          {!loading && otherDealers.length > 0 && (
             <div className="featured-car-dealers-grid">
               {otherDealers.map((dealer, index) => (
                 <CarDealerCard

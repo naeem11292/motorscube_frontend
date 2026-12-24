@@ -63,10 +63,17 @@
 .featured-dealership-placeholder {
   width: 65px;
   height: 65px;
+  min-width: 65px;
   flex-shrink: 0;
   border-radius: 8px;
-  object-fit: cover;
   background: #f5f5f5;
+}
+
+.featured-dealership-image {
+  display: block;
+  object-fit: contain;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
 .featured-dealership-placeholder {

@@ -676,6 +676,7 @@ function ListingDetails({ type: typeProp }) {
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [failedImages, setFailedImages] = useState([]);
 
   // ------------------------------------------------
   // FETCH LISTING
@@ -692,14 +693,13 @@ function ListingDetails({ type: typeProp }) {
       setSelectedImage("");
       setGalleryOpen(false);
       setGalleryIndex(0);
+      setFailedImages([]);
 
       try {
         // 1. CHECK BUILT-IN DEMO LISTINGS.
-        // THESE IDS MUST NEVER BE SENT TO THE BACKEND.
         let demoListing = DUMMY_LISTINGS[id] || null;
 
         // 2. CHECK DEMO DATA SAVED BY LISTING.JSX.
-        // THIS SUPPORTS ALL EXTRA MACHINERY DEMO ADS.
         if (!demoListing) {
           try {
             const savedDemo = localStorage.getItem(
@@ -793,42 +793,138 @@ function ListingDetails({ type: typeProp }) {
   // REMOVE IMAGES THAT FAIL TO LOAD
   // ------------------------------------------------
 
-  const handleImageError = (failedImage) => {
-    const remainingImages = images.filter(
-      (image) => image !== failedImage
-    );
-
-    setImages(remainingImages);
-
-    const nextSelectedImage =
-      selectedImage === failedImage
-        ? remainingImages[0] || ""
-        : selectedImage;
-
-    setSelectedImage(nextSelectedImage);
-
-    if (remainingImages.length === 0) {
-      setGalleryOpen(false);
-      setGalleryIndex(0);
-      return;
+  const handleImageError = (event, image) => {
+    if (event?.currentTarget) {
+      event.currentTarget.onerror = null;
     }
 
-    const nextIndex = remainingImages.indexOf(nextSelectedImage);
-    setGalleryIndex(nextIndex >= 0 ? nextIndex : 0);
+    if (!image) return;
+
+    setFailedImages((previous) =>
+      previous.includes(image) ? previous : [...previous, image]
+    );
+
+    setImages((previous) =>
+      previous.filter((item) => item !== image)
+    );
+
+    setSelectedImage((previous) =>
+      previous === image ? "" : previous
+    );
+
+    setGalleryIndex((previous) => Math.max(0, previous - 1));
   };
+
+  // ------------------------------------------------
+  // LISTING DATA
+  // ------------------------------------------------
+
+  const plan = getPlan(listing);
+  const isMachinery =
+    ["machinery", "plant"].includes(
+      String(listing?.vehicle_type || "").toLowerCase()
+    );
+
+  const title =
+    [listing?.make, listing?.model, listing?.version]
+      .filter(Boolean)
+      .join(" ") ||
+    listing?.item_name ||
+    listing?.title ||
+    listing?.plant_name ||
+    "Vehicle Listing";
+
+  const price =
+    listingType === "hire"
+      ? listing?.charges
+      : listing?.display_price ?? listing?.price;
+
+  const city =
+    listing?.registration_city ||
+    listing?.city ||
+    listing?.location ||
+    "Location not specified";
+
+  const description =
+    listing?.description ||
+    listing?.ad_description ||
+    listing?.item_description ||
+    listing?.vehicle_description ||
+    "No description available.";
+
+  const advertiserName = getAdvertiserName(listing);
+  const advertiserPhone = getAdvertiserPhone(listing);
+  const advertiserPicture = getAdvertiserPicture(listing);
+
+  const phoneLink = advertiserPhone
+    ? `tel:${String(advertiserPhone).replace(/[^\d+]/g, "")}`
+    : "";
+
+  // ------------------------------------------------
+  // GALLERY DISPLAY IMAGES
+  // ------------------------------------------------
+
+  const isFeaturedGallery =
+    plan === "supreme" || plan === "hotspot";
+
+  const getDefaultGalleryImages = () => {
+    const vehicleType = String(
+      listing?.vehicle_type || ""
+    ).toLowerCase();
+
+    if (vehicleType === "bike") {
+      return DUMMY_BIKE_IMAGES;
+    }
+
+    if (
+      vehicleType === "machinery" ||
+      vehicleType === "plant"
+    ) {
+      return MACHINERY_DEMO_IMAGES;
+    }
+
+    // Cars and commercial vehicles.
+    return DUMMY_CAR_IMAGES;
+  };
+
+  const defaultGalleryImages = getDefaultGalleryImages();
+
+  const validUploadedImages = images.filter(
+    (image) =>
+      image &&
+      !failedImages.includes(image)
+  );
+
+  const validDefaultImages = defaultGalleryImages.filter(
+    (image) =>
+      image &&
+      !failedImages.includes(image) &&
+      !validUploadedImages.includes(image)
+  );
+
+  // Hotspot and Supreme always attempt to show three images.
+  const galleryImages = isFeaturedGallery
+    ? [
+        ...validUploadedImages,
+        ...validDefaultImages,
+      ].slice(0, 3)
+    : validUploadedImages;
+
+  const galleryMainImage = galleryImages[0] || "";
+  const sideImages = galleryImages.slice(1, 3);
 
   // ------------------------------------------------
   // OPEN FULL-SCREEN GALLERY
   // ------------------------------------------------
 
   const openGallery = (image) => {
-    if (!images.length) return;
+    if (!galleryImages.length) return;
 
-    const index = images.indexOf(image);
+    const index = galleryImages.indexOf(image);
     const nextIndex = index >= 0 ? index : 0;
 
     setGalleryIndex(nextIndex);
-    setSelectedImage(images[nextIndex]);
+    setSelectedImage(galleryImages[nextIndex]);
     setGalleryOpen(true);
   };
 
@@ -837,12 +933,13 @@ function ListingDetails({ type: typeProp }) {
   // ------------------------------------------------
 
   const changeGalleryImage = (index) => {
-    if (!images.length) return;
+    if (!galleryImages.length) return;
 
-    const nextIndex = (index + images.length) % images.length;
+    const nextIndex =
+      (index + galleryImages.length) % galleryImages.length;
 
     setGalleryIndex(nextIndex);
-    setSelectedImage(images[nextIndex]);
+    setSelectedImage(galleryImages[nextIndex]);
   };
 
   const closeGallery = () => {
@@ -879,7 +976,7 @@ function ListingDetails({ type: typeProp }) {
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
     };
-  }, [galleryOpen, galleryIndex, images.length]);
+  }, [galleryOpen, galleryIndex, galleryImages.length]);
 
   // ------------------------------------------------
   // LOADING STATE
@@ -901,7 +998,10 @@ function ListingDetails({ type: typeProp }) {
   if (error || !listing) {
     return (
       <div className="listing-details-message">
-        <h2>{error ? "Unable to load listing" : "Listing not found"}</h2>
+        <h2>
+          {error ? "Unable to load listing" : "Listing not found"}
+        </h2>
+
         {error && <p>{error}</p>}
 
         <button onClick={() => navigate("/listing")}>
@@ -910,104 +1010,6 @@ function ListingDetails({ type: typeProp }) {
       </div>
     );
   }
-
-  // ------------------------------------------------
-  // LISTING DATA
-  // ------------------------------------------------
-
-  const plan = getPlan(listing);
-  const isMachinery = listing.vehicle_type === "machinery";
-
-  const title =
-    [listing.make, listing.model, listing.version]
-      .filter(Boolean)
-      .join(" ") ||
-    listing.item_name ||
-    listing.title ||
-    listing.plant_name ||
-    "Vehicle Listing";
-
-  const price =
-    listingType === "hire"
-      ? listing.charges
-      : listing.display_price ?? listing.price;
-
-  const city =
-    listing.registration_city ||
-    listing.city ||
-    listing.location ||
-    "Location not specified";
-
-  const description =
-    listing.description ||
-    listing.ad_description ||
-    listing.item_description ||
-    listing.vehicle_description ||
-    "No description available.";
-
-  const advertiserName = getAdvertiserName(listing);
-  const advertiserPhone = getAdvertiserPhone(listing);
-  const advertiserPicture = getAdvertiserPicture(listing);
-
-  const phoneLink = advertiserPhone
-    ? `tel:${String(advertiserPhone).replace(/[^\d+]/g, "")}`
-    : "";
-
-  // ------------------------------------------------
-  // GALLERY DISPLAY IMAGES
-  // ------------------------------------------------
-
-  const isSupreme = plan === "supreme";
-
-  const getSupremeDefaultImages = () => {
-    switch (listing?.vehicle_type?.toLowerCase()) {
-      case "bike":
-        return DUMMY_BIKE_IMAGES;
-
-      case "machinery":
-      case "plant":
-        return MACHINERY_DEMO_IMAGES;
-
-      case "car":
-        return DUMMY_CAR_IMAGES;
-
-      case "commercial":
-        return DUMMY_CAR_IMAGES;
-
-      default:
-        return DUMMY_CAR_IMAGES;
-    }
-  };
-
-  const supremeDefaultImages = getSupremeDefaultImages();
-
-  // Keep listing images first and add default images if needed.
-  const supremeGalleryImages = isSupreme
-    ? [
-        ...images,
-        ...supremeDefaultImages.filter(
-          (image) => !images.includes(image)
-        ),
-      ].slice(0, Math.max(3, images.length))
-    : images;
-
-  const galleryMainImage = isSupreme
-    ? supremeGalleryImages[0] || ""
-    : selectedImage;
-
-  const sideImages = isSupreme
-    ? supremeGalleryImages.slice(1, 3)
-    : images
-        .filter((image) => image !== selectedImage)
-        .slice(0, 2);
-
-  const additionalImages = isSupreme
-    ? supremeGalleryImages.slice(3)
-    : images.filter(
-        (image) =>
-          image !== selectedImage &&
-          !sideImages.includes(image)
-      );
 
   // ------------------------------------------------
   // SPECIFICATIONS
@@ -1033,14 +1035,19 @@ function ListingDetails({ type: typeProp }) {
     ["Hours Used", listing.hours_used],
     ["Fuel Type", listing.fuel_type],
     ["Transmission", listing.transmission],
-    ["Engine Capacity", listing.engine_capacity || listing.engine_size],
+    [
+      "Engine Capacity",
+      listing.engine_capacity || listing.engine_size,
+    ],
     ["Body Type", listing.body_type],
     ["Color", listing.color],
     ["Registration City", listing.registration_city],
     ["Doors", listing.doors],
   ].filter(
     ([, value]) =>
-      value !== null && value !== undefined && value !== ""
+      value !== null &&
+      value !== undefined &&
+      value !== ""
   );
 
   const quickSpecifications = (
@@ -1063,11 +1070,16 @@ function ListingDetails({ type: typeProp }) {
           ],
           ["Transmission", listing.transmission],
           ["Fuel", listing.fuel_type],
-          ["Engine", listing.engine_capacity || listing.engine_size],
+          [
+            "Engine",
+            listing.engine_capacity || listing.engine_size,
+          ],
         ]
   ).filter(
     ([, value]) =>
-      value !== null && value !== undefined && value !== ""
+      value !== null &&
+      value !== undefined &&
+      value !== ""
   );
 
   // ------------------------------------------------
@@ -1082,9 +1094,11 @@ function ListingDetails({ type: typeProp }) {
         <nav className="listing-details-breadcrumb">
           <button onClick={() => navigate("/")}>Home</button>
           <span>/</span>
+
           <button onClick={() => navigate("/listing")}>
             Listings
           </button>
+
           <span>/</span>
           <span>{title}</span>
         </nav>
@@ -1107,8 +1121,8 @@ function ListingDetails({ type: typeProp }) {
                       src={galleryMainImage}
                       alt={title}
                       className="listing-details-main-image"
-                      onError={() =>
-                        handleImageError(galleryMainImage)
+                      onError={(event) =>
+                        handleImageError(event, galleryMainImage)
                       }
                     />
 
@@ -1130,9 +1144,9 @@ function ListingDetails({ type: typeProp }) {
                       : "NORMAL AD"}
                 </span>
 
-                {supremeGalleryImages.length > 0 && (
+                {galleryImages.length > 0 && (
                   <span className="listing-details-photo-count">
-                    {supremeGalleryImages.length} Photos
+                    {galleryImages.length} Photos
                   </span>
                 )}
               </div>
@@ -1145,7 +1159,7 @@ function ListingDetails({ type: typeProp }) {
                   }`}
                 >
                   {sideImages.map((image, index) => {
-                    const imageIndex = supremeGalleryImages.indexOf(image);
+                    const imageIndex = galleryImages.indexOf(image);
 
                     return (
                       <button
@@ -1158,7 +1172,9 @@ function ListingDetails({ type: typeProp }) {
                         <img
                           src={image}
                           alt={`${title} photo ${imageIndex + 1}`}
-                          onError={() => handleImageError(image)}
+                          onError={(event) =>
+                            handleImageError(event, image)
+                          }
                           loading="lazy"
                         />
 
@@ -1172,47 +1188,20 @@ function ListingDetails({ type: typeProp }) {
               )}
             </div>
 
-            {/* REMAINING IMAGES */}
-            {additionalImages.length > 0 && (
-              <div className="listing-details-thumbnails">
-                {additionalImages.map((image, index) => {
-                  const imageIndex = supremeGalleryImages.indexOf(image);
-
-                  return (
-                    <button
-                      type="button"
-                      key={`${image}-${imageIndex}-${index}`}
-                      onClick={() => openGallery(image)}
-                      aria-label={`Open photo ${imageIndex + 1}`}
-                    >
-                      <img
-                        src={image}
-                        alt={`${title} photo ${imageIndex + 1}`}
-                        loading="lazy"
-                        onError={() => handleImageError(image)}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
             {/* VIEW ALL */}
-            {supremeGalleryImages.length > 0 && (
+            {galleryImages.length > 0 && (
               <button
                 type="button"
                 className="listing-details-view-all-photos"
-                onClick={() =>
-                  openGallery(galleryMainImage || supremeGalleryImages[0])
-                }
+                onClick={() => openGallery(galleryMainImage)}
               >
-                View all {supremeGalleryImages.length} photos
+                View all {galleryImages.length} photos
               </button>
             )}
 
-            {supremeGalleryImages.length === 0 && (
+            {galleryImages.length === 0 && (
               <p className="listing-details-no-photos">
-                No photos have been uploaded for this listing.
+                No photos are currently available for this listing.
               </p>
             )}
           </div>
@@ -1261,6 +1250,7 @@ function ListingDetails({ type: typeProp }) {
                     ? "MACHINERY INFORMATION"
                     : "VEHICLE INFORMATION"}
                 </span>
+
                 <h2>
                   {isMachinery
                     ? "Machinery Overview"
@@ -1307,6 +1297,7 @@ function ListingDetails({ type: typeProp }) {
                 <span>
                   ABOUT THIS {isMachinery ? "MACHINERY" : "VEHICLE"}
                 </span>
+
                 <h2>Description</h2>
               </div>
 
@@ -1395,7 +1386,7 @@ function ListingDetails({ type: typeProp }) {
       </div>
 
       {/* FULL-SCREEN PHOTO GALLERY */}
-      {galleryOpen && supremeGalleryImages.length > 0 && (
+      {galleryOpen && galleryImages.length > 0 && (
         <div
           className="listing-gallery-modal"
           onClick={closeGallery}
@@ -1418,13 +1409,15 @@ function ListingDetails({ type: typeProp }) {
           >
             <div className="listing-gallery-topbar">
               <span>{title}</span>
+
               <span>
-                {galleryIndex + 1} / {supremeGalleryImages.length}
+                {Math.min(galleryIndex + 1, galleryImages.length)} /{" "}
+                {galleryImages.length}
               </span>
             </div>
 
             <div className="listing-gallery-main">
-              {supremeGalleryImages.length > 1 && (
+              {galleryImages.length > 1 && (
                 <button
                   type="button"
                   className="listing-gallery-arrow listing-gallery-prev"
@@ -1436,15 +1429,15 @@ function ListingDetails({ type: typeProp }) {
               )}
 
               <img
-                src={supremeGalleryImages[galleryIndex]}
+                src={galleryImages[galleryIndex]}
                 alt={`${title} photo ${galleryIndex + 1}`}
                 className="listing-gallery-full-image"
-                onError={() =>
-                  handleImageError(supremeGalleryImages[galleryIndex])
+                onError={(event) =>
+                  handleImageError(event, galleryImages[galleryIndex])
                 }
               />
 
-              {supremeGalleryImages.length > 1 && (
+              {galleryImages.length > 1 && (
                 <button
                   type="button"
                   className="listing-gallery-arrow listing-gallery-next"
@@ -1457,11 +1450,12 @@ function ListingDetails({ type: typeProp }) {
             </div>
 
             <div className="listing-gallery-counter">
-              Photo {galleryIndex + 1} of {supremeGalleryImages.length}
+              Photo {Math.min(galleryIndex + 1, galleryImages.length)} of{" "}
+              {galleryImages.length}
             </div>
 
             <div className="listing-gallery-thumbnails">
-              {supremeGalleryImages.map((image, index) => (
+              {galleryImages.map((image, index) => (
                 <button
                   type="button"
                   key={`${image}-${index}`}
@@ -1473,7 +1467,9 @@ function ListingDetails({ type: typeProp }) {
                     src={image}
                     alt={`Thumbnail ${index + 1}`}
                     loading="lazy"
-                    onError={() => handleImageError(image)}
+                    onError={(event) =>
+                      handleImageError(event, image)
+                    }
                   />
                 </button>
               ))}

@@ -8,20 +8,25 @@ const API_BASE = "http://localhost:5000";
 const getImageUrl = (imagePath) => {
   if (!imagePath) return "";
 
-  if (/^https?:\/\//i.test(imagePath)) {
-    return imagePath;
+  const path = String(imagePath).trim().replace(/\\/g, "/");
+
+  if (/^https?:\/\//i.test(path)) {
+    return path;
   }
 
-  const filename = String(imagePath).split(/[\\/]/).pop();
+  const cleanPath = path.replace(/^\/+/, "");
 
-  return filename
-    ? `${API_BASE}/uploads/${encodeURIComponent(filename)}`
-    : "";
+  if (cleanPath.startsWith("uploads/")) {
+    return `${API_BASE}/${cleanPath}`;
+  }
+
+  return `${API_BASE}/uploads/${cleanPath}`;
 };
 
 function FeaturedDealerships() {
   const [dealerships, setDealerships] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [imageStates, setImageStates] = useState({});
 
   useEffect(() => {
     let active = true;
@@ -30,7 +35,8 @@ function FeaturedDealerships() {
       try {
         const response = await getDealerships();
 
-        // Support common API response structures.
+        console.log("Dealership API response:", response);
+
         const data = Array.isArray(response)
           ? response
           : Array.isArray(response?.data)
@@ -46,9 +52,14 @@ function FeaturedDealerships() {
         }
       } catch (error) {
         console.error("Featured dealerships error:", error);
-        if (active) setDealerships([]);
+
+        if (active) {
+          setDealerships([]);
+        }
       } finally {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     };
 
@@ -58,6 +69,24 @@ function FeaturedDealerships() {
       active = false;
     };
   }, []);
+
+  const handleImageError = (id) => {
+    setImageStates((previous) => ({
+      ...previous,
+      [id]: (previous[id] || 0) + 1,
+    }));
+  };
+
+  const getCurrentImage = (dealership) => {
+    const state = imageStates[dealership.id] || 0;
+
+    const images = [
+      dealership.logo,
+      dealership.dealership_img1,
+    ];
+
+    return getImageUrl(images[state]);
+  };
 
   return (
     <aside className="featured-dealerships">
@@ -78,8 +107,12 @@ function FeaturedDealerships() {
       ) : (
         <div className="featured-dealerships-list">
           {dealerships.map((dealership) => {
-            const image = getImageUrl(
-              dealership.dealership_img1
+            const image = getCurrentImage(dealership);
+            const imageState = imageStates[dealership.id] || 0;
+
+            console.log(
+              `Dealership ${dealership.id} image:`,
+              image
             );
 
             return (
@@ -87,13 +120,17 @@ function FeaturedDealerships() {
                 className="featured-dealership-card"
                 key={dealership.id}
               >
-                {image ? (
+                {image && imageState < 2 ? (
                   <img
                     className="featured-dealership-image"
-                    src={image}
-                    alt={dealership.business_name || "Dealership"}
-                    onError={(event) => {
-                      event.currentTarget.style.display = "none";
+                    src={`http://localhost:5000${dealership.logo}`}
+                   alt={`${dealership.business_name || "Dealership"} logo`}
+                    onError={() => {
+                      console.error(
+                        "Failed dealership image:",
+                        image
+                      );
+                      handleImageError(dealership.id);
                     }}
                   />
                 ) : (
