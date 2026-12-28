@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../../api/axios";
 import "./HeroSection.css";
 
@@ -10,24 +11,32 @@ function getRows(response) {
   if (Array.isArray(data?.data)) return data.data;
   if (Array.isArray(data?.data?.makes)) return data.data.makes;
   if (Array.isArray(data?.data?.models)) return data.data.models;
+  if (Array.isArray(data?.data?.versions)) return data.data.versions;
   if (Array.isArray(data?.makes)) return data.makes;
   if (Array.isArray(data?.models)) return data.models;
+  if (Array.isArray(data?.versions)) return data.versions;
 
   return [];
 }
 
 function HeroSection() {
+  const navigate = useNavigate();
+
   const [makes, setMakes] = useState([]);
   const [models, setModels] = useState([]);
+  const [versions, setVersions] = useState([]);
 
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
+  const [version, setVersion] = useState("");
   const [city, setCity] = useState("");
+  const [condition, setCondition] = useState("New");
 
   const [loadingMakes, setLoadingMakes] = useState(false);
   const [loadingModels, setLoadingModels] = useState(false);
+  const [loadingVersions, setLoadingVersions] = useState(false);
 
-  // Fetch Car Makes from Database
+  // Fetch Car Makes
   useEffect(() => {
     const fetchMakes = async () => {
       try {
@@ -48,6 +57,7 @@ function HeroSection() {
         );
       } catch (error) {
         console.error("Error fetching car makes:", error);
+        setMakes([]);
       } finally {
         setLoadingMakes(false);
       }
@@ -56,11 +66,13 @@ function HeroSection() {
     fetchMakes();
   }, []);
 
-  // Fetch Car Models for Selected Make
+  // Fetch Car Models
   useEffect(() => {
     if (!make) {
       setModels([]);
       setModel("");
+      setVersions([]);
+      setVersion("");
       return;
     }
 
@@ -101,11 +113,46 @@ function HeroSection() {
     fetchModels();
   }, [make]);
 
+  // Fetch Car Versions
+  useEffect(() => {
+    if (!model) {
+      setVersions([]);
+      setVersion("");
+      return;
+    }
+
+    const fetchVersions = async () => {
+      try {
+        setLoadingVersions(true);
+
+        const response = await api.get(`/version/model/${model}`);
+
+        const rows = getRows(response);
+
+        setVersions(
+          rows.filter(
+            (item) =>
+              !item.model_id ||
+              String(item.model_id) === String(model)
+          )
+        );
+      } catch (error) {
+        console.error("Error fetching car versions:", error);
+        setVersions([]);
+      } finally {
+        setLoadingVersions(false);
+      }
+    };
+
+    fetchVersions();
+  }, [model]);
+
   // Search Cars
   const handleSearch = () => {
     const params = new URLSearchParams();
 
     params.set("vehicle_type", "car");
+    params.set("condition", condition.toLowerCase());
 
     const selectedMake = makes.find(
       (item) => String(item.vehicle_make_id) === String(make)
@@ -113,6 +160,10 @@ function HeroSection() {
 
     const selectedModel = models.find(
       (item) => String(item.vehicle_model_id) === String(model)
+    );
+
+    const selectedVersion = versions.find(
+      (item) => String(item.version_id) === String(version)
     );
 
     if (selectedMake) {
@@ -123,11 +174,15 @@ function HeroSection() {
       params.set("model", selectedModel.model_name);
     }
 
+    if (selectedVersion) {
+      params.set("version", selectedVersion.version_name);
+    }
+
     if (city) {
       params.set("city", city);
     }
 
-    window.location.href = `/listing?${params.toString()}`;
+    navigate(`/listing?${params.toString()}`);
   };
 
   return (
@@ -135,11 +190,13 @@ function HeroSection() {
       <div className="elite-hero-overlay">
         <div className="elite-hero-container">
 
+          {/* Brand */}
           <div className="elite-brand">
-            <span className="elite-brand-icon"></span>
-            <span></span>
+            <span className="elite-brand-icon">C</span>
+            <span>MOTORSCUBE</span>
           </div>
 
+          {/* Heading */}
           <div className="elite-heading">
             <span className="elite-eyebrow">
               WELCOME TO MOTORSCUBE
@@ -152,6 +209,7 @@ function HeroSection() {
             </p>
           </div>
 
+          {/* Search Panel */}
           <div className="elite-search-panel">
 
             <div className="elite-search-title">
@@ -161,6 +219,23 @@ function HeroSection() {
               </div>
             </div>
 
+            {/* Condition */}
+            <div className="car-condition-options">
+              {["New", "Used", "Re-Conditioned"].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`car-condition-btn ${
+                    condition === item ? "active" : ""
+                  }`}
+                  onClick={() => setCondition(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Fields */}
             <div className="elite-search-fields">
 
               <label>
@@ -170,6 +245,7 @@ function HeroSection() {
                   onChange={(e) => {
                     setMake(e.target.value);
                     setModel("");
+                    setVersion("");
                   }}
                 >
                   <option value="">
@@ -192,7 +268,10 @@ function HeroSection() {
                 <select
                   value={model}
                   disabled={!make || loadingModels}
-                  onChange={(e) => setModel(e.target.value)}
+                  onChange={(e) => {
+                    setModel(e.target.value);
+                    setVersion("");
+                  }}
                 >
                   <option value="">
                     {!make
@@ -208,6 +287,32 @@ function HeroSection() {
                       value={item.vehicle_model_id}
                     >
                       {item.model_name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                Version
+                <select
+                  value={version}
+                  disabled={!model || loadingVersions}
+                  onChange={(e) => setVersion(e.target.value)}
+                >
+                  <option value="">
+                    {!model
+                      ? "Select Model First"
+                      : loadingVersions
+                      ? "Loading Versions..."
+                      : "Select Version"}
+                  </option>
+
+                  {versions.map((item) => (
+                    <option
+                      key={item.version_id}
+                      value={item.version_id}
+                    >
+                      {item.version_name}
                     </option>
                   ))}
                 </select>

@@ -130,6 +130,10 @@
 ========================================= */
 
 .featured-car-dealer-card {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
   width: 100%;
   min-width: 0;
   height: 250px;
@@ -139,24 +143,29 @@
 
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-start;
+  justify-content: flex-start;
 
   border: 1.5px solid rgba(255, 255, 255, 0.35);
   border-radius: 20px;
 
-  background: rgba(255, 255, 255, 0.075);
+  background-color: rgba(255, 255, 255, 0.075);
   box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.025);
 
   transition: all 0.3s ease;
   position: relative;
+  overflow: hidden;
 }
 
 .featured-car-dealer-card:hover {
   transform: translateY(-5px);
   border-color: #0872FE;
-  background: rgba(255, 255, 255, 0.11);
+  background-color: rgba(255, 255, 255, 0.11);
 }
+
+/* =========================================
+   DEALER NAME
+========================================= */
 
 .featured-car-dealer-name {
   width: 100%;
@@ -164,33 +173,48 @@
 
   color: #FFFFFF;
   font-size: 16px;
-  font-weight: 500;
-  text-align: center;
+  font-weight: 600;
+  text-align: left;
+
+  position: relative;
+  z-index: 2;
+
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
 }
 
 /* =========================================
-   DEALER LOGO AREA
+   DEALER LOGO - BOTTOM LEFT
 ========================================= */
 
 .featured-car-dealer-logo {
-  width: 100%;
-  height: 175px;
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+
+  width: 76px;
+  height: 76px;
+  padding: 7px;
 
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 
-  text-align: center;
+  box-sizing: border-box;
   overflow: hidden;
+
+  background: #FFFFFF;
+  border-radius: 10px;
+
+  z-index: 3;
 }
 
 .car-dealer-logo-main {
-  color: #FFFFFF;
-  font-size: clamp(20px, 2vw, 28px);
+  color: #222222;
+  font-size: 16px;
   font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -1px;
+  letter-spacing: -0.5px;
+  text-align: center;
 }
 
 .featured-car-dealer-image {
@@ -198,8 +222,9 @@
 
   width: 100%;
   height: 100%;
-  max-width: 220px;
-  max-height: 150px;
+
+  max-width: 100%;
+  max-height: 100%;
 
   object-fit: contain;
   object-position: center;
@@ -210,24 +235,16 @@
 ========================================= */
 
 .featured-car-dealer-view {
+  position: absolute;
+  right: 20px;
+  bottom: 25px;
+
   color: #FFFFFF;
   font-size: 13px;
   font-weight: 500;
-}
 
-.demo-car-dealer-label {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-
-  padding: 4px 9px;
-  border-radius: 12px;
-
-  color: #FFFFFF;
-  background: #0872FE;
-
-  font-size: 10px;
-  font-weight: 600;
+  z-index: 2;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
 }
 
 /* =========================================
@@ -334,11 +351,14 @@
   }
 
   .featured-car-dealer-logo {
-    height: 160px;
+    width: 68px;
+    height: 68px;
+    bottom: 14px;
+    left: 14px;
   }
 
   .featured-car-dealer-image {
-    max-width: 200px;
-    max-height: 135px;
+    max-width: 100%;
+    max-height: 100%;
   }
 }

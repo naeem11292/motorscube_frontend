@@ -1,22 +1,188 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../../api/axios";
 import "./BikeHeroSection.css";
 
+function getRows(response) {
+  const data = response?.data;
+
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.data)) return data.data;
+  if (Array.isArray(data?.data?.makes)) return data.data.makes;
+  if (Array.isArray(data?.data?.models)) return data.data.models;
+  if (Array.isArray(data?.data?.versions)) return data.data.versions;
+  if (Array.isArray(data?.makes)) return data.makes;
+  if (Array.isArray(data?.models)) return data.models;
+  if (Array.isArray(data?.versions)) return data.versions;
+
+  return [];
+}
+
 function BikeHeroSection() {
+  const navigate = useNavigate();
+
+  const [makes, setMakes] = useState([]);
+  const [models, setModels] = useState([]);
+  const [versions, setVersions] = useState([]);
+
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
+  const [version, setVersion] = useState("");
   const [city, setCity] = useState("");
+  const [condition, setCondition] = useState("New");
 
+  const [loadingMakes, setLoadingMakes] = useState(false);
+  const [loadingModels, setLoadingModels] = useState(false);
+  const [loadingVersions, setLoadingVersions] = useState(false);
+
+  // Fetch Bike Makes
+  useEffect(() => {
+    const fetchMakes = async () => {
+      try {
+        setLoadingMakes(true);
+
+        const response = await api.get("/vehicle-makes", {
+          params: { vehicle_type: "bike" },
+        });
+
+        const rows = getRows(response);
+
+        setMakes(
+          rows.filter(
+            (item) =>
+              !item.vehicle_type ||
+              item.vehicle_type.toLowerCase() === "bike"
+          )
+        );
+      } catch (error) {
+        console.error("Error fetching bike makes:", error);
+        setMakes([]);
+      } finally {
+        setLoadingMakes(false);
+      }
+    };
+
+    fetchMakes();
+  }, []);
+
+  // Fetch Bike Models
+  useEffect(() => {
+    if (!make) {
+      setModels([]);
+      setModel("");
+      setVersions([]);
+      setVersion("");
+      return;
+    }
+
+    const fetchModels = async () => {
+      try {
+        setLoadingModels(true);
+
+        const response = await api.get("/vehicle-models", {
+          params: {
+            vehicle_make_id: make,
+            vehicle_type: "bike",
+          },
+        });
+
+        const rows = getRows(response);
+
+        setModels(
+          rows.filter((item) => {
+            const correctType =
+              !item.vehicle_type ||
+              item.vehicle_type.toLowerCase() === "bike";
+
+            const correctMake =
+              !item.vehicle_make_id ||
+              String(item.vehicle_make_id) === String(make);
+
+            return correctType && correctMake;
+          })
+        );
+      } catch (error) {
+        console.error("Error fetching bike models:", error);
+        setModels([]);
+      } finally {
+        setLoadingModels(false);
+      }
+    };
+
+    fetchModels();
+  }, [make]);
+
+  // Fetch Bike Versions
+  useEffect(() => {
+    if (!model) {
+      setVersions([]);
+      setVersion("");
+      return;
+    }
+
+    const fetchVersions = async () => {
+      try {
+        setLoadingVersions(true);
+
+        const response = await api.get(`/version/model/${model}`);
+
+        const rows = getRows(response);
+
+        setVersions(
+          rows.filter(
+            (item) =>
+              !item.model_id ||
+              String(item.model_id) === String(model)
+          )
+        );
+      } catch (error) {
+        console.error("Error fetching bike versions:", error);
+        setVersions([]);
+      } finally {
+        setLoadingVersions(false);
+      }
+    };
+
+    fetchVersions();
+  }, [model]);
+
+  // Search Bikes
   const handleSearch = () => {
     const params = new URLSearchParams();
 
     params.set("vehicle_type", "bike");
+    params.set("condition", condition.toLowerCase());
 
-    if (make) params.set("make", make);
-    if (model) params.set("model", model);
-    if (city) params.set("city", city);
+    const selectedMake = makes.find(
+      (item) => String(item.vehicle_make_id) === String(make)
+    );
 
-    window.location.href = `/listing?${params.toString()}`;
+    const selectedModel = models.find(
+      (item) => String(item.vehicle_model_id) === String(model)
+    );
+
+    const selectedVersion = versions.find(
+      (item) => String(item.version_id) === String(version)
+    );
+
+    if (selectedMake) {
+      params.set("make", selectedMake.make_name);
+    }
+
+    if (selectedModel) {
+      params.set("model", selectedModel.model_name);
+    }
+
+    if (selectedVersion) {
+      params.set("version", selectedVersion.version_name);
+    }
+
+    if (city) {
+      params.set("city", city);
+    }
+
+    navigate(`/listing?${params.toString()}`);
   };
 
   return (
@@ -54,6 +220,23 @@ function BikeHeroSection() {
               </div>
             </div>
 
+            {/* Condition */}
+            <div className="car-condition-options">
+              {["New", "Used", "Re-Conditioned"].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`car-condition-btn ${
+                    condition === item ? "active" : ""
+                  }`}
+                  onClick={() => setCondition(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Fields */}
             <div className="bike-search-fields">
 
               <label>
@@ -63,21 +246,21 @@ function BikeHeroSection() {
                   onChange={(e) => {
                     setMake(e.target.value);
                     setModel("");
+                    setVersion("");
                   }}
                 >
-                  <option value="">Select Make</option>
-                  <option value="Honda">Honda</option>
-                  <option value="Yamaha">Yamaha</option>
-                  <option value="Suzuki">Suzuki</option>
-                  <option value="Kawasaki">Kawasaki</option>
-                  <option value="Benelli">Benelli</option>
-                  <option value="Hi Speed">Hi Speed</option>
-                  <option value="Metro">Metro</option>
-                  <option value="Road Prince">Road Prince</option>
-                  <option value="Royal Enfield">Royal Enfield</option>
-                  <option value="Super Power">Super Power</option>
-                  <option value="United">United</option>
-                  <option value="Triumph">Triumph</option>
+                  <option value="">
+                    {loadingMakes ? "Loading Makes..." : "Select Make"}
+                  </option>
+
+                  {makes.map((item) => (
+                    <option
+                      key={item.vehicle_make_id}
+                      value={item.vehicle_make_id}
+                    >
+                      {item.make_name}
+                    </option>
+                  ))}
                 </select>
               </label>
 
@@ -85,19 +268,54 @@ function BikeHeroSection() {
                 Bike Model
                 <select
                   value={model}
-                  onChange={(e) => setModel(e.target.value)}
+                  disabled={!make || loadingModels}
+                  onChange={(e) => {
+                    setModel(e.target.value);
+                    setVersion("");
+                  }}
                 >
-                  <option value="">Select Model</option>
-                  <option value="CD 70">CD 70</option>
-                  <option value="CG 125">CG 125</option>
-                  <option value="CB 125F">CB 125F</option>
-                  <option value="CB 150F">CB 150F</option>
-                  <option value="YBR 125">YBR 125</option>
-                  <option value="YBR 125G">YBR 125G</option>
-                  <option value="GS 150">GS 150</option>
-                  <option value="Ninja 400">Ninja 400</option>
-                  <option value="Ninja 650">Ninja 650</option>
-                  <option value="TNT 150i">TNT 150i</option>
+                  <option value="">
+                    {!make
+                      ? "Select Make First"
+                      : loadingModels
+                      ? "Loading Models..."
+                      : "Select Model"}
+                  </option>
+
+                  {models.map((item) => (
+                    <option
+                      key={item.vehicle_model_id}
+                      value={item.vehicle_model_id}
+                    >
+                      {item.model_name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                Version
+                <select
+                  value={version}
+                  disabled={!model || loadingVersions}
+                  onChange={(e) => setVersion(e.target.value)}
+                >
+                  <option value="">
+                    {!model
+                      ? "Select Model First"
+                      : loadingVersions
+                      ? "Loading Versions..."
+                      : "Select Version"}
+                  </option>
+
+                  {versions.map((item) => (
+                    <option
+                      key={item.version_id}
+                      value={item.version_id}
+                    >
+                      {item.version_name}
+                    </option>
+                  ))}
                 </select>
               </label>
 

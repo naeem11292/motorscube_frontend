@@ -217,6 +217,7 @@ function DealershipDetails() {
     dealership.profile_image;
 
   const banner =
+    dealership.cover_picture ||
     dealership.banner_url ||
     dealership.cover_image ||
     dealership.banner_image;

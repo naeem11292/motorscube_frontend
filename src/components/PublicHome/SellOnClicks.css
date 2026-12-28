@@ -37,7 +37,7 @@
 
 .sell-clicks-title {
   font-family: "Poppins", sans-serif;
-  font-size: 46.33px;
+  font-size: 35.33px;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0;
@@ -48,7 +48,7 @@
 .sell-clicks-subtitle {
   max-width: 1150px;
   font-family: "Poppins", sans-serif;
-  font-size: 27.01px;
+  font-size: 20.01px;
   font-weight: 400;
   line-height: 1.65;
   color: #010101;
@@ -86,7 +86,7 @@
 
 .sell-clicks-icon-container {
   width: 125px;
-  height: 128px;
+  height: 110px;
   flex-shrink: 0;
   border-radius: 24px;
   background: #FFFFFF;
@@ -102,8 +102,8 @@
 }
 
 .sell-clicks-image {
-  width: 105.5px;
-  height: 105.5px;
+  width: 100.5px;
+  height: 100.5px;
   object-fit: contain;
   display: block;
   transform: rotate(12.61deg); /* Counter-rotates the image so it sits straight inside the tilted box */

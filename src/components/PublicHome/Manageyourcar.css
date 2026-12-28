@@ -31,7 +31,7 @@
   margin: 5px 0 0;
   color: #010101;
   font-size: 46.33px;
-  font-weight: 600;
+  font-weight: 450;
   line-height: 86px;
 }
 
@@ -39,7 +39,7 @@
   max-width: 1269px;
   margin: 0;
   color: #010101;
-  font-size: 27.01px;
+  font-size: 20.01px;
   font-weight: 400;
   line-height: 1.65;
 }
@@ -94,9 +94,9 @@
 }
 
 .manage-your-car-card h3 {
-  margin: 65px 0 0;
+  margin: -9px 0 0;
   color: #010101;
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 86px;
 }
@@ -117,6 +117,7 @@
   width: 100%;
   height: 1px;
   background: rgba(0, 0, 0, 0.36);
+  transform: translateY(-59px);
 }
 
 @media (max-width: 768px) {

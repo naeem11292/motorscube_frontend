@@ -201,88 +201,86 @@ function FeaturedBikeDealers() {
     };
   }, []);
 
-  const featuredDealer = dealers[0];
-  const otherDealers = dealers.slice(1, 5);
+ const visibleDealers = dealers.slice(0, 4);
 
-  return (
-    <section
-      className="featured-bike-dealers-section"
-      style={{
-        backgroundImage: `
-          linear-gradient(
-            rgba(0, 0, 0, 0.55),
-            rgba(0, 0, 0, 0.55)
-          ),
-          url(${featuredDealersBg})
-        `,
-      }}
-    >
-      <div className="featured-bike-dealers-overlay">
-        <div className="featured-bike-dealers-container">
+const featuredDealer = visibleDealers[0];
+const otherDealers = visibleDealers.slice(1);
 
-          <div className="featured-bike-dealers-top">
+return (
+  <section
+    className="featured-bike-dealers-section"
+    style={{
+      backgroundImage: `
+        linear-gradient(
+          rgba(0, 0, 0, 0.55),
+          rgba(0, 0, 0, 0.55)
+        ),
+        url(${featuredDealersBg})
+      `,
+    }}
+  >
+    <div className="featured-bike-dealers-overlay">
+      <div className="featured-bike-dealers-container">
 
-            {loading ? (
-              <div className="featured-bike-dealers-status">
-                Loading motorcycle dealerships...
-              </div>
-            ) : error ? (
-              <div className="featured-bike-dealers-status">
-                {error}
-              </div>
-            ) : featuredDealer ? (
-              <BikeDealerCard dealer={featuredDealer} />
-            ) : (
-              <div className="featured-bike-dealers-status">
-                No motorcycle dealerships available yet.
-              </div>
-            )}
+        <div className="featured-bike-dealers-top">
 
-            <div className="featured-bike-dealers-heading">
-              <span className="featured-bike-dealers-label">
-                Featured Bike Dealers
-              </span>
-
-              <h2>
-                Trusted Dealers. Quality Motorcycles.
-              </h2>
-
-              <p>
-                Connect with reliable motorcycle dealers offering
-                quality bikes, transparent pricing, and a smoother
-                buying experience.
-              </p>
-
-              <a
-                className="browse-bike-dealers-btn"
-                href="/business/dealerships"
-              >
-                Browse All Dealers
-              </a>
+          {loading ? (
+            <div className="featured-bike-dealers-status">
+              Loading motorcycle dealerships...
             </div>
-
-          </div>
-
-          {!loading && dealers.length > 1 && (
-            <div className="featured-bike-dealers-grid">
-              {otherDealers.map((dealer, index) => (
-                <BikeDealerCard
-                  key={
-                    dealer.id ||
-                    dealer.dealership_id ||
-                    dealer.business_id ||
-                    index
-                  }
-                  dealer={dealer}
-                />
-              ))}
+          ) : featuredDealer ? (
+            <BikeDealerCard dealer={featuredDealer} />
+          ) : (
+            <div className="featured-bike-dealers-status">
+              No motorcycle dealerships available yet.
             </div>
           )}
 
+          <div className="featured-bike-dealers-heading">
+            <span className="featured-bike-dealers-label">
+              Featured Bike Dealers
+            </span>
+
+            <h2>
+              Trusted Dealers. Quality Motorcycles.
+            </h2>
+
+            <p>
+              Connect with reliable motorcycle dealers offering
+              quality bikes, transparent pricing, and a smoother
+              buying experience.
+            </p>
+
+            <a
+              className="browse-bike-dealers-btn"
+              href="/business/dealerships"
+            >
+              Browse All Dealers
+            </a>
+          </div>
+
         </div>
+
+        {!loading && otherDealers.length > 0 && (
+          <div className="featured-bike-dealers-grid">
+            {otherDealers.map((dealer, index) => (
+              <BikeDealerCard
+                key={
+                  dealer.id ||
+                  dealer.dealership_id ||
+                  dealer.business_id ||
+                  index
+                }
+                dealer={dealer}
+              />
+            ))}
+          </div>
+        )}
+
       </div>
-    </section>
-  );
+    </div>
+  </section>
+);
 }
 
 export default FeaturedBikeDealers;

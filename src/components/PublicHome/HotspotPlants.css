@@ -1,0 +1,323 @@
+
+/* =========================================
+   HOTSPOT PLANTS SECTION
+========================================= */
+
+.hotspot-plants-section {
+  width: 100%;
+  padding: 75px 6%;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.hotspot-plants-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.hotspot-plants-header {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 35px;
+}
+
+.hotspot-plants-label {
+  display: block;
+  color: #d71920;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
+}
+
+.hotspot-plants-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #17202d;
+  margin: 9px 0;
+  line-height: 1.2;
+}
+
+.hotspot-plants-subtitle {
+  font-size: 14px;
+  color: #777f8b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* =========================================
+   HOTSPOT PLANTS GRID
+========================================= */
+
+.hotspot-plants-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* =========================================
+   HOTSPOT PLANT CARD
+========================================= */
+
+.hotspot-plant-card {
+  background: #ffffff;
+  border: 1px solid #e9ebef;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hotspot-plant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+/* =========================================
+   CARD IMAGE
+========================================= */
+
+.hotspot-plant-card .plant-image-wrapper {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: #f1f2f4;
+}
+
+.hotspot-plant-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.hotspot-plant-card:hover .hotspot-plant-card-image {
+  transform: scale(1.05);
+}
+
+.hotspot-plant-card .plant-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #858b95;
+  font-size: 13px;
+  background: #f1f2f4;
+}
+
+/* =========================================
+   HOTSPOT BADGE
+========================================= */
+
+.hotspot-plant-badge {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: #d71920;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.hotspot-plant-card .plant-card-content {
+  padding: 20px;
+  background: #ffffff;
+}
+
+.hotspot-plant-card .plant-title {
+  color: #17202d;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+/* =========================================
+   PLANT VARIANT
+========================================= */
+
+.hotspot-plant-card .plant-variant {
+  color: #858b95;
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+/* =========================================
+   PRICE
+========================================= */
+
+.hotspot-plant-card .plant-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 17px;
+}
+
+.hotspot-plant-card .plant-price {
+  color: #d71920;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.hotspot-plant-card .plant-card-divider {
+  display: none;
+}
+
+/* =========================================
+   PLANT DETAILS
+========================================= */
+
+.hotspot-plant-card .plant-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 0;
+  margin: 0;
+  border-top: 1px solid #eceef1;
+  border-bottom: 1px solid #eceef1;
+}
+
+.hotspot-plant-card .plant-specs span {
+  color: #626b78;
+  font-size: 11px;
+}
+
+.hotspot-plant-card .plant-spec-divider {
+  color: #cccccc;
+}
+
+/* =========================================
+   VIEW DETAILS BUTTON
+========================================= */
+
+.hotspot-plant-card .plant-arrow-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 17px;
+  padding: 12px 15px;
+  border: 1px solid #d71920;
+  border-radius: 6px;
+  background: transparent;
+  color: #d71920;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.hotspot-plant-card .plant-arrow-btn:hover {
+  background: #d71920;
+  color: #ffffff;
+}
+
+/* =========================================
+   EMPTY / LOADING STATE
+========================================= */
+
+.hotspot-plants-message {
+  width: 100%;
+  padding: 35px 20px;
+  text-align: center;
+  color: #777f8b;
+  font-size: 14px;
+  background: #f8f9fb;
+  border: 1px solid #e9ebef;
+  border-radius: 10px;
+}
+
+.hotspot-plants-message h3 {
+  color: #17202d;
+  margin: 0 0 8px;
+}
+
+.hotspot-plants-message p {
+  margin: 0;
+}
+
+/* =========================================
+   HOTSPOT FOOTER
+========================================= */
+
+.hotspot-plants-footer {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+}
+
+.hotspot-plants-footer .see-all-plants-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 28px;
+  border: 1px solid #d71920;
+  background: transparent;
+  color: #d71920;
+  border-radius: 30px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hotspot-plants-footer .see-all-plants-btn:hover {
+  background: #d71920;
+  color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .hotspot-plants-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hotspot-plants-section {
+    padding: 50px 5%;
+  }
+
+  .hotspot-plants-header {
+    margin-bottom: 30px;
+  }
+
+  .hotspot-plants-title {
+    font-size: 26px;
+  }
+
+  .hotspot-plants-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .hotspot-plant-card .plant-image-wrapper {
+    height: 210px;
+  }
+}

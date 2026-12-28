@@ -39,7 +39,7 @@
   max-width: 1102px;
   margin: 0 0 45px 3px;
   color: #010101;
-  font-size: 27.01px;
+  font-size: 20.01px;
   font-weight: 400;
   line-height: 1.65;
 }
@@ -60,8 +60,8 @@
 }
 
 .buy-ease-icon-container {
-  width: 125px;
-  height: 128px;
+  width: 100px;
+  height: 100px;
   flex-shrink: 0;
   border-radius: 24px;
   background: #FFFFFF;
@@ -90,6 +90,7 @@
   flex-shrink: 0;
   background: #000000;
   opacity: 0.36;
+  transform: translateY(-20px);
 }
 
 .buy-ease-card-title {
@@ -139,7 +140,7 @@
   }
 
   .buy-ease-title {
-    font-size: 34px;
+    font-size: 25px;
     line-height: 1.3;
   }
 

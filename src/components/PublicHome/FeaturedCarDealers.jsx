@@ -1,49 +1,44 @@
-
 import React, { useEffect, useState } from "react";
 import "./FeaturedCarDealers.css";
-
 import featuredDealersBg from "../../assets/Featured-Dealers/featured-dealers-bg.png";
 import { getPublicDealerships } from "../../api/dealership.api";
-
 // =========================================
 // BACKEND URL
 // =========================================
-
 const API_BASE = (
   import.meta.env.VITE_API_URL ||
   "http://localhost:5000/api/v1"
 ).replace(/\/api\/v1\/?$/, "");
-
 // =========================================
-// GET DEALERSHIP LOGO URL
+// GET IMAGE URL
 // =========================================
+const getImageUrl = (imagePath) => {
+  if (!imagePath || typeof imagePath !== "string") {
+    return "";
+  }
+  
+  const cleanPath = imagePath.trim();
 
-const getLogoUrl = (dealer) => {
-  const logo =
-    dealer.logo_url ||
-    dealer.dealership_logo ||
-    dealer.logo ||
-    dealer.profile_image;
+  if (/^https?:\/\//i.test(cleanPath)) {
+    return cleanPath;
+  }
 
-  if (!logo || typeof logo !== "string") {
+  // Absolute Windows filesystem paths cannot be used by browsers.
+  if (/^[a-zA-Z]:[\\/]/.test(cleanPath)) {
+    console.error("Invalid filesystem image path:", cleanPath);
     return "";
   }
 
-  const cleanLogo = logo.trim();
-
-  if (/^https?:\/\//i.test(cleanLogo)) {
-    return cleanLogo;
-  }
-
-  return `${API_BASE}/${cleanLogo.replace(/^\/+/, "")}`;
+  return `${API_BASE}/${cleanPath.replace(/^\/+/, "")}`;
 };
 
 // =========================================
-// CAR DEALERSHIP CARD
+// DEALERSHIP CARD
 // =========================================
 
 function CarDealerCard({ dealer }) {
-  const [imageError, setImageError] = useState(false);
+  const [logoError, setLogoError] = useState(false);
+  const [coverError, setCoverError] = useState(false);
 
   const name =
     dealer.business_name ||
@@ -52,7 +47,14 @@ function CarDealerCard({ dealer }) {
     dealer.name ||
     "Car Dealership";
 
-  const logo = getLogoUrl(dealer);
+  const logo = getImageUrl(
+    dealer.logo ||
+    dealer.logo_url ||
+    dealer.dealership_logo ||
+    dealer.profile_image
+  );
+
+  const coverPicture = getImageUrl(dealer.cover_picture);
 
   const dealershipId =
     dealer.id ||
@@ -85,22 +87,36 @@ function CarDealerCard({ dealer }) {
       role="link"
       tabIndex={0}
       aria-label={`View ${name} dealership profile`}
-      style={{ cursor: "pointer" }}
+      style={
+        coverPicture && !coverError
+          ? {
+              backgroundImage: `
+                linear-gradient(
+                  rgba(0, 0, 0, 0.65),
+                  rgba(0, 0, 0, 0.65)
+                ),
+                url("${coverPicture}")
+              `,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }
+          : undefined
+      }
     >
       <span className="featured-car-dealer-name">
         {name}
       </span>
 
       <div className="featured-car-dealer-logo">
-        {logo && !imageError ? (
+        {logo && !logoError ? (
           <img
             src={logo}
             alt={`${name} logo`}
             className="featured-car-dealer-image"
             loading="lazy"
             onError={() => {
-              console.error("Dealership logo failed to load:", logo);
-              setImageError(true);
+              console.error("Dealership logo failed:", logo);
+              setLogoError(true);
             }}
           />
         ) : (
@@ -118,7 +134,7 @@ function CarDealerCard({ dealer }) {
 }
 
 // =========================================
-// FEATURED CAR DEALERS COMPONENT
+// FEATURED CAR DEALERS
 // =========================================
 
 function FeaturedCarDealers() {
@@ -154,10 +170,7 @@ function FeaturedCarDealers() {
           setDealers(realDealerships);
         }
       } catch (err) {
-        console.error(
-          "Error fetching public dealerships:",
-          err
-        );
+        console.error("Error fetching public dealerships:", err);
 
         if (isMounted) {
           setDealers([]);
@@ -178,7 +191,7 @@ function FeaturedCarDealers() {
   }, []);
 
   const featuredDealer = dealers[0];
-  const otherDealers = dealers.slice(1, 5);
+  const otherDealers = dealers.slice(1, 4);
 
   return (
     <section
@@ -241,14 +254,9 @@ function FeaturedCarDealers() {
 
           {!loading && otherDealers.length > 0 && (
             <div className="featured-car-dealers-grid">
-              {otherDealers.map((dealer, index) => (
+              {otherDealers.map((dealer) => (
                 <CarDealerCard
-                  key={
-                    dealer.id ||
-                    dealer.dealership_id ||
-                    dealer.business_id ||
-                    index
-                  }
+                  key={dealer.id || dealer.dealership_id}
                   dealer={dealer}
                 />
               ))}

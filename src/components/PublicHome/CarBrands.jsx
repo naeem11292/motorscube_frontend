@@ -58,7 +58,7 @@ function CarBrands() {
           .toLowerCase()
           .includes(search.trim().toLowerCase())
       )
-    : brands.slice(0, 10);
+    : brands.slice(0, 4);
 
   const handleBrowseAll = () => {
     navigate("/listing?vehicle_type=car");

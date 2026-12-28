@@ -1,10 +1,17 @@
 ﻿
 import { useState } from "react";
+
 import "./PublicHome.css";
+import "../../styles/typography.css";
+import "../../styles/accessories-common.css";
+import "../../styles/hero-common.css";
 
 import Navbar from "../../components/Navbar/Navbar";
 
+// ==========================================
 // CARS
+// ==========================================
+
 import HeroSection from "../../components/PublicHome/HeroSection";
 import FeaturedVehicles from "../../components/PublicHome/FeaturedVehicles";
 import CarBrands from "../../components/PublicHome/CarBrands";
@@ -16,7 +23,10 @@ import BuyWithEase from "../../components/PublicHome/BuyWithEase";
 import Manageyourcar from "../../components/PublicHome/Manageyourcar";
 import BuyAccessories from "../../components/PublicHome/BuyAccessories";
 
+// ==========================================
 // BIKES
+// ==========================================
+
 import BikeHeroSection from "../../components/PublicHome/BikeHeroSection";
 import FeaturedBikes from "../../components/PublicHome/FeaturedBikes";
 import BikeBrands from "../../components/PublicHome/BikeBrands";
@@ -28,21 +38,31 @@ import FeaturedBikeDealers from "../../components/PublicHome/FeaturedBikeDealers
 import ManageYourBike from "../../components/PublicHome/ManageYourBike";
 import BuyBikeAccessories from "../../components/PublicHome/BuyBikeAccessories";
 
+// ==========================================
 // COMMERCIAL
+// ==========================================
+
 import CommercialHeroSection from "../../components/PublicHome/CommercialHeroSection";
 import CommericalPrenium from "../../components/PublicHome/CommericalPrenium";
-import CommercialBrands from "../../components/PublicHome/CommericalBrands";
+import CommericalBrands from "../../components/PublicHome/CommericalBrands";
 import FeaturedCommercialDealers from "../../components/PublicHome/FeaturedCommercialDealers";
 import ManageYourCommercial from "../../components/PublicHome/ManageYourCommercial";
 import BuyWithEaseCommercial from "../../components/PublicHome/BuyWithEaseCommercial";
 import BuyAccessoriesCommercial from "../../components/PublicHome/BuyAccessoriesCommercial";
 
+// ==========================================
 // PLANTS
-import PlantHeroSection from "../../components/PublicHome/PlantHeroSection";
-import PlantBuyingCategories from "../../components/PublicHome/PlantBuyingCategories";
-import SellYourPlantSection from "../../components/PublicHome/SellYourPlantSection.jsx";
+// ==========================================
 
+import PlantHeroSection from "../../components/PublicHome/PlantHeroSection";
+import FeaturedPlants from "../../components/PublicHome/FeaturedPlants";
+import BuyPlants from "../../components/PublicHome/BuyPlants";
+import HotspotPlants from "../../components/PublicHome/HotspotPlants";
+
+// ==========================================
 // MACHINERY
+// ==========================================
+
 import MachineryHeroSection from "../../components/PublicHome/MachineryHeroSection";
 import MachineryBuyingCategories from "../../components/PublicHome/MachineryBuyingCategories";
 import MachineryPremium from "../../components/PublicHome/MachineryPremium";
@@ -51,25 +71,38 @@ import MachineryBuyWithEase from "../../components/PublicHome/MachineryBuyWithEa
 import MachineryFeaturedDealers from "../../components/PublicHome/MachineryFeaturedDealers";
 import MachineryAccessories from "../../components/PublicHome/MachineryAccessories";
 
-// COMMON
+// ==========================================
+// COMMON SECTIONS
+// ==========================================
+
 import BusinessServicesSection from "../../components/PublicHome/BusinessServicesSection";
 import AboutMotorsCube from "../../components/PublicHome/AboutMotorsCube";
 import PublicFooter from "../../components/PublicHome/PublicFooter";
+
+// ==========================================
+// PUBLIC HOME
+// ==========================================
 
 function PublicHome() {
   const [activeCategory, setActiveCategory] = useState("Cars");
 
   return (
     <div className="public-home">
+
+      {/* NAVBAR */}
       <Navbar
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
       />
 
       <main>
-        {/* CARS HOMEPAGE */}
+
+        {/* =====================================
+            CARS HOMEPAGE
+        ===================================== */}
+
         {activeCategory === "Cars" && (
-          <>
+          <div className="homepage-content">
             <HeroSection />
             <FeaturedVehicles />
             <CarBrands />
@@ -80,12 +113,15 @@ function PublicHome() {
             <BuyWithEase />
             <Manageyourcar />
             <BuyAccessories />
-          </>
+          </div>
         )}
 
-        {/* BIKES HOMEPAGE */}
+        {/* =====================================
+            BIKES HOMEPAGE
+        ===================================== */}
+
         {activeCategory === "Bikes" && (
-          <>
+          <div className="homepage-content">
             <BikeHeroSection />
             <FeaturedBikes />
             <BikeBrands />
@@ -96,34 +132,44 @@ function PublicHome() {
             <BuyWithEaseBike />
             <ManageYourBike />
             <BuyBikeAccessories />
-          </>
+          </div>
         )}
 
-        {/* COMMERCIAL HOMEPAGE */}
+        {/* =====================================
+            COMMERCIAL HOMEPAGE
+        ===================================== */}
+
         {activeCategory === "Commercial" && (
-          <>
+          <div className="homepage-content">
             <CommercialHeroSection />
             <CommericalPrenium />
-            <CommercialBrands />
+            <CommericalBrands />
             <BuyWithEaseCommercial />
             <ManageYourCommercial />
             <FeaturedCommercialDealers />
             <BuyAccessoriesCommercial />
-          </>
+          </div>
         )}
 
-        {/* PLANTS HOMEPAGE */}
+        {/* =====================================
+            PLANTS HOMEPAGE
+        ===================================== */}
+
         {(activeCategory === "Plant" || activeCategory === "Plants") && (
-          <>
+          <div className="homepage-content">
             <PlantHeroSection />
-            <PlantBuyingCategories />
-            <SellYourPlantSection />
-          </>
+            <FeaturedPlants />
+            <BuyPlants />
+            <HotspotPlants />
+          </div>
         )}
 
-        {/* MACHINERY HOMEPAGE */}
+        {/* =====================================
+            MACHINERY HOMEPAGE
+        ===================================== */}
+
         {activeCategory === "Machinery" && (
-          <>
+          <div className="homepage-content">
             <MachineryHeroSection />
             <MachineryBuyingCategories />
             <MachineryPremium />
@@ -131,18 +177,25 @@ function PublicHome() {
             <MachineryBuyWithEase />
             <MachineryFeaturedDealers />
             <MachineryAccessories />
-          </>
+          </div>
         )}
 
-        {/* COMMON SECTIONS */}
-        <BusinessServicesSection />
-        <AboutMotorsCube />
+        {/* =====================================
+            COMMON SECTIONS
+        ===================================== */}
+
+        <div className="homepage-content">
+          <BusinessServicesSection />
+          <AboutMotorsCube />
+        </div>
+
       </main>
 
+      {/* FOOTER */}
       <PublicFooter />
+
     </div>
   );
 }
 
 export default PublicHome;
-

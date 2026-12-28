@@ -6,7 +6,7 @@
 .featured-bike-dealers-section {
   width: 100%;
   min-height: auto;
-  padding: 90px 4.5% 75px;
+  padding: 65px 4.4% 55px;
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -25,18 +25,13 @@
   background: rgba(20, 20, 20, 0.31);
   backdrop-filter: blur(10.5px);
   -webkit-backdrop-filter: blur(10.5px);
-
-  border-radius: 12px;
-  box-sizing: border-box;
 }
 
 .featured-bike-dealers-container {
   width: 100%;
-  max-width: 1400px;
-  min-height: auto;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 45px 35px;
-  box-sizing: border-box;
+  padding-bottom: 15px;
 }
 
 /* =========================================
@@ -45,10 +40,9 @@
 
 .featured-bike-dealers-top {
   display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
-  column-gap: 45px;
-  width: 100%;
+  grid-template-columns: 240px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 25px;
 }
 
 .featured-bike-dealers-heading {
@@ -56,86 +50,80 @@
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
-  padding: 0;
 }
 
 .featured-bike-dealers-label {
-  color: #0872FE;
-  font-size: clamp(14px, 1.2vw, 19px);
+  color: #DD0101;
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 30px;
   letter-spacing: 1px;
 }
 
 .featured-bike-dealers-heading h2 {
-  margin: 5px 0 10px;
+  margin: 0;
   color: #FFFFFF;
-  font-size: clamp(28px, 3vw, 42px);
+  font-size: 28px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 
 .featured-bike-dealers-heading p {
-  max-width: 550px;
-  margin: 5px 0 20px;
+  max-width: 650px;
+  margin: 6px 0 14px;
   color: #FFFFFF;
-  font-size: clamp(15px, 1.4vw, 19px);
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.6;
 }
+
+/* =========================================
+   BROWSE BUTTON
+========================================= */
 
 .browse-bike-dealers-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  min-width: 145px;
-  min-height: 38px;
-  padding: 7px 18px;
+  min-width: 110px;
+  min-height: 29px;
+  padding: 5px 13px;
 
   border: 1px solid #0872FE;
-  border-radius: 25px;
+  border-radius: 20px;
 
   color: #0872FE;
   background: transparent;
 
   font-family: "Roboto", sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
 
-  transition: all 0.25s ease;
+  transition: 0.25s ease;
 }
 
 .browse-bike-dealers-btn:hover {
   color: #FFFFFF;
   background: #0872FE;
-  transform: translateY(-2px);
 }
 
 /* =========================================
-   DEALER CARDS GRID
-========================================= */
-
-.featured-bike-dealers-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 45px;
-}
-
-/* =========================================
-   DEALER CARD
+   DEALER CARDS
 ========================================= */
 
 .featured-bike-dealer-card {
-  width: 100%;
-  min-width: 0;
-  height: 250px;
+  width: 240px;
+  min-width: 240px;
+  max-width: 240px;
+
+  height: 180px;
+  min-height: 180px;
+  max-height: 180px;
 
   box-sizing: border-box;
-  padding: 20px;
+  padding: 12px;
 
   display: flex;
   flex-direction: column;
@@ -143,41 +131,35 @@
   justify-content: space-between;
 
   border: 1.5px solid rgba(255, 255, 255, 0.35);
-  border-radius: 20px;
+  border-radius: 15px;
 
   background: rgba(255, 255, 255, 0.075);
-  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.025);
 
-  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .featured-bike-dealer-card:hover {
   transform: translateY(-5px);
-  border-color: #0872FE;
-  background: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
 
-/* =========================================
-   DEALER NAME
-========================================= */
-
 .featured-bike-dealer-name {
-  width: 100%;
-  margin: 0;
-
   color: #FFFFFF;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 400;
   text-align: center;
 }
 
 /* =========================================
-   DEALER LOGO AREA
+   DEALER LOGO
 ========================================= */
 
 .featured-bike-dealer-logo {
-  width: 100%;
-  height: 175px;
+  width: 160px;
+  height: 120px;
 
   display: flex;
   flex-direction: column;
@@ -185,40 +167,42 @@
   justify-content: center;
 
   text-align: center;
-  overflow: hidden;
+}
+
+.featured-bike-dealer-image {
+  width: 100%;
+  height: 100%;
+  max-width: 140px;
+  max-height: 110px;
+  object-fit: contain;
 }
 
 .bike-dealer-logo-main {
   color: #FFFFFF;
-  font-size: clamp(20px, 2vw, 28px);
+  font-size: 21px;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1;
   letter-spacing: -1px;
 }
 
 /* =========================================
-   DEALER LOGO IMAGE
+   BOTTOM DEALERS
 ========================================= */
 
-.featured-bike-dealer-image {
-  display: block;
-
-  width: 100%;
-  height: 100%;
-  max-width: 220px;
-  max-height: 150px;
-
-  object-fit: contain;
-  object-position: center;
+.featured-bike-dealers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 240px);
+  gap: 15px;
+  margin-top: 25px;
 }
 
 /* =========================================
-   LOADING / ERROR STATUS
+   LOADING / EMPTY STATUS
 ========================================= */
 
 .featured-bike-dealers-status {
-  width: 100%;
-  min-height: 150px;
+  width: 240px;
+  min-height: 100px;
 
   display: flex;
   align-items: center;
@@ -226,39 +210,17 @@
 
   color: #FFFFFF;
   font-family: "Poppins", sans-serif;
-  font-size: 16px;
+  font-size: 13px;
   text-align: center;
 }
 
 /* =========================================
-   LARGE SCREENS
+   RESPONSIVE - TABLET
 ========================================= */
 
-@media (min-width: 1600px) {
-  .featured-bike-dealers-container {
-    max-width: 1500px;
-  }
-
-  .featured-bike-dealers-grid {
-    gap: 28px;
-  }
-
-  .featured-bike-dealer-card {
-    height: 270px;
-  }
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 992px) {
+@media (max-width: 900px) {
   .featured-bike-dealers-section {
-    padding: 65px 25px;
-  }
-
-  .featured-bike-dealers-container {
-    padding: 35px 25px;
+    padding: 50px 25px;
   }
 
   .featured-bike-dealers-top {
@@ -267,36 +229,27 @@
   }
 
   .featured-bike-dealers-heading {
-    align-items: center;
-    text-align: center;
-  }
-
-  .featured-bike-dealers-heading p {
-    max-width: 650px;
+    align-items: flex-start;
+    text-align: left;
   }
 
   .featured-bike-dealers-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin-top: 35px;
+    grid-template-columns: repeat(2, 240px);
+    justify-content: center;
   }
 }
 
 /* =========================================
-   MOBILE
+   RESPONSIVE - MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
   .featured-bike-dealers-section {
-    padding: 45px 15px;
-  }
-
-  .featured-bike-dealers-container {
-    padding: 25px 15px;
+    padding: 40px 18px;
   }
 
   .featured-bike-dealers-heading h2 {
-    font-size: 27px;
+    font-size: 23px;
   }
 
   .featured-bike-dealers-heading p {
@@ -305,22 +258,17 @@
 
   .featured-bike-dealers-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 28px;
+    justify-items: center;
+    gap: 15px;
   }
 
   .featured-bike-dealer-card {
-    max-width: 360px;
-    height: 235px;
-    margin: 0 auto;
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
   }
 
-  .featured-bike-dealer-logo {
-    height: 160px;
-  }
-
-  .featured-bike-dealer-image {
-    max-width: 200px;
-    max-height: 135px;
+  .featured-bike-dealers-status {
+    width: 240px;
   }
 }
