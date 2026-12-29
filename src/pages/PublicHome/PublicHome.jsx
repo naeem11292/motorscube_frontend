@@ -58,18 +58,23 @@ import PlantHeroSection from "../../components/PublicHome/PlantHeroSection";
 import FeaturedPlants from "../../components/PublicHome/FeaturedPlants";
 import BuyPlants from "../../components/PublicHome/BuyPlants";
 import HotspotPlants from "../../components/PublicHome/HotspotPlants";
+import "../../components/PublicHome/PlantHeroSection";
+import BuyPlantsWithEase from "../../components/PublicHome/BuyPlantsWithEase";
+import FeaturedPlantDealers from "../../components/PublicHome/FeaturedPlantDealers";
+import ManageYourPlant from "../../components/PublicHome/ManageYourPlant";
 
 // ==========================================
 // MACHINERY
 // ==========================================
 
 import MachineryHeroSection from "../../components/PublicHome/MachineryHeroSection";
-import MachineryBuyingCategories from "../../components/PublicHome/MachineryBuyingCategories";
+
 import MachineryPremium from "../../components/PublicHome/MachineryPremium";
 import SellYourMachinerySection from "../../components/PublicHome/SellYourMachinerySection";
 import MachineryBuyWithEase from "../../components/PublicHome/MachineryBuyWithEase";
 import MachineryFeaturedDealers from "../../components/PublicHome/MachineryFeaturedDealers";
 import MachineryAccessories from "../../components/PublicHome/MachineryAccessories";
+import ManageYourMachinery from "../../components/PublicHome/ManageYourMachinery";
 
 // ==========================================
 // COMMON SECTIONS
@@ -78,6 +83,7 @@ import MachineryAccessories from "../../components/PublicHome/MachineryAccessori
 import BusinessServicesSection from "../../components/PublicHome/BusinessServicesSection";
 import AboutMotorsCube from "../../components/PublicHome/AboutMotorsCube";
 import PublicFooter from "../../components/PublicHome/PublicFooter";
+import SellYourPlantSection from "../../components/PublicHome/SellYourPlantSection";
 
 // ==========================================
 // PUBLIC HOME
@@ -160,7 +166,11 @@ function PublicHome() {
             <PlantHeroSection />
             <FeaturedPlants />
             <BuyPlants />
+            <BuyPlantsWithEase />
+            <SellYourPlantSection />
             <HotspotPlants />
+            <ManageYourPlant />
+            <FeaturedPlantDealers />
           </div>
         )}
 
@@ -171,10 +181,11 @@ function PublicHome() {
         {activeCategory === "Machinery" && (
           <div className="homepage-content">
             <MachineryHeroSection />
-            <MachineryBuyingCategories />
+            
             <MachineryPremium />
             <SellYourMachinerySection />
             <MachineryBuyWithEase />
+            <ManageYourMachinery />
             <MachineryFeaturedDealers />
             <MachineryAccessories />
           </div>

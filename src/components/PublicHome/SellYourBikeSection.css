@@ -8,8 +8,8 @@
 .sell-bike-section-exact {
   position: relative;
   width: 100%;
-  max-width: 1922px;
-  height: 862px;
+  max-width: 1800px;
+  height: 650px;
   margin: 0 auto;
   background-color: #000;
   display: flex;
@@ -19,7 +19,9 @@
   font-family: 'Poppins', sans-serif;
 }
 
-/* Background image */
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
 
 .bike-background-image-wrapper {
   position: absolute;
@@ -34,13 +36,15 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 1715px;
-  height: 722px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   z-index: 1;
 }
 
-/* Overlay */
+/* =========================================
+   IMAGE OVERLAY
+========================================= */
 
 .bike-image-overlay {
   position: absolute;
@@ -61,7 +65,9 @@
     );
 }
 
-/* Content */
+/* =========================================
+   CONTENT
+========================================= */
 
 .bike-content-container {
   position: relative;
@@ -71,18 +77,20 @@
   align-items: center;
   text-align: center;
   width: 100%;
-  margin-top: 50px;
+  margin-top: 0;
   padding: 0 20px;
 }
 
-/* Label */
+/* =========================================
+   RED LABEL
+========================================= */
 
 .bike-label-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 17px;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
 
 .bike-label-line {
@@ -90,53 +98,65 @@
   height: 1px;
   background: #DD0101;
   border: 1px solid #DD0101;
+  margin-top: 0;
 }
 
 .bike-label-text {
   color: #DD0101;
   font-weight: 500;
   font-size: 22.33px;
-  line-height: 86px;
+  line-height: 1.4;
   letter-spacing: 1px;
   text-align: center;
-  height: 47px;
+  height: auto;
   display: flex;
   align-items: center;
+  margin-top: 0;
 }
 
-/* Heading */
+/* =========================================
+   HEADING
+========================================= */
 
 .bike-main-heading {
   font-weight: 600;
   font-size: 46.33px;
-  line-height: 86px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: center;
   color: #FFFFFF;
-  margin: 0 0 10px;
+  margin: 0 0 15px;
   width: 829px;
   max-width: 100%;
-  height: 86px;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Description */
+/* =========================================
+   DESCRIPTION
+========================================= */
 
 .bike-description-text {
   font-weight: 400;
   font-size: 27.01px;
-  line-height: 165%;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
   color: #FFFFFF;
   width: 887px;
   max-width: 100%;
-  min-height: 90px;
-  margin: 0 0 40px;
+  min-height: auto;
+  margin: 0 0 30px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Buttons */
+/* =========================================
+   BUTTONS
+========================================= */
 
 .bike-button-group {
   display: flex;
@@ -167,11 +187,25 @@
   background-color: #0052cc;
 }
 
+.sell-bike-section-exact .bike-btn-secondary {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+}
+
+.sell-bike-section-exact .bike-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
 /* =========================================
-   RESPONSIVE DESIGN
+   TABLET RESPONSIVE
 ========================================= */
 
 @media (max-width: 1200px) {
+  .sell-bike-section-exact {
+    height: 600px;
+  }
+
   .bike-main-heading,
   .bike-description-text {
     width: 90%;
@@ -186,15 +220,20 @@
   }
 }
 
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
 @media (max-width: 768px) {
   .sell-bike-section-exact {
     height: auto;
-    min-height: 600px;
-    padding: 80px 20px;
+    min-height: 550px;
+    padding: 70px 20px;
   }
 
   .bike-content-container {
     margin-top: 0;
+    padding: 0;
   }
 
   .bike-label-wrapper {
@@ -218,6 +257,7 @@
 
   .bike-description-text {
     font-size: 18px;
+    line-height: 1.5;
     margin-bottom: 30px;
   }
 
@@ -230,5 +270,32 @@
     width: 100%;
     max-width: 300px;
     text-align: center;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .sell-bike-section-exact {
+    min-height: 500px;
+    padding: 55px 15px;
+  }
+
+  .bike-main-heading {
+    font-size: 27px;
+  }
+
+  .bike-description-text {
+    font-size: 16px;
+  }
+
+  .bike-label-text {
+    font-size: 15px;
+  }
+
+  .bike-label-line {
+    width: 30px;
   }
 }

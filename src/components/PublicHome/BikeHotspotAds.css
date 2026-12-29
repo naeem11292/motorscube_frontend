@@ -80,7 +80,9 @@
   border-radius: 12px;
   box-shadow: none;
   position: relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .bike-hotspot-card:hover {
@@ -113,6 +115,10 @@
 .bike-hotspot-card:hover .bike-hotspot-card-image {
   transform: scale(1.05);
 }
+
+/* =========================================
+   BIKE BADGE
+========================================= */
 
 .bike-hotspot-demo-badge {
   position: absolute;
@@ -161,6 +167,10 @@
   font-size: 19px;
   font-weight: 700;
 }
+
+/* =========================================
+   BIKE DETAILS
+========================================= */
 
 .bike-hotspot-divider {
   width: 100%;
@@ -213,7 +223,7 @@
 }
 
 /* =========================================
-   MESSAGE / NOTICE
+   LOADING / EMPTY STATE
 ========================================= */
 
 .bike-hotspot-message {
@@ -233,7 +243,7 @@
 }
 
 /* =========================================
-   FOOTER
+   BIKE HOTSPOT FOOTER
 ========================================= */
 
 .bike-hotspot-footer {

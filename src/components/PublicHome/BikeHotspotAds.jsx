@@ -1,249 +1,82 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getAllListings } from "../../api/listing.api";
-import "./BikeHotspotAds.css";
+import { getRandomPromotedItems } from "../../api/listing.api";
+import "../../styles/promoted-cards-common.css";
 
 const API_BASE = "http://localhost:5000";
 
-// DEMO BIKE HOTSPOT ADS
-export const DEMO_HOTSPOT_BIKES = [
-  {
-    listing_id: "demo-hotspot-bike-001",
-    sale_id: "demo-hotspot-bike-001",
-    listing_type: "sale",
-    promotion_plan: "hotspot",
-    vehicle_type: "bike",
-    make: "Yamaha",
-    model: "YBR 125G",
-    version: "Special Edition",
-    year: 2024,
-    condition: "Used",
-    engine_capacity: 125,
-    fuel_type: "Petrol",
-    registration_city: "Lahore",
-    city: "Lahore",
-    price: 485000,
-    display_price: 485000,
-    isDemo: true,
-    images: [
-      "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=85",
-    ],
-  },
-  {
-    listing_id: "demo-hotspot-bike-002",
-    sale_id: "demo-hotspot-bike-002",
-    listing_type: "sale",
-    promotion_plan: "hotspot",
-    vehicle_type: "bike",
-    make: "Honda",
-    model: "CB 150F",
-    version: "Special Edition",
-    year: 2024,
-    condition: "Used",
-    engine_capacity: 150,
-    fuel_type: "Petrol",
-    registration_city: "Islamabad",
-    city: "Islamabad",
-    price: 520000,
-    display_price: 520000,
-    isDemo: true,
-    images: [
-      "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1200&q=85",
-    ],
-  },
-  {
-    listing_id: "demo-hotspot-bike-003",
-    sale_id: "demo-hotspot-bike-003",
-    listing_type: "sale",
-    promotion_plan: "hotspot",
-    vehicle_type: "bike",
-    make: "Suzuki",
-    model: "GS 150",
-    version: "Standard",
-    year: 2023,
-    condition: "Used",
-    engine_capacity: 150,
-    fuel_type: "Petrol",
-    registration_city: "Rawalpindi",
-    city: "Rawalpindi",
-    price: 390000,
-    display_price: 390000,
-    isDemo: true,
-    images: [
-      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=85",
-    ],
-  },
-];
+const getImageUrls = (images) => {
+  if (!images) return [];
 
-const normalizePlan = (value) =>
-  String(value || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[\s_-]+/g, "");
+  let parsedImages = images;
 
-const getListingPlan = (listing) => {
-  const possiblePlans = [
-    listing.promotion_plan,
-    listing.ad_plan,
-    listing.listing_plan,
-    listing.upgrade_to,
-    listing.post_type,
-    listing.promotion?.plan,
-    listing.promotion?.promotion_plan,
-    listing.upgrade?.upgrade_to,
-    listing.upgrade?.plan,
-    listing.ad_posting?.promotion_plan,
-    listing.ad_posting?.upgrade_to,
-  ];
-
-  return (
-    possiblePlans
-      .map(normalizePlan)
-      .find((plan) => plan === "hotspot") || ""
-  );
-};
-
-const getListingsArray = (response) => {
-  const possibleArrays = [
-    response,
-    response?.data,
-    response?.data?.data,
-    response?.data?.listings,
-    response?.data?.items,
-    response?.data?.results,
-    response?.listings,
-    response?.items,
-  ];
-
-  return possibleArrays.find(Array.isArray) || [];
-};
-
-const getListingId = (bike) =>
-  bike.listing_id ||
-  bike.sale_id ||
-  bike.ad_posting_id ||
-  bike.id;
-
-const getImage = (images) => {
-  let imageList = images || [];
-
-  if (typeof imageList === "string") {
+  if (typeof parsedImages === "string") {
     try {
-      imageList = JSON.parse(imageList);
+      parsedImages = JSON.parse(parsedImages);
     } catch {
-      imageList = [imageList];
+      parsedImages = [parsedImages];
     }
   }
 
-  if (!Array.isArray(imageList)) {
-    imageList = [imageList];
+  if (!Array.isArray(parsedImages)) {
+    parsedImages = [parsedImages];
   }
 
-  const firstImage = imageList.find(Boolean);
+  return parsedImages
+    .filter((image) => typeof image === "string" && image.trim())
+    .map((filename) => {
+      if (/^https?:\/\//i.test(filename)) return filename;
 
-  const image =
-    typeof firstImage === "string"
-      ? firstImage
-      : firstImage?.url ||
-        firstImage?.image_url ||
-        firstImage?.imageUrl ||
-        firstImage?.filename ||
-        firstImage?.path ||
-        firstImage?.src;
+      const cleanFilename = filename
+        .replace(/\\/g, "/")
+        .replace(/^\/+/, "")
+        .replace(/^uploads\//, "");
 
-  if (!image) return "/images/bike-placeholder.png";
-
-  if (/^https?:\/\//i.test(image)) return image;
-
-  const filename = String(image)
-    .replace(/\\/g, "/")
-    .replace(/^\/+/, "")
-    .replace(/^uploads\//, "");
-
-  return `${API_BASE}/uploads/${filename}`;
+      return `${API_BASE}/uploads/${cleanFilename}`;
+    });
 };
 
-const formatPrice = (price) => {
-  if (price === null || price === undefined || price === "") {
+const formatPrice = (value) => {
+  if (value === null || value === undefined || value === "") {
     return "Price on request";
   }
 
-  const number = Number(price);
+  const number = Number(value);
 
   return Number.isFinite(number)
     ? `PKR ${number.toLocaleString("en-PK")}`
-    : String(price);
+    : String(value);
 };
 
-const getTitle = (bike) =>
-  [
-    bike.make || bike.make_name,
-    bike.model || bike.model_name,
-    bike.version || bike.version_name,
-  ]
-    .filter(Boolean)
-    .join(" ") ||
-  bike.title ||
-  bike.item_name ||
-  "Motorcycle Listing";
-
 function BikeHotspotAds() {
-  const [ads, setAds] = useState(DEMO_HOTSPOT_BIKES);
+  const [bikes, setBikes] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let isActive = true;
 
-    const fetchHotspotBikes = async () => {
+    const loadHotspotBikes = async () => {
       try {
         setLoading(true);
 
-        const response = await getAllListings({
-          listing_type: "sale",
-          vehicle_type: "bike",
-        });
+        const response = await getRandomPromotedItems(
+          "hotspot",
+          "bike"
+        );
 
-        const listings = getListingsArray(response);
+        const saleBikes = response?.data?.sale || [];
 
-        const realHotspotBikes = listings.filter((bike) => {
-          const vehicleType = String(
-            bike.vehicle_type || bike.ad_for || ""
-          ).toLowerCase();
-
-          return (
-            vehicleType === "bike" &&
-            getListingPlan(bike) === "hotspot" &&
-            Boolean(getListingId(bike))
-          );
-        });
-
-        // Prefer real ads, then fill remaining cards with demo bikes.
-        const combinedAds = [
-          ...realHotspotBikes,
-          ...DEMO_HOTSPOT_BIKES,
-        ];
-
-        const uniqueAds = [];
-        const seenIds = new Set();
-
-        combinedAds.forEach((bike) => {
-          const id = String(getListingId(bike) || "");
-
-          if (id && !seenIds.has(id)) {
-            seenIds.add(id);
-            uniqueAds.push(bike);
-          }
-        });
+        console.log("Bike Hotspot database records:", saleBikes);
 
         if (isActive) {
-          setAds(uniqueAds.slice(0, 3));
+          setBikes(saleBikes);
         }
       } catch (error) {
         console.error("Failed to fetch Bike Hotspot Ads:", error);
 
         if (isActive) {
-          setAds(DEMO_HOTSPOT_BIKES);
+          setBikes([]);
         }
       } finally {
         if (isActive) {
@@ -252,7 +85,7 @@ function BikeHotspotAds() {
       }
     };
 
-    fetchHotspotBikes();
+    loadHotspotBikes();
 
     return () => {
       isActive = false;
@@ -260,142 +93,139 @@ function BikeHotspotAds() {
   }, []);
 
   return (
-    <section className="bike-hotspot-section">
-      <div className="bike-hotspot-container">
+    <section className="featured-vehicles" id="bike-hotspot-ads">
+      <div className="public-section-container">
 
-        <div className="bike-hotspot-header">
-          <span className="bike-hotspot-label">
-            Hotspot Ads
-          </span>
+        <div className="featured-heading">
+          <div className="public-section-heading">
+            <span>POPULAR MOTORCYCLES</span>
+            <h2>Hotspot Bikes For Sale</h2>
+            <p>
+              Explore popular hotspot motorcycles and discover
+              your next ride on MotorsCube.
+            </p>
+          </div>
 
-          <h2 className="bike-hotspot-title">
-            Trending Bikes Near You
-          </h2>
-
-          <p className="bike-hotspot-subtitle">
-            Discover popular motorcycles and explore the latest
-            Hotspot bike advertisements on MotorsCube.
-          </p>
+          <Link
+            to="/listing?vehicle_type=bike&promotion_plan=hotspot"
+            className="view-all-vehicles"
+          >
+            View All Hotspot Bikes <span>→</span>
+          </Link>
         </div>
 
         {loading ? (
-          <p className="bike-hotspot-message">
-            Loading Bike Hotspot Ads...
-          </p>
-        ) : (
-          <div className="bike-hotspot-grid">
-            {ads.map((bike) => {
-              const bikeId = getListingId(bike);
+          <div className="featured-vehicles-state">
+            <p>Loading Hotspot Bikes...</p>
+          </div>
+        ) : bikes.length > 0 ? (
+          <div className="featured-vehicle-grid">
+            {bikes.slice(0, 3).map((bike, index) => {
+              const bikeId =
+                bike.sale_id ||
+                bike.listing_id ||
+                bike.id;
+
+              const title = [
+                bike.make,
+                bike.model,
+                bike.version,
+              ]
+                .filter(Boolean)
+                .join(" ") || "Bike Listing";
+
+              const image = getImageUrls(bike.images)[0];
+
+              const city =
+                bike.registration_city ||
+                bike.city ||
+                bike.location ||
+                "Location not specified";
 
               const price =
                 bike.display_price ??
                 bike.price ??
                 bike.expected_price;
 
-              const city =
-                bike.registration_city ||
-                bike.city ||
-                bike.location ||
-                "Pakistan";
+              const year = bike.year || bike.model_year;
+
+              const engine =
+                bike.engine_capacity || bike.cc;
 
               return (
                 <article
-                  className="bike-hotspot-card"
-                  key={bikeId}
+                  className="featured-vehicle-card"
+                  key={bikeId || index}
                 >
-                  <div className="bike-hotspot-image-wrapper">
-                    <img
-                      src={getImage(bike.images || bike.image)}
-                      alt={getTitle(bike)}
-                      className="bike-hotspot-card-image"
-                      loading="lazy"
-                      onError={(event) => {
-                        event.currentTarget.src =
-                          "/images/bike-placeholder.png";
-                      }}
-                    />
-
-                    {bike.isDemo && (
-                      <span className="bike-hotspot-demo-badge">
-                        Demo
-                      </span>
+                  <div className="featured-vehicle-image">
+                    {image ? (
+                      <img
+                        src={image}
+                        alt={title}
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <div className="featured-image-placeholder">
+                        No Image Available
+                      </div>
                     )}
+
+                    <span className="supreme-listing-badge">
+                      Hotspot Ad
+                    </span>
                   </div>
 
-                  <div className="bike-hotspot-card-content">
-                    <h3 className="bike-hotspot-bike-title">
-                      {getTitle(bike)}
-                    </h3>
+                  <div className="featured-vehicle-content">
+                    <h3>{title}</h3>
 
-                    <div className="bike-hotspot-price-row">
-                      <span className="bike-hotspot-price">
-                        {formatPrice(price)}
-                      </span>
+                    <p className="featured-vehicle-variant">
+                      {year || ""}
+                      {year && bike.fuel_type ? " | " : ""}
+                      {bike.fuel_type || ""}
+                    </p>
+
+                    <div className="featured-vehicle-price">
+                      {formatPrice(price)}
                     </div>
 
-                    <hr className="bike-hotspot-divider" />
+                    <div className="featured-vehicle-details">
+                      <span>📍 {city}</span>
 
-                    <div className="bike-hotspot-specs">
-                      <span>{city}</span>
+                      {year && <span>📅 {year}</span>}
 
-                      <span className="bike-hotspot-spec-divider">
-                        |
-                      </span>
+                      {bike.fuel_type && (
+                        <span>⛽ {bike.fuel_type}</span>
+                      )}
 
-                      <span>
-                        {bike.year || bike.model_year || "N/A"}
-                      </span>
-
-                      <span className="bike-hotspot-spec-divider">
-                        |
-                      </span>
-
-                      <span>
-                        {bike.engine_capacity ||
-                          bike.cc ||
-                          bike.fuel_type ||
-                          "N/A"}
-                      </span>
+                      {engine && <span>🏍️ {engine} CC</span>}
                     </div>
 
                     <Link
                       to={`/listing/sale/${bikeId}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bike-hotspot-arrow-btn"
-                      aria-label={`View ${getTitle(bike)} details in a new tab`}
+                      className="featured-details-btn"
                     >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M7 17L17 7M17 7H7M17 7V17"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
+                      View Details <span>→</span>
                     </Link>
                   </div>
                 </article>
               );
             })}
           </div>
+        ) : (
+          <div className="featured-vehicles-state">
+            <h3>No Hotspot Bikes Available</h3>
+            <p>
+              Hotspot bike advertisements will appear here
+              when available.
+            </p>
+          </div>
         )}
-
-        <div className="bike-hotspot-footer">
-          <Link
-            to="/listing?vehicle_type=bike&promotion_plan=hotspot"
-            className="bike-hotspot-see-all-btn"
-          >
-            See All Bike Hotspot Ads
-          </Link>
-        </div>
 
       </div>
     </section>

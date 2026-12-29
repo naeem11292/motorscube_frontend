@@ -4,13 +4,9 @@ import "./BikeBrands.css";
 
 const brands = [
   { name: "Honda", logo: "https://cdn.simpleicons.org/honda/111111" },
-  { name: "Yamaha", logo: "https://cdn.simpleicons.org/yamaha/111111" },
+  { name: "Yamaha", logo: null },
   { name: "Suzuki", logo: "https://cdn.simpleicons.org/suzuki/111111" },
-  { name: "Kawasaki", logo: "https://cdn.simpleicons.org/kawasaki/111111" },
-  { name: "Benelli", logo: null },
-  { name: "Road Prince", logo: null },
-  { name: "United", logo: null },
-  { name: "Super Power", logo: null },
+  { name: "Kawasaki", logo: null },
 ];
 
 function BikeBrands() {
@@ -43,7 +39,9 @@ function BikeBrands() {
               onClick={() => handleBrandClick(brand.name)}
               type="button"
             >
-              <span className="bike-brand-label">{brand.name}</span>
+              <span className="bike-brand-label">
+                {brand.name}
+              </span>
 
               <div className="bike-brand-logo">
                 {brand.logo && (
@@ -60,7 +58,9 @@ function BikeBrands() {
 
                 <span
                   className="bike-brand-fallback"
-                  style={{ display: brand.logo ? "none" : "block" }}
+                  style={{
+                    display: brand.logo ? "none" : "block",
+                  }}
                 >
                   {brand.name}
                 </span>

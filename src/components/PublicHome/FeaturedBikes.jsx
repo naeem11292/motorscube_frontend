@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAllListings } from "../../api/listing.api";
-import "./FeaturedVehicles.css";
+import "../../styles/promoted-cards-common.css";
 
 const API_BASE = "http://localhost:5000";
 

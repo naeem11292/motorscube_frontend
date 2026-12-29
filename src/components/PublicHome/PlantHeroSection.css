@@ -1,9 +1,9 @@
 
 .plant-condition-selector {
   display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 20px 0;
+  justify-content: flex-start;
+  gap: 20px;
+  margin: 30px 0;
   flex-wrap: wrap;
 }
 

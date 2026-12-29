@@ -34,6 +34,7 @@ function MachineryHeroSection() {
   const [model, setModel] = useState("");
   const [version, setVersion] = useState("");
   const [city, setCity] = useState("");
+  const [condition, setCondition] = useState("New");
 
   const [loadingMakes, setLoadingMakes] = useState(true);
   const [loadingModels, setLoadingModels] = useState(false);
@@ -56,13 +57,10 @@ function MachineryHeroSection() {
           },
         });
 
-        console.log("Machinery Makes API:", response.data);
-
         const rows = getRows(response, "makes");
 
         const machineryMakes = rows.filter((item) => {
           const type = String(item.vehicle_type || "").toLowerCase();
-
           return !type || type === "machinery";
         });
 
@@ -114,8 +112,6 @@ function MachineryHeroSection() {
             vehicle_type: "machinery",
           },
         });
-
-        console.log("Machinery Models API:", response.data);
 
         const rows = getRows(response, "models");
 
@@ -175,11 +171,7 @@ function MachineryHeroSection() {
         setLoadingVersions(true);
         setVersions([]);
 
-        const response = await api.get(
-          `/version/model/${model}`
-        );
-
-        console.log("Machinery Versions API:", response.data);
+        const response = await api.get(`/version/model/${model}`);
 
         const rows = getRows(response, "versions");
 
@@ -224,6 +216,7 @@ function MachineryHeroSection() {
     const params = new URLSearchParams();
 
     params.set("vehicle_type", "machinery");
+    params.set("condition", condition.toLowerCase());
 
     const selectedMake = makes.find(
       (item) =>
@@ -268,11 +261,13 @@ function MachineryHeroSection() {
       <div className="machinery-hero-overlay">
         <div className="machinery-hero-container">
 
+          {/* Brand */}
           <div className="machinery-hero-brand">
             <span className="machinery-hero-brand-icon">M</span>
             <span>MOTORSCUBE</span>
           </div>
 
+          {/* Heading */}
           <div className="machinery-hero-heading">
             <span className="machinery-hero-eyebrow">
               WELCOME TO MOTORSCUBE
@@ -287,6 +282,7 @@ function MachineryHeroSection() {
             </p>
           </div>
 
+          {/* Machinery Search */}
           <div className="machinery-search-panel">
 
             <div className="machinery-search-title">
@@ -296,9 +292,25 @@ function MachineryHeroSection() {
               </div>
             </div>
 
+            {/* Condition */}
+            <div className="car-condition-options">
+              {["New", "Used", "Re-Conditioned"].map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className={`car-condition-btn ${
+                    condition === item ? "active" : ""
+                  }`}
+                  onClick={() => setCondition(item)}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+
+            {/* Search Fields */}
             <div className="machinery-search-fields">
 
-              {/* MACHINERY MAKE */}
               <label>
                 Machinery Make
 
@@ -329,7 +341,6 @@ function MachineryHeroSection() {
                 </select>
               </label>
 
-              {/* MACHINERY MODEL */}
               <label>
                 Machinery Model
 
@@ -362,7 +373,6 @@ function MachineryHeroSection() {
                 </select>
               </label>
 
-              {/* MACHINERY VERSION */}
               <label>
                 Version
 
@@ -392,7 +402,6 @@ function MachineryHeroSection() {
                 </select>
               </label>
 
-              {/* CITY */}
               <label>
                 City
 
@@ -411,10 +420,7 @@ function MachineryHeroSection() {
                 </select>
               </label>
 
-              <button
-                type="button"
-                onClick={handleSearch}
-              >
+              <button type="button" onClick={handleSearch}>
                 Search Machinery <span>→</span>
               </button>
 

@@ -1,5 +1,5 @@
 
-import "../../components/PublicHome/PlantHeroSection";
+
 
 function SellYourPlantSection() {
   return (
