@@ -1,0 +1,206 @@
+
+.shared-buy-ease-section {
+  width: 100%;
+  min-height: 848px;
+  padding: 25px 83px 60px;
+  background: #fff;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.shared-buy-ease-container {
+  width: 100%;
+  max-width: 1838px;
+  margin: 0 auto;
+}
+
+.shared-buy-ease-header {
+  margin-bottom: 45px;
+}
+
+.shared-buy-ease-label {
+  display: block;
+  color: #0872fe;
+  font-size: 22.33px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 1px;
+}
+
+.shared-buy-ease-title {
+  margin: 0;
+  color: #010101;
+  font-size: 40.33px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.shared-buy-ease-subtitle {
+  max-width: 1102px;
+  margin: 8px 0 0 3px;
+  color: #333;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.shared-buy-ease-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.shared-buy-ease-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 387px;
+}
+
+.shared-buy-ease-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  margin: 0 0 26px 5px;
+  overflow: visible;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 25.4px #dd010142;
+  transform: rotate(-12.61deg);
+}
+
+.shared-buy-ease-image {
+  width: 88px;
+  height: 92px;
+  object-fit: contain;
+  transform: rotate(12.61deg);
+}
+
+.shared-buy-ease-top-line,
+.shared-buy-ease-bottom-line {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.36);
+}
+
+.shared-buy-ease-top-line {
+  transform: translateY(-20px);
+}
+
+.shared-buy-ease-card-title {
+  margin: 45px 22px 12px;
+  color: #111;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.shared-buy-ease-card-description {
+  margin: 0 22px 20px;
+  color: #333;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.shared-buy-ease-bottom-line {
+  margin-top: auto;
+}
+
+@media (max-width: 1200px) {
+  .shared-buy-ease-section {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .shared-buy-ease-grid {
+    gap: 25px;
+  }
+
+  .shared-buy-ease-card-title {
+    font-size: 23px;
+  }
+
+  .shared-buy-ease-card-description {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .shared-buy-ease-section {
+    min-height: auto;
+    padding: 25px 22px 45px;
+  }
+
+  .shared-buy-ease-header {
+    margin-bottom: 30px;
+  }
+
+  .shared-buy-ease-label {
+    font-size: 19px;
+  }
+
+  .shared-buy-ease-title {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .shared-buy-ease-subtitle {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .shared-buy-ease-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .shared-buy-ease-card {
+    min-height: 360px;
+  }
+
+  .shared-buy-ease-card-title {
+    margin-top: 45px;
+    font-size: 23px;
+  }
+
+  .shared-buy-ease-card-description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shared-buy-ease-section {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .shared-buy-ease-title {
+    font-size: 27px;
+  }
+
+  .shared-buy-ease-subtitle {
+    font-size: 16px;
+  }
+
+  .shared-buy-ease-icon-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  .shared-buy-ease-image {
+    width: 88px;
+    height: 88px;
+  }
+
+  .shared-buy-ease-card-title {
+    font-size: 21px;
+  }
+
+  .shared-buy-ease-card-description {
+    font-size: 16px;
+  }
+}

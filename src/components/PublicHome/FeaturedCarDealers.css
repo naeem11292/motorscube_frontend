@@ -114,19 +114,78 @@
 }
 
 /* =========================================
-   DEALER CARDS GRID
+   DEALER CARDS HORIZONTAL SLIDER
 ========================================= */
 
 .featured-car-dealers-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  grid-auto-flow: column;
+  grid-auto-columns: 300px;
+
   gap: 22px;
   margin-top: 45px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+
+  scrollbar-width: none;
+  padding-bottom: 10px;
+}
+
+.featured-car-dealers-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-car-dealers-grid .featured-car-dealer-card {
+  width: 300px;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* =========================================
+   SLIDER ARROWS
+========================================= */
+
+.featured-car-dealers-slider-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.featured-car-dealers-slider-arrow {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #0872FE;
+  color: #FFFFFF;
+
+  font-size: 23px;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.featured-car-dealers-slider-arrow:hover {
+  background: #0559c7;
+  transform: scale(1.08);
 }
 
 /* =========================================
    DEALER CARD
+   ORIGINAL DESIGN PRESERVED
 ========================================= */
 
 .featured-car-dealer-card {
@@ -134,9 +193,9 @@
   background-size: cover;
   background-repeat: no-repeat;
 
-  width: 100%;
+  width: 300px;
   min-width: 0;
-  height: 250px;
+  height: 200px;
 
   box-sizing: border-box;
   padding: 20px;
@@ -311,7 +370,7 @@
   }
 
   .featured-car-dealers-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: 300px;
     gap: 18px;
     margin-top: 35px;
   }
@@ -339,12 +398,13 @@
   }
 
   .featured-car-dealers-grid {
-    grid-template-columns: 1fr;
+    grid-auto-columns: minmax(0, 1fr);
     gap: 16px;
     margin-top: 28px;
   }
 
   .featured-car-dealer-card {
+    width: 100%;
     max-width: 360px;
     height: 235px;
     margin: 0 auto;

@@ -19,6 +19,7 @@
   width: 100%;
   max-width: 1250px;
   margin: 0 auto;
+  position: relative;
 }
 
 /* =========================================
@@ -162,10 +163,7 @@
   letter-spacing: 0.5px;
 }
 
-.supreme-listing-badge {
-  background: #d71920;
-}
-
+.supreme-listing-badge,
 .hotspot-listing-badge {
   background: #d71920;
 }
@@ -334,5 +332,390 @@
 
   .featured-vehicle-content {
     padding: 15px;
+  }
+}
+
+/* =========================================
+   FEATURED HOTSPOT VEHICLES
+========================================= */
+
+.featured-vehicles {
+  padding: 75px 6%;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.featured-vehicles .public-section-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.featured-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.featured-vehicles .public-section-heading span {
+  color: #d71920;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.featured-vehicles .public-section-heading h2 {
+  color: #17202d;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 9px 0;
+}
+
+.featured-vehicles .public-section-heading p {
+  color: #777f8b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.view-all-vehicles {
+  color: #d71920;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 5px;
+  transition: color 0.2s ease;
+}
+
+.view-all-vehicles:hover {
+  color: #a80f15;
+}
+
+/* =========================================
+   VEHICLE HORIZONTAL SLIDER
+========================================= */
+
+.featured-vehicle-slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 50px) / 3);
+  gap: 25px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 0 10px;
+}
+
+.featured-vehicle-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-vehicle-slider .featured-vehicle-card {
+  width: 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* =========================================
+   VEHICLE CARD
+========================================= */
+
+.featured-vehicle-card {
+  background: #ffffff;
+  border: 1px solid #e9ebef;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.featured-vehicle-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+/* =========================================
+   VEHICLE IMAGE
+========================================= */
+
+.featured-vehicle-image {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: #f1f2f4;
+}
+
+.featured-vehicle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.featured-vehicle-card:hover .featured-vehicle-image img {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   HOTSPOT BADGE
+========================================= */
+
+.hotspot-listing-badge {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: #d71920;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* SUPREME BADGE */
+
+.supreme-listing-badge {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: #d71920;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* BACKWARD COMPATIBILITY */
+
+.demo-listing-badge {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: #ffffff;
+  color: #d71920;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   VEHICLE CONTENT
+========================================= */
+
+.featured-vehicle-content {
+  padding: 20px;
+}
+
+.featured-vehicle-content h3 {
+  color: #17202d;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.featured-vehicle-variant {
+  color: #858b95;
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+/* =========================================
+   PRICE
+========================================= */
+
+.featured-vehicle-price {
+  color: #d71920;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+/* =========================================
+   VEHICLE DETAILS
+========================================= */
+
+.featured-vehicle-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 0;
+  border-top: 1px solid #eceef1;
+  border-bottom: 1px solid #eceef1;
+}
+
+.featured-vehicle-details span {
+  color: #626b78;
+  font-size: 11px;
+}
+
+/* =========================================
+   VIEW DETAILS BUTTON
+========================================= */
+
+.featured-details-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 17px;
+  padding: 12px 15px;
+  border: 1px solid #d71920;
+  border-radius: 6px;
+  color: #d71920;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.featured-details-btn:hover {
+  background: #d71920;
+  color: #ffffff;
+}
+
+/* =========================================
+   LOADING / EMPTY STATE
+========================================= */
+
+.featured-vehicles-status,
+.featured-vehicles-state {
+  width: 100%;
+  padding: 35px 20px;
+  text-align: center;
+  color: #777f8b;
+  font-size: 14px;
+  background: #f8f9fb;
+  border: 1px solid #e9ebef;
+  border-radius: 10px;
+}
+
+.featured-vehicles-state h3 {
+  color: #17202d;
+  margin: 0 0 8px;
+}
+
+.featured-vehicles-state p {
+  margin: 0;
+}
+
+.featured-vehicles-loading {
+  text-align: center;
+  color: #777f8b;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+/* =========================================
+   SLIDER CONTROLS
+   ARROWS CENTERED ON CARDS
+========================================= */
+
+.featured-slider-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transform: translateY(-50%);
+  margin-top: 0;
+  padding: 0 10px;
+
+  pointer-events: none;
+}
+
+.featured-slider-arrow {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+  background: #d71920;
+  color: #ffffff;
+
+  font-size: 23px;
+  cursor: pointer;
+
+  pointer-events: auto;
+  transition: background 0.2s ease, transform 0.2s ease;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.featured-slider-arrow:hover {
+  background: #a90f15;
+  transform: scale(1.08);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .featured-vehicle-slider {
+    grid-auto-columns: calc((100% - 25px) / 2);
+  }
+
+  .featured-slider-controls {
+    padding: 0 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .featured-vehicles {
+    padding: 50px 5%;
+  }
+
+  .featured-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .featured-vehicles .public-section-heading h2 {
+    font-size: 26px;
+  }
+
+  .featured-vehicle-slider {
+    grid-auto-columns: 100%;
+    gap: 16px;
+  }
+
+  .featured-vehicle-image {
+    height: 210px;
+  }
+
+  .featured-slider-controls {
+    padding: 0 2px;
+  }
+
+  .featured-slider-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
   }
 }

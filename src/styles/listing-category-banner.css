@@ -1,0 +1,85 @@
+
+.listing-category-banner {
+  width: 100%;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30px;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 12px;
+}
+
+.listing-category-banner-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 50px;
+  position: relative;
+  z-index: 1;
+  color: #ffffff;
+}
+
+.listing-category-banner-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.listing-category-banner-content h1 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.listing-category-banner-content p {
+  max-width: 550px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .listing-category-banner {
+    min-height: 230px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+  }
+
+  .listing-category-banner-content {
+    padding: 30px 22px;
+  }
+
+  .listing-category-banner-content h1 {
+    font-size: 30px;
+  }
+
+  .listing-category-banner-content p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .listing-category-banner {
+    min-height: 200px;
+  }
+
+  .listing-category-banner-content {
+    padding: 25px 18px;
+  }
+
+  .listing-category-banner-content h1 {
+    font-size: 25px;
+  }
+}

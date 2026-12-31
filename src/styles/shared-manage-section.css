@@ -1,0 +1,182 @@
+
+.shared-manage-section {
+  width: 100%;
+  min-height: 848px;
+  padding: 25px 4.5% 60px;
+  background: #fff;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.shared-manage-container {
+  width: 100%;
+  max-width: 1838px;
+  margin: 0 auto;
+}
+
+.shared-manage-header {
+  margin-bottom: 45px;
+}
+
+.shared-manage-label {
+  display: block;
+  color: #0872fe;
+  font-size: 22.33px;
+  font-weight: 500;
+  line-height: 2.1;
+  letter-spacing: 1px;
+}
+
+.shared-manage-header h2 {
+  margin: 5px 0 0;
+  color: #010101;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.shared-manage-header > p {
+  max-width: 1269px;
+  margin: 0;
+  color: #333;
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.shared-manage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 45px;
+}
+
+.shared-manage-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 387px;
+  padding-left: 22px;
+  box-sizing: border-box;
+}
+
+.shared-manage-icon {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 77px;
+}
+
+.shared-manage-icon-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 152px;
+}
+
+.shared-manage-icon-placeholder span {
+  font-size: 100px;
+  line-height: 1;
+}
+
+.shared-manage-divider {
+  width: calc(100% + 22px);
+  height: 1px;
+  margin-left: -22px;
+  background: rgba(0, 0, 0, 0.36);
+}
+
+.shared-manage-card h2 {
+  margin: 30px 0 0;
+  color: #111;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.shared-manage-card > p {
+  max-width: 490px;
+  margin: 12px 0 70px;
+  color: #333;
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.shared-manage-bottom-divider {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.36);
+  transform: -2000px;
+}
+
+@media (max-width: 1200px) {
+  .shared-manage-grid {
+    gap: 20px;
+  }
+
+  .shared-manage-card h3 {
+    font-size: 21px;
+  }
+
+  .shared-manage-card > p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .shared-manage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shared-manage-card {
+    max-width: 531px;
+  }
+}
+
+@media (max-width: 768px) {
+  .shared-manage-section {
+    min-height: auto;
+    padding: 35px 20px 50px;
+  }
+
+  .shared-manage-header h2 {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .shared-manage-header > p {
+    font-size: 17px;
+  }
+
+  .shared-manage-card {
+    min-height: 350px;
+  }
+
+  .shared-manage-card h3 {
+    margin-top: 35px;
+    font-size: 23px;
+  }
+
+  .shared-manage-card > p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shared-manage-label {
+    font-size: 19px;
+  }
+
+  .shared-manage-header h2 {
+    font-size: 28px;
+  }
+
+  .shared-manage-icon-placeholder span {
+    font-size: 85px;
+  }
+}

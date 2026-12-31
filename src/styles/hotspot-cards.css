@@ -1,0 +1,341 @@
+
+/* =========================================
+   HOTSPOT CARDS SECTION
+========================================= */
+
+.hotspot-cards-section {
+  width: 100%;
+  padding: 75px 6%;
+  background: #ffffff;
+  font-family: "Poppins", sans-serif;
+}
+
+.hotspot-cards-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.hotspot-cards-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.hotspot-cards-heading-text > span {
+  color: #d71920;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.hotspot-cards-heading h2 {
+  color: #17202d;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 9px 0;
+}
+
+.hotspot-cards-heading p {
+  color: #777f8b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.hotspot-cards-view-all {
+  color: #d71920;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 5px;
+  transition: color 0.2s ease;
+}
+
+.hotspot-cards-view-all:hover {
+  color: #a80f15;
+}
+
+/* =========================================
+   SLIDER
+========================================= */
+
+.hotspot-cards-slider-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.hotspot-cards-slider {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 50px) / 3);
+  gap: 25px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 0 10px;
+}
+
+.hotspot-cards-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.hotspot-card {
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e9ebef;
+  border-radius: 12px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hotspot-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+}
+
+/* =========================================
+   IMAGE
+========================================= */
+
+.hotspot-card-image {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  background: #f1f2f4;
+}
+
+.hotspot-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.hotspot-card:hover .hotspot-card-image img {
+  transform: scale(1.05);
+}
+
+.hotspot-card-image-placeholder {
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  color: #858b95;
+  font-size: 13px;
+  background: #f1f2f4;
+}
+
+/* =========================================
+   BADGE
+========================================= */
+
+.hotspot-card-badge {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: #d71920;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.hotspot-card-content {
+  padding: 20px;
+}
+
+.hotspot-card-content h3 {
+  color: #17202d;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.hotspot-card-variant {
+  color: #858b95;
+  font-size: 12px;
+  margin: 0 0 15px;
+}
+
+.hotspot-card-price {
+  color: #d71920;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+.hotspot-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 13px 0;
+  border-top: 1px solid #eceef1;
+  border-bottom: 1px solid #eceef1;
+}
+
+.hotspot-card-details span {
+  color: #626b78;
+  font-size: 11px;
+}
+
+/* =========================================
+   VIEW DETAILS
+========================================= */
+
+.hotspot-card-details-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 17px;
+  padding: 12px 15px;
+  border: 1px solid #d71920;
+  border-radius: 6px;
+  background: transparent;
+  color: #d71920;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.hotspot-card-details-btn:hover {
+  background: #d71920;
+  color: #ffffff;
+}
+
+/* =========================================
+   SLIDER ARROWS
+========================================= */
+
+.hotspot-cards-slider-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hotspot-cards-slider-controls button {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #d71920;
+  color: #ffffff;
+  font-size: 23px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: 0.2s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hotspot-cards-slider-controls button:hover {
+  background: #a90f15;
+  transform: scale(1.08);
+}
+
+/* =========================================
+   EMPTY / LOADING
+========================================= */
+
+.hotspot-cards-status {
+  width: 100%;
+  padding: 35px 20px;
+  text-align: center;
+  color: #777f8b;
+  font-size: 14px;
+  background: #f8f9fb;
+  border: 1px solid #e9ebef;
+  border-radius: 10px;
+}
+
+.hotspot-cards-status h3 {
+  color: #17202d;
+  margin: 0 0 8px;
+}
+
+.hotspot-cards-status p {
+  margin: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .hotspot-cards-slider {
+    grid-auto-columns: calc((100% - 25px) / 2);
+  }
+
+  .hotspot-cards-slider-controls {
+    padding: 0 5px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .hotspot-cards-section {
+    padding: 50px 5%;
+  }
+
+  .hotspot-cards-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hotspot-cards-heading h2 {
+    font-size: 26px;
+  }
+
+  .hotspot-cards-slider {
+    grid-auto-columns: 100%;
+    gap: 20px;
+  }
+
+  .hotspot-card-image {
+    height: 210px;
+  }
+
+  .hotspot-cards-slider-controls {
+    padding: 0 2px;
+  }
+
+  .hotspot-cards-slider-controls button {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+}

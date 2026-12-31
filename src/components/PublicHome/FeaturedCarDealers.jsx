@@ -1,29 +1,32 @@
-import React, { useEffect, useState } from "react";
+
+import React, { useEffect, useRef, useState } from "react";
 import "./FeaturedCarDealers.css";
 import featuredDealersBg from "../../assets/Featured-Dealers/featured-dealers-bg.png";
 import { getPublicDealerships } from "../../api/dealership.api";
-// =========================================
-// BACKEND URL
-// =========================================
+
 const API_BASE = (
   import.meta.env.VITE_API_URL ||
   "http://localhost:5000/api/v1"
 ).replace(/\/api\/v1\/?$/, "");
+
+const MAX_FEATURED_DEALERS = 9;
+const VISIBLE_DEALERS = 3;
+
 // =========================================
 // GET IMAGE URL
 // =========================================
+
 const getImageUrl = (imagePath) => {
   if (!imagePath || typeof imagePath !== "string") {
     return "";
   }
-  
+
   const cleanPath = imagePath.trim();
 
   if (/^https?:\/\//i.test(cleanPath)) {
     return cleanPath;
   }
 
-  // Absolute Windows filesystem paths cannot be used by browsers.
   if (/^[a-zA-Z]:[\\/]/.test(cleanPath)) {
     console.error("Invalid filesystem image path:", cleanPath);
     return "";
@@ -142,6 +145,8 @@ function FeaturedCarDealers() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const sliderRef = useRef(null);
+
   useEffect(() => {
     let isMounted = true;
 
@@ -163,8 +168,13 @@ function FeaturedCarDealers() {
           [];
 
         const realDealerships = Array.isArray(dealershipData)
-          ? dealershipData
+          ? dealershipData.slice(0, MAX_FEATURED_DEALERS)
           : [];
+
+        console.log(
+          "Featured car dealership records:",
+          realDealerships
+        );
 
         if (isMounted) {
           setDealers(realDealerships);
@@ -174,7 +184,9 @@ function FeaturedCarDealers() {
 
         if (isMounted) {
           setDealers([]);
-          setError("Unable to load dealerships. Please try again later.");
+          setError(
+            "Unable to load dealerships. Please try again later."
+          );
         }
       } finally {
         if (isMounted) {
@@ -190,8 +202,40 @@ function FeaturedCarDealers() {
     };
   }, []);
 
+  // Keep the first dealership in its original featured position.
   const featuredDealer = dealers[0];
-  const otherDealers = dealers.slice(1, 4);
+
+  // Remaining dealerships go into the horizontal slider.
+  const otherDealers = dealers.slice(1, MAX_FEATURED_DEALERS);
+
+  // =========================================
+  // SLIDER CONTROLS
+  // =========================================
+
+  const scrollSlider = (direction) => {
+    const slider = sliderRef.current;
+
+    if (!slider) return;
+
+    const firstCard = slider.querySelector(
+      ".featured-car-dealer-card"
+    );
+
+    if (!firstCard) return;
+
+    const cardWidth = firstCard.getBoundingClientRect().width;
+
+    const sliderStyles = window.getComputedStyle(slider);
+    const gap = parseFloat(sliderStyles.columnGap) || 22;
+
+    slider.scrollBy({
+      left:
+        direction *
+        (cardWidth + gap) *
+        VISIBLE_DEALERS,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <section
@@ -209,6 +253,7 @@ function FeaturedCarDealers() {
       <div className="featured-car-dealers-overlay">
         <div className="featured-car-dealers-container">
 
+          {/* TOP AREA */}
           <div className="featured-car-dealers-top">
 
             {loading ? (
@@ -252,15 +297,48 @@ function FeaturedCarDealers() {
 
           </div>
 
-          {!loading && otherDealers.length > 0 && (
-            <div className="featured-car-dealers-grid">
-              {otherDealers.map((dealer) => (
-                <CarDealerCard
-                  key={dealer.id || dealer.dealership_id}
-                  dealer={dealer}
-                />
-              ))}
-            </div>
+          {/* DEALERSHIP HORIZONTAL SLIDER */}
+          {!loading && !error && otherDealers.length > 0 && (
+            <>
+              <div
+                className="featured-car-dealers-grid"
+                ref={sliderRef}
+              >
+                {otherDealers.map((dealer) => (
+                  <CarDealerCard
+                    key={
+                      dealer.id ||
+                      dealer.dealership_id ||
+                      dealer.business_id
+                    }
+                    dealer={dealer}
+                  />
+                ))}
+              </div>
+
+              {/* SLIDER ARROWS */}
+              {otherDealers.length > VISIBLE_DEALERS && (
+                <div className="featured-car-dealers-slider-controls">
+                  <button
+                    type="button"
+                    className="featured-car-dealers-slider-arrow"
+                    onClick={() => scrollSlider(-1)}
+                    aria-label="Previous dealerships"
+                  >
+                    &#8592;
+                  </button>
+
+                  <button
+                    type="button"
+                    className="featured-car-dealers-slider-arrow"
+                    onClick={() => scrollSlider(1)}
+                    aria-label="Next dealerships"
+                  >
+                    &#8594;
+                  </button>
+                </div>
+              )}
+            </>
           )}
 
         </div>

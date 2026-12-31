@@ -1,0 +1,198 @@
+
+.shared-sell-clicks-section {
+  width: 100%;
+  min-height: 848px;
+  padding: 25px 83px 60px;
+  background: #fff;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.shared-sell-clicks-container {
+  width: 100%;
+  max-width: 1838px;
+  margin: 0 auto;
+}
+
+.shared-sell-clicks-header {
+  margin-bottom: 45px;
+}
+
+.shared-sell-clicks-label {
+  display: block;
+  color: #0872fe;
+  font-size: 22.33px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 1px;
+}
+
+.shared-sell-clicks-title {
+  margin: 0 0 5px;
+  color: #010101;
+  font-size: 35.33px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.shared-sell-clicks-subtitle {
+  max-width: 1150px;
+  margin: 0;
+  color: #333;
+  font-size: 20px;
+  line-height: 1.65;
+}
+
+.shared-sell-clicks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  margin-top: 55px;
+}
+
+.shared-sell-clicks-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 387px;
+}
+
+.shared-sell-clicks-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 125px;
+  height: 110px;
+  margin: 0 0 26px 5px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 0 25.4px #dd010142;
+  transform: rotate(-12.61deg);
+}
+
+.shared-sell-clicks-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  transform: rotate(12.61deg);
+}
+
+.shared-sell-clicks-top-line,
+.shared-sell-clicks-bottom-line {
+  width: 100%;
+  height: 1px;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.36);
+}
+
+.shared-sell-clicks-card-title {
+  margin: 45px 22px 12px;
+  color: #111;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.shared-sell-clicks-card-description {
+  flex: 1;
+  margin: 0 22px 20px;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+@media (max-width: 1200px) {
+  .shared-sell-clicks-section {
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .shared-sell-clicks-grid {
+    gap: 25px;
+  }
+
+  .shared-sell-clicks-card-title {
+    font-size: 22px;
+  }
+
+  .shared-sell-clicks-card-description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  .shared-sell-clicks-section {
+    min-height: auto;
+    padding: 30px 20px 45px;
+  }
+
+  .shared-sell-clicks-header {
+    margin-bottom: 30px;
+  }
+
+  .shared-sell-clicks-label {
+    font-size: 18px;
+  }
+
+  .shared-sell-clicks-title {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .shared-sell-clicks-subtitle {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .shared-sell-clicks-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 35px;
+  }
+
+  .shared-sell-clicks-card {
+    min-height: 350px;
+  }
+
+  .shared-sell-clicks-card-title {
+    margin-top: 45px;
+    font-size: 22px;
+  }
+
+  .shared-sell-clicks-card-description {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shared-sell-clicks-section {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .shared-sell-clicks-title {
+    font-size: 26px;
+  }
+
+  .shared-sell-clicks-subtitle {
+    font-size: 15px;
+  }
+
+  .shared-sell-clicks-icon-container {
+    width: 110px;
+    height: 112px;
+  }
+
+  .shared-sell-clicks-image {
+    width: 90px;
+    height: 90px;
+  }
+
+  .shared-sell-clicks-card-title {
+    font-size: 20px;
+  }
+
+  .shared-sell-clicks-card-description {
+    font-size: 16px;
+  }
+}

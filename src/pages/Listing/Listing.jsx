@@ -7,7 +7,7 @@ import { getAllListings } from "../../api/listing.api";
 import FeaturedDealerships from "../../components/Dealership/FeaturedDealerships";
 import MoreFilters from "./MoreFilters";
 import "./Listing.css";
-
+import ListingCategoryBanner from "./ListingCategoryBanner";
 const API_BASE = "http://localhost:5000";
 const ITEMS_PER_PAGE = 25;
 const ADS_INTERVAL = 7;
@@ -1509,7 +1509,10 @@ const renderVehicleCard = (item) => {
   return (
     <main className="listing-page">
       {/* GENERAL HERO - LOGGED-IN USERS ONLY */}
-      {!isBrandPage && !isPromotionPage && isLoggedIn && (
+      {!isBrandPage &&
+  !isPromotionPage &&
+  !selectedVehicleType &&
+  isLoggedIn && (
         <section className="listing-hero">
           <div className="listing-hero-overlay">
             <div className="listing-hero-content">
@@ -1548,6 +1551,12 @@ const renderVehicleCard = (item) => {
         className="listing-main-section"
         id="vehicle-listings"
       >
+        {/* CATEGORY HERO BANNER */}
+{!isBrandPage && selectedVehicleType && (
+  <ListingCategoryBanner
+    vehicleType={selectedVehicleType}
+  />
+)}
         {/* BRAND HEADER */}
         {isLoggedIn && isBrandPage ? (
           <div className="listing-brand-header">
