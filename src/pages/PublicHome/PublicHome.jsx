@@ -14,6 +14,7 @@ import SharedManageSection from "../../components/PublicHome/SharedManageSection
 import SharedSellOnClicks from "../../components/PublicHome/SharedSellOnClicks";
 import { sharedHomeContent } from "../../components/PublicHome/sharedHomeContent";
 import CategoryFeaturedDealers from "../../components/PublicHome/CategoryFeaturedDealers";
+import CategorySellSection from "../../components/PublicHome/CategorySellSection";
 
 // REUSABLE SUPREME, HOTSPOT, BRANDS AND HERO
 import SupremeCards from "../../components/PublicHome/SupremeCards";
@@ -21,20 +22,16 @@ import HotspotCards from "../../components/PublicHome/HotspotCards";
 import CategoryBrands from "../../components/PublicHome/CategoryBrands";
 import CategoryHeroSection from "../../components/PublicHome/CategoryHeroSection";
 
-// CARS
-import SellYourCarSection from "../../components/PublicHome/SellYourCarSection";
+// CARS ACCESSORIES
 import BuyAccessories from "../../components/PublicHome/BuyAccessories";
 
-// BIKES
-import SellYourBikeSection from "../../components/PublicHome/SellYourBikeSection";
+// BIKES ACCESSORIES
 import BuyBikeAccessories from "../../components/PublicHome/BuyBikeAccessories";
 
-// PLANTS
-import SellYourPlantSection from "../../components/PublicHome/SellYourPlantSection";
+// PLANTS ACCESSORIES
 import BuyPlants from "../../components/PublicHome/BuyPlants";
 
-// MACHINERY
-import SellYourMachinerySection from "../../components/PublicHome/SellYourMachinerySection";
+// MACHINERY ACCESSORIES
 import MachineryAccessories from "../../components/PublicHome/MachineryAccessories";
 
 // COMMERCIAL ACCESSORIES
@@ -76,7 +73,7 @@ function PublicHome() {
 
             <CategoryBrands vehicleType="car" />
 
-            <SellYourCarSection />
+            <CategorySellSection vehicleType="car" />
 
             <HotspotCards vehicleType="car" />
 
@@ -99,7 +96,7 @@ function PublicHome() {
 
             <CategoryBrands vehicleType="bike" />
 
-            <SellYourBikeSection />
+            <CategorySellSection vehicleType="bike" />
 
             <HotspotCards vehicleType="bike" />
 
@@ -121,6 +118,8 @@ function PublicHome() {
             <SupremeCards vehicleType="commercial" />
 
             <CategoryBrands vehicleType="commercial" />
+
+            <CategorySellSection vehicleType="commercial" />
 
             <HotspotCards vehicleType="commercial" />
 
@@ -145,7 +144,7 @@ function PublicHome() {
 
             <SharedBuyWithEase {...content.buy} />
 
-            <SellYourPlantSection />
+            <CategorySellSection vehicleType="plant" />
 
             <HotspotCards vehicleType="plant" />
 
@@ -166,7 +165,7 @@ function PublicHome() {
 
             <CategoryBrands vehicleType="machinery" />
 
-            <SellYourMachinerySection />
+            <CategorySellSection vehicleType="machinery" />
 
             <HotspotCards vehicleType="machinery" />
 
