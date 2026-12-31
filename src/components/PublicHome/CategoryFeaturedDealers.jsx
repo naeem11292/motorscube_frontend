@@ -1,16 +1,73 @@
-
 import React, { useEffect, useRef, useState } from "react";
-import "./FeaturedCarDealers.css";
+import { useNavigate } from "react-router-dom";
+import "../../styles/category-featured-dealers.css";
 import featuredDealersBg from "../../assets/Featured-Dealers/featured-dealers-bg.png";
 import { getPublicDealerships } from "../../api/dealership.api";
 
 const API_BASE = (
-  import.meta.env.VITE_API_URL ||
-  "http://localhost:5000/api/v1"
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1"
 ).replace(/\/api\/v1\/?$/, "");
 
 const MAX_FEATURED_DEALERS = 9;
-const VISIBLE_DEALERS = 3;
+
+const CATEGORY_CONFIG = {
+  car: {
+    title: "Featured Car Dealers",
+    heading: "Trusted Dealers. Quality Cars.",
+    description:
+      "Explore trusted car dealerships offering quality vehicles, transparent pricing, and a smoother car buying experience.",
+    emptyMessage: "No car dealerships available yet.",
+  },
+  bike: {
+    title: "Featured Bike Dealers",
+    heading: "Trusted Dealers. Quality Bikes.",
+    description:
+      "Explore trusted bike dealerships offering quality motorcycles, transparent pricing, and a smoother buying experience.",
+    emptyMessage: "No bike dealerships available yet.",
+  },
+  commercial: {
+    title: "Featured Commercial Dealers",
+    heading: "Trusted Dealers. Quality Commercial Vehicles.",
+    description:
+      "Explore trusted commercial dealerships offering reliable vehicles and equipment for your business.",
+    emptyMessage: "No commercial dealerships available yet.",
+  },
+  plant: {
+    title: "Featured Plant Dealers",
+    heading: "Trusted Dealers. Quality Plants.",
+    description:
+      "Explore trusted plant dealerships offering quality plants and equipment for your projects.",
+    emptyMessage: "No plant dealerships available yet.",
+  },
+  machinery: {
+    title: "Featured Machinery Dealers",
+    heading: "Trusted Dealers. Quality Machinery.",
+    description:
+      "Explore trusted machinery dealerships offering reliable machinery and equipment for every project.",
+    emptyMessage: "No machinery dealerships available yet.",
+  },
+};
+
+// =========================================
+// NORMALIZE VEHICLE TYPE
+// =========================================
+
+const normalizeVehicleType = (value) => {
+  const type = String(value || "").trim().toLowerCase();
+
+  const aliases = {
+    cars: "car",
+    suv: "car",
+    bikes: "bike",
+    "motorcycle": "bike",
+    "motorcycles": "bike",
+    "commercial vehicles": "commercial",
+    plants: "plant",
+    "heavy machinery": "machinery",
+  };
+
+  return aliases[type] || type;
+};
 
 // =========================================
 // GET IMAGE URL
@@ -39,30 +96,28 @@ const getImageUrl = (imagePath) => {
 // DEALERSHIP CARD
 // =========================================
 
-function CarDealerCard({ dealer }) {
+function DealerCard({ dealer }) {
+  const navigate = useNavigate();
   const [logoError, setLogoError] = useState(false);
-  const [coverError, setCoverError] = useState(false);
 
   const name =
     dealer.business_name ||
     dealer.dealership_name ||
     dealer.company_name ||
     dealer.name ||
-    "Car Dealership";
+    "Dealership";
 
   const logo = getImageUrl(
     dealer.logo ||
-    dealer.logo_url ||
-    dealer.dealership_logo ||
-    dealer.profile_image
+      dealer.logo_url ||
+      dealer.dealership_logo ||
+      dealer.profile_image
   );
 
   const coverPicture = getImageUrl(dealer.cover_picture);
 
   const dealershipId =
-    dealer.id ||
-    dealer.dealership_id ||
-    dealer.business_id;
+    dealer.id || dealer.dealership_id || dealer.business_id;
 
   const openDealer = () => {
     if (!dealershipId) {
@@ -70,16 +125,12 @@ function CarDealerCard({ dealer }) {
       return;
     }
 
-    window.open(
-      `/dealership/${dealershipId}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    navigate(`/dealership/${dealershipId}`);
   };
 
   return (
     <article
-      className="featured-car-dealer-card"
+      className="category-featured-dealer-card"
       onClick={openDealer}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -91,7 +142,7 @@ function CarDealerCard({ dealer }) {
       tabIndex={0}
       aria-label={`View ${name} dealership profile`}
       style={
-        coverPicture && !coverError
+        coverPicture
           ? {
               backgroundImage: `
                 linear-gradient(
@@ -100,22 +151,20 @@ function CarDealerCard({ dealer }) {
                 ),
                 url("${coverPicture}")
               `,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
             }
           : undefined
       }
     >
-      <span className="featured-car-dealer-name">
+      <span className="category-featured-dealer-name">
         {name}
       </span>
 
-      <div className="featured-car-dealer-logo">
+      <div className="category-featured-dealer-logo">
         {logo && !logoError ? (
           <img
             src={logo}
             alt={`${name} logo`}
-            className="featured-car-dealer-image"
+            className="category-featured-dealer-image"
             loading="lazy"
             onError={() => {
               console.error("Dealership logo failed:", logo);
@@ -123,13 +172,13 @@ function CarDealerCard({ dealer }) {
             }}
           />
         ) : (
-          <span className="car-dealer-logo-main">
+          <span className="category-dealer-logo-main">
             {name}
           </span>
         )}
       </div>
 
-      <span className="featured-car-dealer-view">
+      <span className="category-featured-dealer-view">
         View Dealership →
       </span>
     </article>
@@ -137,15 +186,18 @@ function CarDealerCard({ dealer }) {
 }
 
 // =========================================
-// FEATURED CAR DEALERS
+// CATEGORY FEATURED DEALERS
 // =========================================
 
-function FeaturedCarDealers() {
+function CategoryFeaturedDealers({ vehicleType }) {
   const [dealers, setDealers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const sliderRef = useRef(null);
+
+  const category = normalizeVehicleType(vehicleType);
+  const config = CATEGORY_CONFIG[category];
 
   useEffect(() => {
     let isMounted = true;
@@ -157,27 +209,29 @@ function FeaturedCarDealers() {
 
         const response = await getPublicDealerships();
 
-        console.log("Public dealerships API response:", response);
+        const dealershipData = Array.isArray(response?.data)
+          ? response.data
+          : Array.isArray(response?.data?.dealerships)
+            ? response.data.dealerships
+            : Array.isArray(response?.dealerships)
+              ? response.dealerships
+              : [];
 
-        const dealershipData =
-          response?.data?.dealerships ||
-          response?.data?.data?.dealerships ||
-          response?.data?.data ||
-          response?.data ||
-          response?.dealerships ||
-          [];
+        const categoryDealers = dealershipData
+          .filter((dealer) => {
+            const dealerType = normalizeVehicleType(
+              dealer.vehicle_type
+            );
 
-        const realDealerships = Array.isArray(dealershipData)
-          ? dealershipData.slice(0, MAX_FEATURED_DEALERS)
-          : [];
-
-        console.log(
-          "Featured car dealership records:",
-          realDealerships
-        );
+            return (
+              dealerType === category &&
+              String(dealer.post_status || "").toLowerCase() === "active"
+            );
+          })
+          .slice(0, MAX_FEATURED_DEALERS);
 
         if (isMounted) {
-          setDealers(realDealerships);
+          setDealers(categoryDealers);
         }
       } catch (err) {
         console.error("Error fetching public dealerships:", err);
@@ -200,13 +254,10 @@ function FeaturedCarDealers() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [category]);
 
-  // Keep the first dealership in its original featured position.
   const featuredDealer = dealers[0];
-
-  // Remaining dealerships go into the horizontal slider.
-  const otherDealers = dealers.slice(1, MAX_FEATURED_DEALERS);
+  const otherDealers = dealers.slice(1);
 
   // =========================================
   // SLIDER CONTROLS
@@ -217,95 +268,77 @@ function FeaturedCarDealers() {
 
     if (!slider) return;
 
-    const firstCard = slider.querySelector(
-      ".featured-car-dealer-card"
-    );
-
-    if (!firstCard) return;
-
-    const cardWidth = firstCard.getBoundingClientRect().width;
-
-    const sliderStyles = window.getComputedStyle(slider);
-    const gap = parseFloat(sliderStyles.columnGap) || 22;
-
     slider.scrollBy({
-      left:
-        direction *
-        (cardWidth + gap) *
-        VISIBLE_DEALERS,
+      left: direction * slider.clientWidth,
       behavior: "smooth",
     });
   };
 
+  if (!config) {
+    console.error("Invalid dealership vehicle type:", vehicleType);
+    return null;
+  }
+
   return (
     <section
-      className="featured-car-dealers-section"
+      className="category-featured-dealers-section"
       style={{
         backgroundImage: `
           linear-gradient(
             rgba(0, 0, 0, 0.55),
             rgba(0, 0, 0, 0.55)
           ),
-          url(${featuredDealersBg})
+          url("${featuredDealersBg}")
         `,
       }}
     >
-      <div className="featured-car-dealers-overlay">
-        <div className="featured-car-dealers-container">
-
+      <div className="category-featured-dealers-overlay">
+        <div className="category-featured-dealers-container">
           {/* TOP AREA */}
-          <div className="featured-car-dealers-top">
-
+          <div className="category-featured-dealers-top">
             {loading ? (
-              <div className="featured-car-dealers-status">
-                Loading car dealerships...
+              <div className="category-featured-dealers-status">
+                Loading dealerships...
               </div>
             ) : error ? (
-              <div className="featured-car-dealers-status">
+              <div className="category-featured-dealers-status">
                 {error}
               </div>
             ) : featuredDealer ? (
-              <CarDealerCard dealer={featuredDealer} />
+              <DealerCard dealer={featuredDealer} />
             ) : (
-              <div className="featured-car-dealers-status">
-                No car dealerships available yet.
+              <div className="category-featured-dealers-status">
+                {config.emptyMessage}
               </div>
             )}
 
-            <div className="featured-car-dealers-heading">
-              <span className="featured-car-dealers-label">
-                Featured Car Dealers
+            <div className="category-featured-dealers-heading">
+              <span className="category-featured-dealers-label">
+                {config.title}
               </span>
 
-              <h2>
-                Trusted Dealers. Quality Cars.
-              </h2>
+              <h2>{config.heading}</h2>
 
-              <p>
-                Explore trusted car dealerships offering
-                quality vehicles, transparent pricing, and
-                a smoother car buying experience.
-              </p>
+              <p>{config.description}</p>
 
               <a
-                className="browse-car-dealers-btn"
+                className="category-browse-dealers-btn"
                 href="/business/dealerships"
               >
                 Browse All Dealers
               </a>
             </div>
-
           </div>
 
-          {/* DEALERSHIP HORIZONTAL SLIDER */}
+          {/* DEALERSHIP SLIDER */}
           {!loading && !error && otherDealers.length > 0 && (
             <>
               <div
-                className="featured-car-dealers-grid"
+                className="category-featured-dealers-grid"
                 ref={sliderRef}
               >
                 {otherDealers.map((dealer) => (
-                  <CarDealerCard
+                  <DealerCard
                     key={
                       dealer.id ||
                       dealer.dealership_id ||
@@ -317,11 +350,11 @@ function FeaturedCarDealers() {
               </div>
 
               {/* SLIDER ARROWS */}
-              {otherDealers.length > VISIBLE_DEALERS && (
-                <div className="featured-car-dealers-slider-controls">
+              {otherDealers.length > 3 && (
+                <div className="category-featured-dealers-controls">
                   <button
                     type="button"
-                    className="featured-car-dealers-slider-arrow"
+                    className="category-featured-dealers-arrow"
                     onClick={() => scrollSlider(-1)}
                     aria-label="Previous dealerships"
                   >
@@ -330,7 +363,7 @@ function FeaturedCarDealers() {
 
                   <button
                     type="button"
-                    className="featured-car-dealers-slider-arrow"
+                    className="category-featured-dealers-arrow"
                     onClick={() => scrollSlider(1)}
                     aria-label="Next dealerships"
                   >
@@ -340,11 +373,10 @@ function FeaturedCarDealers() {
               )}
             </>
           )}
-
         </div>
       </div>
     </section>
   );
 }
 
-export default FeaturedCarDealers;
+export default CategoryFeaturedDealers;

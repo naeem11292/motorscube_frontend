@@ -13,40 +13,32 @@ import SharedBuyWithEase from "../../components/PublicHome/SharedBuyWithEase";
 import SharedManageSection from "../../components/PublicHome/SharedManageSection";
 import SharedSellOnClicks from "../../components/PublicHome/SharedSellOnClicks";
 import { sharedHomeContent } from "../../components/PublicHome/sharedHomeContent";
+import CategoryFeaturedDealers from "../../components/PublicHome/CategoryFeaturedDealers";
 
-// REUSABLE SUPREME, HOTSPOT AND BRANDS
+// REUSABLE SUPREME, HOTSPOT, BRANDS AND HERO
 import SupremeCards from "../../components/PublicHome/SupremeCards";
 import HotspotCards from "../../components/PublicHome/HotspotCards";
 import CategoryBrands from "../../components/PublicHome/CategoryBrands";
+import CategoryHeroSection from "../../components/PublicHome/CategoryHeroSection";
 
 // CARS
-import HeroSection from "../../components/PublicHome/HeroSection";
 import SellYourCarSection from "../../components/PublicHome/SellYourCarSection";
-import FeaturedCarDealers from "../../components/PublicHome/FeaturedCarDealers";
 import BuyAccessories from "../../components/PublicHome/BuyAccessories";
 
 // BIKES
-import BikeHeroSection from "../../components/PublicHome/BikeHeroSection";
 import SellYourBikeSection from "../../components/PublicHome/SellYourBikeSection";
-import FeaturedBikeDealers from "../../components/PublicHome/FeaturedBikeDealers";
 import BuyBikeAccessories from "../../components/PublicHome/BuyBikeAccessories";
 
-// COMMERCIAL
-import CommercialHeroSection from "../../components/PublicHome/CommercialHeroSection";
-import FeaturedCommercialDealers from "../../components/PublicHome/FeaturedCommercialDealers";
-import BuyAccessoriesCommercial from "../../components/PublicHome/BuyAccessoriesCommercial";
-
 // PLANTS
-import PlantHeroSection from "../../components/PublicHome/PlantHeroSection";
 import SellYourPlantSection from "../../components/PublicHome/SellYourPlantSection";
-import FeaturedPlantDealers from "../../components/PublicHome/FeaturedPlantDealers";
 import BuyPlants from "../../components/PublicHome/BuyPlants";
 
 // MACHINERY
-import MachineryHeroSection from "../../components/PublicHome/MachineryHeroSection";
 import SellYourMachinerySection from "../../components/PublicHome/SellYourMachinerySection";
-import MachineryFeaturedDealers from "../../components/PublicHome/MachineryFeaturedDealers";
 import MachineryAccessories from "../../components/PublicHome/MachineryAccessories";
+
+// COMMERCIAL ACCESSORIES
+import BuyAccessoriesCommercial from "../../components/PublicHome/BuyAccessoriesCommercial";
 
 // COMMON SECTIONS
 import BusinessServicesSection from "../../components/PublicHome/BusinessServicesSection";
@@ -78,7 +70,7 @@ function PublicHome() {
         {/* CARS HOMEPAGE */}
         {activeCategory === "Cars" && (
           <div className="homepage-content">
-            <HeroSection />
+            <CategoryHeroSection vehicleType="car" />
 
             <SupremeCards vehicleType="car" />
 
@@ -90,7 +82,7 @@ function PublicHome() {
 
             <SharedSellOnClicks {...content.sell} />
 
-            <FeaturedCarDealers />
+            <CategoryFeaturedDealers vehicleType="car" />
 
             <SharedBuyWithEase {...content.buy} />
 
@@ -101,7 +93,7 @@ function PublicHome() {
         {/* BIKES HOMEPAGE */}
         {activeCategory === "Bikes" && (
           <div className="homepage-content">
-            <BikeHeroSection />
+            <CategoryHeroSection vehicleType="bike" />
 
             <SupremeCards vehicleType="bike" />
 
@@ -113,7 +105,7 @@ function PublicHome() {
 
             <SharedSellOnClicks {...content.sell} />
 
-            <FeaturedBikeDealers />
+            <CategoryFeaturedDealers vehicleType="bike" />
 
             <SharedBuyWithEase {...content.buy} />
 
@@ -124,7 +116,7 @@ function PublicHome() {
         {/* COMMERCIAL HOMEPAGE */}
         {activeCategory === "Commercial" && (
           <div className="homepage-content">
-            <CommercialHeroSection />
+            <CategoryHeroSection vehicleType="commercial" />
 
             <SupremeCards vehicleType="commercial" />
 
@@ -138,14 +130,14 @@ function PublicHome() {
 
             <SharedManageSection {...content.manage} />
 
-            <FeaturedCommercialDealers />
+            <CategoryFeaturedDealers vehicleType="commercial" />
           </div>
         )}
 
         {/* PLANTS HOMEPAGE */}
         {(activeCategory === "Plant" || activeCategory === "Plants") && (
           <div className="homepage-content">
-            <PlantHeroSection />
+            <CategoryHeroSection vehicleType="plant" />
 
             <SupremeCards vehicleType="plant" />
 
@@ -161,14 +153,14 @@ function PublicHome() {
 
             <SharedManageSection {...content.manage} />
 
-            <FeaturedPlantDealers />
+            <CategoryFeaturedDealers vehicleType="plant" />
           </div>
         )}
 
         {/* MACHINERY HOMEPAGE */}
         {activeCategory === "Machinery" && (
           <div className="homepage-content">
-            <MachineryHeroSection />
+            <CategoryHeroSection vehicleType="machinery" />
 
             <SupremeCards vehicleType="machinery" />
 
@@ -184,7 +176,7 @@ function PublicHome() {
 
             <SharedManageSection {...content.manage} />
 
-            <MachineryFeaturedDealers />
+            <CategoryFeaturedDealers vehicleType="machinery" />
           </div>
         )}
 

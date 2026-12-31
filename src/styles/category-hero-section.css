@@ -1,16 +1,20 @@
 
-.commercial-hero {
+.category-hero {
   width: 100%;
   min-height: 700px;
   background:
-    linear-gradient(90deg, rgba(8, 10, 15, 0.94), rgba(8, 10, 15, 0.55)),
-    url("https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=2000&q=85");
+    linear-gradient(
+      90deg,
+      rgba(8, 10, 15, 0.94),
+      rgba(8, 10, 15, 0.55)
+    ),
+    var(--category-hero-background);
   background-size: cover;
   background-position: center;
   color: #fff;
 }
 
-.commercial-hero-overlay {
+.category-hero-overlay {
   width: 100%;
   min-height: 700px;
   padding: 35px 6%;
@@ -18,7 +22,7 @@
   align-items: center;
 }
 
-.commercial-hero-container {
+.category-hero-container {
   width: 100%;
   max-width: 1250px;
   margin: auto;
@@ -26,7 +30,7 @@
 
 /* Brand */
 
-.commercial-hero-brand {
+.category-hero-brand {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -36,7 +40,7 @@
   letter-spacing: 2px;
 }
 
-.commercial-hero-brand-icon {
+.category-hero-brand-icon {
   width: 38px;
   height: 38px;
   display: grid;
@@ -48,21 +52,22 @@
 
 /* Heading */
 
-.commercial-hero-eyebrow {
+.category-hero-eyebrow {
   color: #ff5965;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
-.commercial-hero-heading h1 {
+.category-hero-heading h1 {
   margin: 12px 0;
   font-size: clamp(38px, 5vw, 62px);
   line-height: 1.1;
   font-weight: 800;
 }
 
-.commercial-hero-heading p {
+.category-hero-heading p {
+  max-width: 700px;
   margin: 0 0 28px;
   color: #dedee3;
   font-size: 16px;
@@ -71,8 +76,9 @@
 
 /* Search Panel */
 
-.commercial-search-panel {
-  max-width: 1150px;
+.category-search-panel {
+  width: 100%;
+  max-width: var(--category-hero-panel-width, 1050px);
   background: #fff;
   color: #222;
   padding: 22px;
@@ -80,20 +86,20 @@
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
 }
 
-.commercial-search-title {
+.category-search-title {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 18px;
 }
 
-.commercial-search-title h2 {
+.category-search-title h2 {
   margin: 0;
   font-size: 19px;
   font-weight: 750;
 }
 
-.commercial-search-title span {
+.category-search-title span {
   display: block;
   margin-top: 5px;
   color: #e63946;
@@ -103,14 +109,14 @@
 
 /* Condition */
 
-.commercial-condition-options {
+.category-condition-options {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 20px;
 }
 
-.commercial-condition-btn {
+.category-condition-btn {
   min-width: 120px;
   height: 43px;
   padding: 0 18px;
@@ -124,12 +130,12 @@
   transition: all 0.2s ease;
 }
 
-.commercial-condition-btn:hover {
+.category-condition-btn:hover {
   border-color: #e63946;
   color: #e63946;
 }
 
-.commercial-condition-btn.active {
+.category-condition-btn.active {
   background: #e63946;
   border-color: #e63946;
   color: #fff;
@@ -137,14 +143,14 @@
 
 /* Search Fields */
 
-.commercial-search-fields {
+.category-search-fields {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   align-items: end;
 }
 
-.commercial-search-fields label {
+.category-search-fields label {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -153,7 +159,7 @@
   font-weight: 700;
 }
 
-.commercial-search-fields select {
+.category-search-fields select {
   width: 100%;
   min-width: 0;
   height: 48px;
@@ -166,18 +172,22 @@
   outline: none;
 }
 
-.commercial-search-fields select:focus {
+.category-search-fields select:focus {
   border-color: #e63946;
 }
 
-.commercial-search-fields select:disabled {
+.category-search-fields select:disabled {
   background: #f3f3f3;
   color: #999;
   cursor: not-allowed;
 }
 
-.commercial-search-fields button {
+/* Search Button */
+
+.category-search-button {
   grid-column: 1 / -1;
+  width: fit-content;
+  min-width: 180px;
   height: 48px;
   padding: 0 20px;
   display: flex;
@@ -190,17 +200,18 @@
   color: #fff;
   font-size: 13px;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
-.commercial-search-fields button:hover {
+.category-search-button:hover {
   background: #c92735;
 }
 
-/* Help Link */
+/* Commercial Help Link */
 
-.commercial-help-link {
+.category-help-link {
   display: inline-block;
   margin-top: 18px;
   color: #e63946;
@@ -209,65 +220,72 @@
   text-decoration: none;
 }
 
-.commercial-help-link:hover {
+.category-help-link:hover {
   color: #c92735;
   text-decoration: underline;
 }
 
-/* Responsive */
+/* Tablet */
 
 @media (max-width: 900px) {
-  .commercial-search-fields {
+  .category-search-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .commercial-hero,
-  .commercial-hero-overlay {
+  .category-hero,
+  .category-hero-overlay {
     min-height: 850px;
+  }
+
+  .category-search-button {
+    width: 100%;
   }
 }
 
+/* Mobile */
+
 @media (max-width: 600px) {
-  .commercial-hero,
-  .commercial-hero-overlay {
+  .category-hero,
+  .category-hero-overlay {
     min-height: 0;
   }
 
-  .commercial-hero-overlay {
+  .category-hero-overlay {
     padding: 35px 16px;
   }
 
-  .commercial-hero-brand {
+  .category-hero-brand {
     margin-bottom: 25px;
   }
 
-  .commercial-hero-heading h1 {
+  .category-hero-heading h1 {
     font-size: 38px;
   }
 
-  .commercial-hero-heading p {
+  .category-hero-heading p {
     font-size: 14px;
     line-height: 1.6;
   }
 
-  .commercial-search-panel {
+  .category-search-panel {
     padding: 16px;
   }
 
-  .commercial-condition-options {
+  .category-condition-options {
     display: grid;
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
-  .commercial-condition-btn {
+  .category-condition-btn {
     width: 100%;
   }
 
-  .commercial-search-fields {
+  .category-search-fields {
     grid-template-columns: 1fr;
   }
 
-  .commercial-search-fields button {
+  .category-search-button {
     grid-column: auto;
     width: 100%;
   }
